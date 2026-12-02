@@ -2,7 +2,7 @@
 
 Mods for HarmonyRecomp, the static recompilation of *Castlevania: Harmony of Despair* (XBLA) for Windows. Six independent native sections share one small **hook hub**, so any combination can be built, and each section can be switched on or off at run time without rebuilding.
 
-**Released mods are now `.hodmod` files** for the HoD Tools Mod Loader: see [`hodmods/`](hodmods) for the current versions (Nathan v8, Glyphs v8, Familiars v9, Shield Rod v7) and their tools. The native sections below are the source those mods were ported from, plus the work that still needs native code (the Catacombs chapter, the Shanoa glyph pack, Rusty).
+**Released mods are now `.hodmod` files** for the HoD Tools Mod Loader: see [`hodmods/`](hodmods) for the current versions (Nathan v9, which needs HoD Tools after 0.6.1, with v8 for 0.6.1; Glyphs v8, Familiars v9, Shield Rod v7) and their tools. The native sections below are the source those mods were ported from, plus the work that still needs native code (the Catacombs chapter, the Shanoa glyph pack, Rusty).
 
 | Section | What it adds | Package | State |
 | --- | --- | --- | --- |

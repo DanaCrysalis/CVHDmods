@@ -29,8 +29,9 @@
     "mods": [
       {
         "id": "nathan",
-        "version": 8,
-        "path": "hodmods/nathan"
+        "version": 9,
+        "path": "hodmods/nathan",
+        "note": "needs HoD Tools after 0.6.1; for 0.6.1 build v8 with hodmods/tools/nathan_v8.py"
       },
       {
         "id": "glyphs",

@@ -25,7 +25,7 @@ Standalone Python, run with `python -I`. They find the game through `HOD_LOADER_
 python -I hodmods/tools/hodmod_dropin.py base <id>     # unpack the tools' shipped mod into hodmods/_shipped (pristine copy)
 python -I hodmods/tools/hodmod_dropin.py pack <id>     # check hodmods/<id>/ against the update rules, write hodmods/out/<id>.hodmod
 python -I hodmods/tools/hodmod_dropin.py check <file>  # check any .hodmod with the same rules
-python -I hodmods/tools/nathan_v8.py                   # rebuild the Nathan v8 working copy from the shipped v7
+python -I hodmods/tools/nathan_v8.py                   # rebuild the Nathan v8 working copy from the shipped v7 (for HoD Tools 0.6.1)
 python -I hodmods/tools/nathan_v9.py                   # rebuild the Nathan v9 working copy (v8, then the whip fix)
 python -I hodmods/tools/glyphs_v8.py                   # the same for the glyphs (glyphs_v8/ holds Umbra's Lua)
 python -I hodmods/tools/familiars_v9.py                # the same for the familiars
