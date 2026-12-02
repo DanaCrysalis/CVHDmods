@@ -44,6 +44,9 @@ The camera is this machine's, which is right for the owner's strikes. Older prox
 
 ## 3. Whip spin online
 
-Nothing to change in the script. The engine will keep a remote copy's held attack once that part is built.
+Nothing to change in the script. **Now built** in HoD Tools after 0.6.1: the engine sends the owner's held attack
+to the other machines (a small record while the button is down, refreshed every 0.5 s), and a remote copy keeps its
+held state while that record is fresh, so the spin goes on there too. A lost release ends it within 1 s. Generic:
+every host character with `held` rules. Needs two machines online to try (local co-op has no remote copy).
 
 These touch no line of the whip fix in `../nathan-whip-fix`, so both can go in together. Not tried in the game.
