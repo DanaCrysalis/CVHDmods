@@ -23,6 +23,7 @@ REX_EXTERN(__imp__sub_82451AA8);
 REX_EXTERN(__imp__sub_8245D9A0);
 REX_EXTERN(__imp__sub_8244BF10);
 REX_EXTERN(__imp__sub_82452658);
+REX_EXTERN(__imp__sub_82450658);
 
 namespace {
 using hod::Hook;
@@ -56,6 +57,7 @@ HOD_ORIGINAL(PhysicalDefense, 82451AA8);
 HOD_ORIGINAL(StatusSummary, 8245D9A0);
 HOD_ORIGINAL(IncomingDamage, 8244BF10);
 HOD_ORIGINAL(AttackValue, 82452658);
+HOD_ORIGINAL(GuardStart, 82450658);
 [[maybe_unused]] const bool shape_wired = hod::SetOriginal(Hook::kShapeRegister, &ShapeRegisterOriginal);
 }  // namespace
 
@@ -72,6 +74,7 @@ REX_EXTERN(sub_82451AA8) { hod::Dispatch(Hook::kPhysicalDefense, ctx, base); }
 REX_EXTERN(sub_8245D9A0) { hod::Dispatch(Hook::kStatusSummary, ctx, base); }
 REX_EXTERN(sub_8244BF10) { hod::Dispatch(Hook::kIncomingDamage, ctx, base); }
 REX_EXTERN(sub_82452658) { hod::Dispatch(Hook::kAttackValue, ctx, base); }
+REX_EXTERN(sub_82450658) { hod::Dispatch(Hook::kGuardStart, ctx, base); }
 
 // Collision list traversal: the same lock as registration.
 REX_EXTERN(sub_823C5098) {

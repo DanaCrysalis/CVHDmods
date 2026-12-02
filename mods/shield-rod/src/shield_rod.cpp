@@ -4,7 +4,7 @@
 // A shield in either slot guards while its button is held: the owner update
 // calls 82450658 every frame, which asks 82450708 for the held slot holding a
 // category-14 item and passes it to the player (vtable +0x220, Alucard keeps
-// it at player+0x2F0). This file overrides 82450658: after the native guard,
+// it at player+0x2F0). Its 82450658 handler (hub chain kGuardStart): after the native guard,
 // a new press of the other button, while that slot holds the Shield Rod,
 // casts the shield's spell (SotN: Shield Rod + shield, both attack buttons).
 //
@@ -23,8 +23,7 @@
 // ResolveHit.
 //
 // Shared guest functions are owned by the hook hub; this file registers its
-// handlers at the end (HOD_HOOK). Its own overrides (82450658 guard start,
-// 824519C8 attack, 824526D0 INT, two sound-bank logs) pass straight to the
+// handlers at the end (HOD_HOOK). Its own overrides (824519C8 attack, 824526D0 INT, two sound-bank logs) pass straight to the
 // game when the mod is switched off.
 //
 // All thirteen shield spells use disc-traced parent/child geometry and factory
@@ -53,7 +52,6 @@
 
 REX_EXTERN(__imp__sub_825CEFA0);
 REX_EXTERN(__imp__sub_825CED10);
-REX_EXTERN(__imp__sub_82450658);
 REX_EXTERN(__imp__sub_824519C8);
 REX_EXTERN(__imp__sub_824526D0);
 
@@ -1216,13 +1214,6 @@ REX_EXTERN(sub_825CED10) {
   if(ours)REXLOG_INFO("[shield rod] original XWB bank creation result {} (-1 = failed)",ctx.r3.s32);
 }
 
-// Guard start (owner update, every frame): native guard, then the combo.
-REX_EXTERN(sub_82450658) {
-  HOD_PASS_IF_OFF(kShieldRod, __imp__sub_82450658);
-  const auto owner = ctx.r3.u32;
-  __imp__sub_82450658(ctx, base);
-  Frame(ctx, base, owner);
-}
 
 // Physical attack of one weapon (owner, global weapon index) -> f1:
 // ATK + (ATK/64 + 0.25) * STR + bonuses. SotN adds +5 to the Shield Rod with a
@@ -1341,6 +1332,13 @@ void StatusSummary(PPCContext& ctx, uint8_t* base, const hod::Next& next) {
   Summary(ctx, base, character, out);
 }
 
+// 82450658 guard start (owner update, every frame): native guard, then the combo.
+void GuardStart(PPCContext& ctx, uint8_t* base, const hod::Next& next) {
+  const auto owner = ctx.r3.u32;
+  next(ctx, base);
+  Frame(ctx, base, owner);
+}
+
 // 8244BF10 incoming damage: Alucard Shield's invulnerability window cancels
 // the hit; Herald/Goddess resistances halve it.
 void IncomingDamage(PPCContext& ctx, uint8_t* base, const hod::Next& next) {
@@ -1361,3 +1359,4 @@ HOD_HOOK(kOwnerDraw, kShieldRod, 50, OwnerDraw);
 HOD_HOOK(kPhysicalDefense, kShieldRod, 20, PhysicalDefense);
 HOD_HOOK(kStatusSummary, kShieldRod, 30, StatusSummary);
 HOD_HOOK(kIncomingDamage, kShieldRod, 10, IncomingDamage);
+HOD_HOOK(kGuardStart, kShieldRod, 20, GuardStart);

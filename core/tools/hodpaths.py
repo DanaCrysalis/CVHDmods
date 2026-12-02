@@ -60,6 +60,11 @@ TOOL_DIRS = [REPO / "core" / "tools", *sorted((REPO / "mods").glob("*/tools")), 
 SETTING_DIRS = [REPO / "core" / "config", *sorted((REPO / "mods").glob("*/config"))]
 
 
+def local_setting(key: str, default=None):
+    """A value from hodmods.local.json (not committed), e.g. "rusty_hdi"."""
+    return _local().get(key, default)
+
+
 def tool(name: str) -> Path:
     """A tool file (script, harness source, helper) anywhere in the repo."""
     for d in TOOL_DIRS:

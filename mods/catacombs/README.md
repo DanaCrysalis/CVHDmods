@@ -16,7 +16,7 @@ Manifest: [`mod.json`](mod.json). Detailed notes: [`docs/CATACOMBS_NOTES.md`](do
 | Soma soul: Skeleton Bomber (118) | `dllshotSoulCm007`: explodes on hit | Built, untested |
 | Charlotte: Lightning Orb (learningset 26) | `dllshotLearnCm068`, learned by guarding Cerberus's orbs and bolts | Confirmed in game |
 
-Package 10 also carries Shanoa's **Arma Custos** glyph row and its Cerberus boss-chest entry; its code is in `mods/glyphs`.
+Package 10 also carries the Cerberus boss-chest entry for Shanoa's **Arma Custos** (since 2026-11-24 its glyph row, text and art are in the glyph pack, package 20); its code is in `mods/glyphs`.
 
 ## How it works without exe hooks
 

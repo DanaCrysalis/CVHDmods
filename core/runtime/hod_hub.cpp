@@ -50,6 +50,7 @@ constexpr std::array<HookInfo, kHooks> kInfo{{
     {0x8245D9A0, "status summary"},
     {0x8244BF10, "incoming damage"},
     {0x82452658, "attack value"},
+    {0x82450658, "guard start"},
 }};
 
 std::array<std::vector<Entry>, kHooks>& Chains() {

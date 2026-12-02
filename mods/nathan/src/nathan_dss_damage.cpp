@@ -13,6 +13,10 @@
 #include "nathan_dss_menu.h"
 #include "hod_guest.h"
 #include "hod_hooks.h"
+#if HODMOD_RUSTY  // mods/rusty: her hasted whip strand and select-screen bank ride on these overrides
+#include "rusty_audio_guest.h"
+#include "rusty_haste_guest.h"
+#endif
 #ifdef NATHAN_VERIFY_HARNESS  // modding/tools/verify_nathan_dss.py: no logger linked
 #define NATHAN_ONLINE_LOG(...) ((void)0)
 #else
@@ -185,14 +189,19 @@ static void OwnerDraw(PPCContext& ctx,uint8_t* base,const hod::Next& next) {
 // Character Select renders one sprite eight times, with native row offsets
 // 0..7. Scope only Nathan's preview; normal character previews stay native.
 REX_EXTERN(sub_82412880) {
-  HOD_PASS_IF_OFF(kNathan, __imp__sub_82412880);
+  HOD_PASS_IF_OFF2(kNathan, kRusty, __imp__sub_82412880);
   const auto menu=ctx.r3.u32,index=Read(base,menu+0x138),manager=Read(base,0x8291D968);
   DrawTarget target{};
   if(manager && index<32) {
     const auto first=Read(base,manager+4),end=Read(base,manager+8);
     const auto record=first+index*0x328;
-    if(first && record<end && Read(base,record)==12)
+    if(hod::Enabled(hod::Mod::kNathan) && first && record<end && Read(base,record)==12)
       target={Read(base,menu+(index+0x38)*4),0,true};
+#if HODMOD_RUSTY
+    // Rusty (13): queue her SE_RUSTY bank while her card is on screen, so her "Yatta!" on confirm
+    // (mods/rusty/src/rusty_select.cpp) finds it loaded (test: the first confirm queued it and played silent).
+    if(hod::Enabled(hod::Mod::kRusty) && first && record<end && Read(base,record)==13) harmony::rusty_audio::EnsureBank(ctx,base);
+#endif
   }
   ScopedDrawTarget scope(target);
   __imp__sub_82412880(ctx,base);
@@ -424,16 +433,40 @@ namespace {
 thread_local uint32_t weapon_player=0;
 struct WeaponScope {
   uint32_t previous=weapon_player;
+#if HODMOD_RUSTY
+  uint32_t previous_rusty=0;
+#endif
   WeaponScope(uint8_t* base,uint32_t component) {
     weapon_player=0;
+#if HODMOD_RUSTY
+    previous_rusty=harmony::rusty_haste::SetWhipPlayer(0);
+#endif
     const auto weapon=Entity(base,Read(base,component+72));
     if (!weapon || Read(base,weapon+0x88)!=0x91 || Read(base,weapon+0x8C)!=1) return;
     const auto owner=Entity(base,Read(base,weapon+0x2C));
     const auto player=PlayerComponent(base,owner);
-    if (player && Read(base,player)==kVtable && (ActivePair(base,player,Load(base,player)) || (Load(base,player).action==kActionDiana && Load(base,player).attribute==5 && ActiveDss(base,player,Load(base,player))) || (Load(base,player).action==kActionMars && ActiveDss(base,player,Load(base,player))) || ActivePluto(base,player,9)) && Alive(base,player)) weapon_player=player;
+    if (!player) return;
+#if HODMOD_RUSTY
+    // Rusty's Hourglass haste plays her hasted whip clips while it lasts (rusty_haste_guest.h).
+    if (hod::Enabled(hod::Mod::kRusty)) harmony::rusty_haste::SetWhipPlayer(harmony::rusty_haste::HastedRusty(base,player));
+#endif
+    if (hod::Enabled(hod::Mod::kNathan) && Read(base,player)==kVtable && (ActivePair(base,player,Load(base,player)) || (Load(base,player).action==kActionDiana && Load(base,player).attribute==5 && ActiveDss(base,player,Load(base,player))) || (Load(base,player).action==kActionMars && ActiveDss(base,player,Load(base,player))) || ActivePluto(base,player,9)) && Alive(base,player)) weapon_player=player;
   }
-  ~WeaponScope() { weapon_player=previous; }
+  ~WeaponScope() {
+    weapon_player=previous;
+#if HODMOD_RUSTY
+    harmony::rusty_haste::SetWhipPlayer(previous_rusty);
+#endif
+  }
 };
+// Rusty's hasted strand clips (+9 while her haste runs); unchanged without the rusty section.
+uint32_t RustyClip(uint32_t clip) {
+#if HODMOD_RUSTY
+  return harmony::rusty_haste::FastWhipClip(clip);
+#else
+  return clip;
+#endif
+}
 uint32_t WeaponClip(uint8_t* base,uint32_t clip) {
   if (!weapon_player || clip>1) return clip;
   const auto s=Load(base,weapon_player);
@@ -446,23 +479,23 @@ uint32_t WeaponClip(uint8_t* base,uint32_t clip) {
 // Scope the shared weapon animation start and collision query. Resource clips
 // 0/1 remain intact for ordinary whips; 2..31 have the native DSS geometry.
 REX_EXTERN(sub_824699B8) {
-  HOD_PASS_IF_OFF(kNathan, __imp__sub_824699B8);
+  HOD_PASS_IF_OFF2(kNathan, kRusty, __imp__sub_824699B8);
   WeaponScope scope(base,ctx.r3.u32);
   __imp__sub_824699B8(ctx,base);
 }
 REX_EXTERN(sub_82469D18) {
-  HOD_PASS_IF_OFF(kNathan, __imp__sub_82469D18);
+  HOD_PASS_IF_OFF2(kNathan, kRusty, __imp__sub_82469D18);
   WeaponScope scope(base,ctx.r3.u32);
   __imp__sub_82469D18(ctx,base);
 }
 REX_EXTERN(sub_823D31C8) {
-  HOD_PASS_IF_OFF(kNathan, __imp__sub_823D31C8);
-  ctx.r4.u64=WeaponClip(base,ctx.r4.u32);
+  HOD_PASS_IF_OFF2(kNathan, kRusty, __imp__sub_823D31C8);
+  ctx.r4.u64=RustyClip(WeaponClip(base,ctx.r4.u32));
   __imp__sub_823D31C8(ctx,base);
 }
 REX_EXTERN(sub_823D4098) {
-  HOD_PASS_IF_OFF(kNathan, __imp__sub_823D4098);
-  ctx.r4.u64=WeaponClip(base,ctx.r4.u32);
+  HOD_PASS_IF_OFF2(kNathan, kRusty, __imp__sub_823D4098);
+  ctx.r4.u64=RustyClip(WeaponClip(base,ctx.r4.u32));
   __imp__sub_823D4098(ctx,base);
 }
 

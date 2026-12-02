@@ -4,3 +4,5 @@
 *.png binary
 # The recomp patch must keep its exact bytes (setup_recomp.py applies it itself).
 *.patch -text
+# .hodmod working copies: keep the exact bytes the manifests' hashes and the Mod Loader see.
+hodmods/*/** -text

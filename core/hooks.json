@@ -301,6 +301,12 @@
    "role": "incoming damage or heal",
    "chain": [
     {
+     "feature": "rusty",
+     "order": 5,
+     "handler": "ShieldIncoming",
+     "file": "mods/rusty/src/rusty_time_scale.cpp"
+    },
+    {
      "feature": "shield-rod",
      "order": 10,
      "handler": "IncomingDamage",
@@ -332,6 +338,27 @@
      "order": 20,
      "handler": "AttackValue",
      "file": "mods/nathan/src/nathan_dss_damage.cpp"
+    }
+   ],
+   "observers": []
+  },
+  {
+   "id": "kGuardStart",
+   "address": "82450658",
+   "name": "guard start",
+   "role": "guard start, every owner every frame (owner)",
+   "chain": [
+    {
+     "feature": "shield-rod",
+     "order": 20,
+     "handler": "GuardStart",
+     "file": "mods/shield-rod/src/shield_rod.cpp"
+    },
+    {
+     "feature": "shanoa-glyphs",
+     "order": 30,
+     "handler": "ScutumGuardSlot",
+     "file": "mods/glyphs/src/shanoa_glyph_bridge.cpp"
     }
    ],
    "observers": []
@@ -531,6 +558,72 @@
    "switch": null
   },
   {
+   "address": "823C31D8",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_bridge.cpp",
+   "switch": "shanoa-glyphs"
+  },
+  {
+   "address": "85A91D38",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_arcus_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85A92038",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_arcus_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85B11D38",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_ascia_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85B12038",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_ascia_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85B91D38",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_scutum_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85B92038",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_scutum_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85C11D38",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_umbra_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85C12038",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_umbra_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85C91D38",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_cubus_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85C92038",
+   "owner": "glyphs",
+   "file": "mods/glyphs/src/shanoa_glyph_cubus_module.cpp",
+   "switch": null
+  },
+  {
    "address": "82246DF0",
    "owner": "hub",
    "file": "core/runtime/hod_overrides.cpp",
@@ -574,6 +667,12 @@
   },
   {
    "address": "8244FFF8",
+   "owner": "hub",
+   "file": "core/runtime/hod_overrides.cpp",
+   "switch": null
+  },
+  {
+   "address": "82450658",
    "owner": "hub",
    "file": "core/runtime/hod_overrides.cpp",
    "switch": null
@@ -636,13 +735,13 @@
    "address": "823D31C8",
    "owner": "nathan",
    "file": "mods/nathan/src/nathan_dss_damage.cpp",
-   "switch": "nathan"
+   "switch": "nathan or rusty"
   },
   {
    "address": "823D4098",
    "owner": "nathan",
    "file": "mods/nathan/src/nathan_dss_damage.cpp",
-   "switch": "nathan"
+   "switch": "nathan or rusty"
   },
   {
    "address": "823D7170",
@@ -666,7 +765,7 @@
    "address": "82412880",
    "owner": "nathan",
    "file": "mods/nathan/src/nathan_dss_damage.cpp",
-   "switch": "nathan"
+   "switch": "nathan or rusty"
   },
   {
    "address": "8244E3C8",
@@ -690,13 +789,13 @@
    "address": "824699B8",
    "owner": "nathan",
    "file": "mods/nathan/src/nathan_dss_damage.cpp",
-   "switch": "nathan"
+   "switch": "nathan or rusty"
   },
   {
    "address": "82469D18",
    "owner": "nathan",
    "file": "mods/nathan/src/nathan_dss_damage.cpp",
-   "switch": "nathan"
+   "switch": "nathan or rusty"
   },
   {
    "address": "8246C408",
@@ -819,10 +918,76 @@
    "switch": null
   },
   {
-   "address": "82450658",
-   "owner": "shield-rod",
-   "file": "mods/shield-rod/src/shield_rod.cpp",
-   "switch": "shield-rod"
+   "address": "823DC320",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_select.cpp",
+   "switch": "rusty"
+  },
+  {
+   "address": "82446AD8",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_time_scale.cpp",
+   "switch": "rusty"
+  },
+  {
+   "address": "83761238",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_voice.cpp",
+   "switch": null
+  },
+  {
+   "address": "83761308",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_voice.cpp",
+   "switch": null
+  },
+  {
+   "address": "85D11D38",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_wing_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85D12038",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_wing_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85D91D38",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_hourglass_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85D92038",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_hourglass_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85E11D38",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_bomber_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85E12038",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_bomber_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85E91D38",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_shield_module.cpp",
+   "switch": null
+  },
+  {
+   "address": "85E92038",
+   "owner": "rusty",
+   "file": "mods/rusty/src/rusty_shield_module.cpp",
+   "switch": null
   },
   {
    "address": "824519C8",
@@ -857,7 +1022,8 @@
    "823D7170",
    "823C4C40",
    "823C5098",
-   "823C4EC8"
+   "823C4EC8",
+   "823C31D8"
   ],
   "17": [
    "823E4AB0",

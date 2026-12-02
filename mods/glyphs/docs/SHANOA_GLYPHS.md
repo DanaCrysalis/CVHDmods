@@ -1,6 +1,6 @@
 # Shanoa glyph pack (package 20)
 
-Started 2026-11-24. Test copy only (`H:\Castlerando\HoD Test - Poison Worm`, which is also the build root since that day).
+Started 2026-11-24. Test copy only (`<test copy>`, which is also the build root since that day).
 
 ## What is in it
 
@@ -178,7 +178,7 @@ User report:
 - **Invisible Scutum and half-drawn bow (root cause):** the OoE part field at +0xC is a u16 whose **high byte is not the page**. rap03's bow parts carry 0x100 and rap09 / Confodere's carry 0x200; HoD's own rap0b keeps page 0. `ooe_glyph_art.py` copied the raw value, so HoD looked for texture pages 1/2 and skipped those parts. It now keeps the low byte only. (Scutum's earlier re-centring is harmless and kept.)
 - **Arcus**: the bow is placed once, at her hand when she attacks, and stays there.
 - **Ascia**: on terrain it knocks back (off a wall: −0.6 of its x speed; off a floor or ceiling: half its x speed, 1.6 px up), falls at double gravity and flickers out over 20 ticks. It uses a **ghost** frame (frame 0 without its box, a new `ooe_glyph_art` option, header `kAsciaGhost`), so it no longer hits.
-- **Umbra: port of OoE's code.** Addresses are from DSVEdit `docs/asm/OoE Functions.txt` (in the user's `H:\Castlerando\research\DSVEdit`), disassembled with capstone. The full algorithm is in `src/shanoa_glyph_umbra_module.cpp`; in brief:
+- **Umbra: port of OoE's code.** Addresses are from DSVEdit `docs/asm/OoE Functions.txt` (in the user's `research\DSVEdit`), disassembled with capstone. The full algorithm is in `src/shanoa_glyph_umbra_module.cpp`; in brief:
   - SkillUmbraUse is 02075AB0 (cast, hand swirl particles drawn by 0206BB1C); the soul spawner is 0207588C, its update 020755C0, its draw 02075498.
   - The draw is a 16-point polygon ribbon from a 64-frame position history, approximated in HoD by one sprite rotated and stretched toward the position 60 frames back.
   - Spawn: 3 px/frame. It aims at the nearest enemy, or 160 px ahead, raised 128 px.
@@ -213,7 +213,7 @@ User report:
 - Shots now break and clang on Scutum.
 - Scutum should sit a bit forward and down, and follow her crouch.
 - Arcus arrows start at the bottom of the bow.
-- Ascia's bounce is wrong (reference videos `H:\Castlerando\ascia.mp4` and `axe_subweapon.mp4`); the Axe subweapon clangs and sparks on the ceiling.
+- Ascia's bounce is wrong (reference videos `ascia.mp4` and `axe_subweapon.mp4`); the Axe subweapon clangs and sparks on the ceiling.
 - Fix Refectio and Arma Custos flips.
 
 - **Flips:** `arma_custos.py` now reads the flip from +0xD. Its head frames match the verified converter (snout right). `refectio_fx.py` already read +0xD (it unpacks `<hhHHHHBBBB`), so no change was needed there.

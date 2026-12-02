@@ -1,0 +1,57 @@
+{
+  "id": "rusty",
+  "name": "Rusty (PC-98), character 13 on Julius",
+  "summary": "Rustea 'Rusty' Sprincul from C-Lab's PC-98 Rusty as a 13th character: Julius's module rebased as dllRusty, her own sprites and sounds from the player's disk image, her whip and four sub-weapons (Chappy, Time Slow, Mind Slasher, Shadow Dance).",
+  "characters": ["Rusty (13)"],
+  "state": "Test install only. Confirmed in game: taunt, hold-Up twirl, names, select voice, sounds, whip in every direction, diagonal arm frames, swing rotation, haste movement, sub-weapon MP costs. Built, awaiting a test (2026-12-01): hasted whip strand, mastery for Time Slow and Shadow Dance, whip ATK scaling with that mastery.",
+  "features": [{"id": "rusty", "runtime_switch": "hod_native_mods.txt or package 23 listed in dlc_packages.txt"}],
+  "cmake_option": "HODMOD_RUSTY (default: on in POISONWORM test builds)",
+  "depends": ["core", "glyphs (src/shanoa_glyph_shot.h: the shot engine of her sub-weapon modules)", "catacombs (src/cerberus_orb_spell.h, used by that engine)", "nathan (nathan_dss_damage.cpp carries her whip-clip and select-preview hooks)"],
+  "packages": [
+    {
+      "number": 23,
+      "content_id": "000000000000000000000000000000525500001758",
+      "tag": "RU",
+      "built_by": "mods/rusty/tools/rusty.py package / install",
+      "contents": [
+        "player_rusty.def (from Julius's; collection mode 2 over her four sub-weapons)",
+        "her body sprite (60 animations) and whip strand p_wpe0 (18 clips), from the player's disk image",
+        "weaponset_dlc23.dat (whip 0xA4, item 0xD7, ATK 3-60), subweaponset_dlc23.dat (rows 20-23, items 0x623-0x626)",
+        "text, icons, the SE_RUSTY sound bank (installed to the sound folders)",
+        "dll: dllRusty and dllshotSubRusty{Wing,Hour,Bomb,Shld}"
+      ]
+    }
+  ],
+  "edits_outside_package": [
+    {"file": "base subweapon rows 0-5", "change": "permission bit 0x1000 removed (Julius's sub-weapons are not hers)", "tool": "rusty_subweapons.py"},
+    {"file": "armour (GURD) rows", "change": "bit 0x1000 added to every row Shanoa may wear (293 rows)", "tool": "rusty_equipment.py install"},
+    {"file": "assets/data/opd/weapon/wp/p_wpe0.*", "change": "her whip sprite, where the shared weapon code loads it from", "tool": "rusty.py install"}
+  ],
+  "native": {
+    "exe_sources": ["mods/rusty/src/rusty_select.cpp", "mods/rusty/src/rusty_time_scale.cpp"],
+    "module_sources": ["dllRusty: mods/rusty/src/rusty_voice.cpp", "dllshotSubRustyWing/Hour/Bomb/Shld: mods/rusty/src/rusty_{wing,hourglass,bomber,shield}_module.cpp"],
+    "own_overrides": {"823DC320": "select voice: Yatta! for ID 13", "82446AD8": "player tick: frame time x1.6 while hasted", "83761238": "her module's frame wrapper", "83761308": "her module's motion-table callback"},
+    "shared_hooks": ["rusty: kIncomingDamage 5 (Shadow Dance)", "with nathan_dss_damage.cpp: 824699B8, 82469D18, 823D31C8, 823D4098, 82412880 (HOD_PASS_IF_OFF2 nathan/rusty)"]
+  },
+  "claims": {
+    "character": "13 (seat 13 is Nathan's in the HoD Tools' host characters)",
+    "items": "weapon 0xA4 / item 0xD7; sub-weapon items 0x623-0x626 (SWPN rows 20-23)",
+    "modules": "0x83750000 dllRusty; 0x85D00000-0x85EFFFFF sub-weapon shots"
+  },
+  "generated_headers": [{"file": "rusty_audio.h", "by": "rusty_audio.py build"}],
+  "user_inputs": ["The player's own Rusty (C-Lab) PC-98 disk image, Anex86 .hdi (hodmods.local.json \"rusty_hdi\" or HOD_RUSTY_HDI)"],
+  "build": [
+    "python mods/rusty/tools/rusty_audio.py install",
+    "python mods/rusty/tools/rusty.py module",
+    "python mods/rusty/tools/rusty_subweapons.py module",
+    "python mods/rusty/tools/rusty.py codegen",
+    "python mods/rusty/tools/rusty_subweapons.py codegen --all",
+    "python mods/rusty/tools/rusty.py build",
+    "python core/tools/rebuild_recomp.py ON POISONWORM",
+    "python mods/catacombs/tools/poison_worm.py install-exe",
+    "python mods/rusty/tools/rusty.py package",
+    "python mods/rusty/tools/rusty.py install",
+    "python mods/rusty/tools/rusty_equipment.py install"
+  ],
+  "docs": ["mods/rusty/README.md", "mods/rusty/docs/RUSTY_NOTES.md"]
+}

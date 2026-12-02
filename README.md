@@ -1,16 +1,20 @@
 # hod-mods
 
-Mods for HarmonyRecomp, the static recompilation of *Castlevania: Harmony of Despair* (XBLA) for Windows. Five independent sections share one small **hook hub**, so any combination can be built, and each section can be switched on or off at run time without rebuilding.
+Mods for HarmonyRecomp, the static recompilation of *Castlevania: Harmony of Despair* (XBLA) for Windows. Six independent native sections share one small **hook hub**, so any combination can be built, and each section can be switched on or off at run time without rebuilding.
+
+**Released mods are now `.hodmod` files** for the HoD Tools Mod Loader: see [`hodmods/`](hodmods) for the current versions (Nathan v8, Glyphs v8, Familiars v9, Shield Rod v7) and their tools. The native sections below are the source those mods were ported from, plus the work that still needs native code (the Catacombs chapter, the Shanoa glyph pack, Rusty).
 
 | Section | What it adds | Package | State |
 | --- | --- | --- | --- |
 | [`mods/catacombs`](mods/catacombs) | **Chapter 14, the Catacombs**: CotM's Poison Worm, Cerberus (boss) and Skeleton Bomber as real HoD enemies in their own code modules; three Soma souls; Charlotte's Lightning Orb | 10 | Test install; most confirmed in game |
-| [`mods/glyphs`](mods/glyphs) | **Shanoa's glyphs**: Refectio (heal over time) and Arma Custos (STR buff, Cerberus's third head) | 20, 10 | Both work in game |
+| [`mods/glyphs`](mods/glyphs) | **Shanoa's glyphs**: Refectio (heal over time), Arma Custos (STR buff, Cerberus's third head), and the OoE glyph pack: weapons Arcus, Ascia, Scutum and spells Umbra, Cubus | 20 (10: a drop) | Refectio and Arma Custos work in game; glyph pack in the test install |
 | [`mods/shield-rod`](mods/shield-rod) | **Alucard's Shield Rod** and all 13 SotN shield spells | 19 | Released (ShieldRodInstaller 1.5.3) |
 | [`mods/familiars`](mods/familiars) | **Alucard's familiars**: Bat, Ghost, Faerie, Demon and Sword cards, plus Sword Brothers | 21 | All five work in game |
 | [`mods/nathan`](mods/nathan) | **Nathan Graves**, a 12th character with CotM's DSS (20 cards, 100 pairs) | 17 | Playable; many pairs await a play check |
+| [`mods/rusty`](mods/rusty) | **Rusty** (PC-98), a 13th character built on Julius, with her own whip and four sub-weapons | 23 | Test install; most confirmed in game |
+| [`hodmods`](hodmods) | **`.hodmod` versions** for the HoD Tools Mod Loader: Nathan, glyphs, familiars, Shield Rod (Lua behaviour scripts) and their build/check tools | - | Built and checked; awaiting a game test |
 
-**No game assets are in this repository.** Everything is built on the player's machine from their own HoD files and, depending on the section, their own SotN disc, CotM ROM or OoE ROM. See [`docs/LEGAL.md`](docs/LEGAL.md).
+**No game assets are in this repository.** Everything is built on the player's machine from their own HoD files and, depending on the section, their own SotN disc, CotM ROM, OoE ROM or *Rusty* disk image. See [`docs/LEGAL.md`](docs/LEGAL.md).
 
 ## For mod-loader integration
 
@@ -31,6 +35,8 @@ mods/<section>/
   tools/        that section's build and install tools
   config/       its settings (balance, drop rates)
   docs/         design notes and handoffs
+hodmods/<id>/   .hodmod working copies (hodmod.json + files/) for the HoD Tools Mod Loader
+hodmods/tools/  their builders and checker
 docs/           integration guide, hook table, legal notes, reference material
 ```
 
@@ -49,7 +55,8 @@ Requirements: Windows, Python 3.11+, a HarmonyRecomp **v0.6.0** install made by 
    ```
    python core/tools/rebuild_recomp.py ON                   # everything except the Catacombs test modules
    python core/tools/rebuild_recomp.py OFF -familiars       # no Nathan, no familiars
-   python core/tools/rebuild_recomp.py ON POISONWORM        # the Catacombs test install's exe
+   python core/tools/rebuild_recomp.py ON POISONWORM        # the test install's exe: + Catacombs, glyph pack, Rusty
+   python core/tools/rebuild_recomp.py ON POISONWORM -rusty # the same without Rusty
    ```
 
 The tools write build output, backups and pristine copies of the game files they edit to a work folder (`<game>/modding` by default, `HOD_WORK_DIR` to change it). That folder is never committed.

@@ -1,5 +1,9 @@
 """Refectio for Shanoa: a glyph that heals her over time (package 20).
 
+Package 20 is the Shanoa glyph pack since 2026-11-24 (user): this tool builds it, and
+shanoa_glyphs.add_to_package adds Arma Custos (glyph 9, moved from package 10), Umbra (10),
+Cubus (11) and the weapons Arcus, Ascia and Scutum (161-163) with their shot modules.
+
 Built from the player's own Harmony of Despair files; nothing from the game is
 stored here. The glyph is a DLC glyph row (like Globus, Acerbatus and
 Luminatio, packages 2, 3 and 7) made from Luminatio's row, so the glyph menu,
@@ -55,7 +59,9 @@ BUILD = hodpaths.legacy('modding/build/refectio')
 OOE_BUILD = BUILD.with_name('refectio_ooe')
 CONFIG = json.loads((hodpaths.legacy('modding/refectio.json')).read_text(encoding='utf-8'))
 HEADER = ROOT/'.setup/package/src/src/refectio_balance.h'
-ACTIVE = Path.home()/'Documents/harmonyrecomp/0000000000000000/58410A7A/00000002'
+# Unpacked DLC of the install this tool sits in: the test copy keeps it in <game>/userdata
+# (Play Test.bat passes --user_data_root), the main install in Documents\harmonyrecomp.
+ACTIVE = (ROOT/'userdata' if (ROOT/'userdata').is_dir() else Path.home()/'Documents/harmonyrecomp')/'0000000000000000/58410A7A/00000002'
 DLC_SOURCES = (ROOT/'.setup/package/src/assets/dlc', ROOT/'assets/dlc', ACTIVE)
 
 PACKAGE = CONFIG['package']                                   # 20
@@ -97,7 +103,7 @@ def template_table():
 def glyph_table():
     data, package = template_table()
     used = {struct.unpack_from('>I', p.read_bytes(), 12)[0] for p in glyph_tables().values()}
-    assert GLYPH_INDEX not in used and GLYPH_INDEX > max(used), f'glyph index {GLYPH_INDEX} is taken ({sorted(used)})'
+    assert GLYPH_INDEX not in used, f'glyph index {GLYPH_INDEX} is taken ({sorted(used)})'
     t = bytearray(data)
     row = memoryview(t)[ROW_AT:ROW_AT + ROW]
     assert struct.unpack_from('>I', row, 0x2E)[0] == SHANOA_MASK and struct.unpack_from('>H', row, 0x32)[0] == GLYPH_ICON
@@ -134,7 +140,9 @@ def build(ooe_rom=None):
     (pkg/'data/item'/f'glyphset_dlc{PACKAGE:02d}.dat').write_bytes(table)
     for rel, data in text_files().items(): (pkg/rel).write_bytes(data)
     refectio_fx.write_art(pkg, art)
-    package_file = mp.write_stfs(pkg, output/CONTENT_ID, 'Refectio glyph', PACKAGE)
+    import shanoa_glyphs                     # the rest of the Shanoa glyph pack (2026-11-24)
+    shanoa_glyphs.add_to_package(pkg, ooe_rom)
+    package_file = mp.write_stfs(pkg, output/CONTENT_ID, 'Shanoa glyphs', PACKAGE)
     assert mp.read_stfs(package_file) == {p.relative_to(pkg).as_posix(): p.read_bytes() for p in pkg.rglob('*') if p.is_file()}
     print(f'Built package {PACKAGE} ({CONTENT_ID}): glyph {GLYPH_INDEX} (item {ITEM_ID:#x}) from '
           f"{CONFIG['template']} (package {template}), power {CONFIG['power_l1']}/{CONFIG['power_max']}, MP {CONFIG['mp']}")

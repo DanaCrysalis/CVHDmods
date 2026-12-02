@@ -51,3 +51,8 @@ releases/
 *_art.h
 *_trace.h
 nathan_dss_menu.h
+
+# .hodmod builds: shipped bases unpacked from the HoD Tools and the packed updates
+hodmods/_shipped/
+hodmods/out/
+*.hodmod

@@ -1,17 +1,13 @@
 """Arma Custos for Shanoa: a STR buff glyph, dropped by the Catacombs boss (Cerberus).
 
-Part of the Catacombs chapter DLC (package 10, chapter 14): catacombs_dlc.py calls
-add_to_package() once, after the worm and Cerberus files are in. It adds:
+Since 2026-11-24 (user) its glyph lives in the Shanoa glyph package with Refectio
+(package 20, refectio.py build -> shanoa_glyphs.add_to_package -> add_to_glyph_package):
 
-  * the glyph: a DLC glyph table glyphset_dlc<package>.dat, one row, global glyph
-    index 9 (Refectio is 8 in package 20; base 0-4, official DLC 5-7), made from
-    Luminatio's row like Refectio (cast motion, green glyph icon, Shanoa-only
-    mask 0x20), 80 MP, power 0 (the buff is STR, not damage); item 0x80D + 9;
-  * its name and description in the package's text, skill groups 13 / 14 at
-    index 1 (index 0 is the Poison Worm soul);
-  * the boss chest drop: the chapter's treasureBox type 4 in both set files gets
-    an explicit (9, 9, weight) entry; the chest roll permission-filters it, so
-    only Shanoa can receive it;
+  * the glyph row: global glyph index 9 in package 20's glyph table (8 Refectio, 9 Arma
+    Custos, 10 Umbra, 11 Cubus; a DLC table holds one run of indexes), made from
+    Luminatio's row like Refectio (cast motion, green glyph icon, Shanoa-only mask
+    0x20), 80 MP, power 0 (the buff is STR, not damage); item 0x80D + 9;
+  * its name and description in package 20's text, skill groups 13 / 14 at index 1;
   * with the player's own Order of Ecclesia (USA) ROM recorded
     (modding/build/ooe/manifest.json, as for Refectio, or --ooe), OoE's own Arma
     Custos art: sprite so/p_rbc09.dat + page sc2/f_rbc09.dat, palettes from the
@@ -19,7 +15,14 @@ add_to_package() once, after the worm and Cerberus files are in. It adds:
     data/opd/skill/acx/p_acx00.opd: ring A steps (frames 0-5), ring B (6-11, tilted
     the other way), head poses 12-14 (OoE frames 6-8). Without the ROM there is
     no sprite and the glyph casts without the visuals. A package built with the
-    ROM contains OoE art: keep it to yourself.
+    ROM contains OoE art: keep it to yourself. (src/arma_custos.cpp finds the sprite
+    in whichever DLC device holds it.)
+
+The Catacombs chapter DLC (package 10, chapter 14) keeps only the drop: catacombs_dlc.py
+calls add_to_package(), which gives the chapter's boss chest (treasureBox type 4 in both
+set files) an explicit (9, 9, weight) entry; the chest roll permission-filters it, so only
+Shanoa can receive it. (Until 2026-11-24 package 10 also held the row, text index 1 and art;
+its text keeps the strings at index 1 so the souls' text indexes 2-4 do not move.)
 
 The buff itself is native code (src/arma_custos.cpp, numbers from the generated
 src/arma_custos_balance.h): for `seconds`, STR + bonus, where bonus = level value
@@ -164,7 +167,7 @@ def ooe_art(rom_path):
         size = 192; o = size // 2; canvas = [0] * (size * size)
         for k in reversed(range(n)):
             q = parts_at + po + 16 * k
-            x, y, gx, gy, w, h = struct.unpack_from('<hhHHHH', so, q); fl = so[q + 15]
+            x, y, gx, gy, w, h = struct.unpack_from("<hhHHHH", so, q); fl = so[q + 13]   # +0xD flip (1 vertical, 2 horizontal); was +0xF until 2026-11-24
             for yy in range(h):
                 for xx in range(w):
                     v = pixels[(gy + (h - 1 - yy if fl & 1 else yy)) * PAGE + gx + (w - 1 - xx if fl & 2 else xx)]
@@ -217,31 +220,42 @@ def write_art(images, palettes, out_dir):
     return folder
 
 # ------------------------------------------------------------- package -----
-def add_to_package(out, package, rom=None):
-    """Called by catacombs_dlc.build(): add the glyph, its text, the boss-chest drop and
-    (with the OoE ROM) its art to the package's file dict `out`. Returns a summary."""
+def glyph_row(text_index):
+    """Arma Custos's 62-byte glyph row, naming text `text_index` of its package."""
+    row = bytearray(glyph_table()[ROW_AT:ROW_AT + ROW])
+    struct.pack_into('>II', row, 0x04, text_index, text_index)
+    return bytes(row)
+
+def art_files(rom=None):
+    """{package path: bytes} of the head / ring art; empty without the OoE ROM."""
     import tempfile
-    table_rel = f'data/item/glyphset_dlc{package:02d}.dat'
-    assert table_rel not in out, f'{table_rel} already in the package'
-    out[table_rel] = glyph_table()
-    add_text(out, package)
+    rom = ooe_rom(rom)
+    if not (rom and rom.is_file()): return {}
+    images, palettes, _ = ooe_art(rom)
+    out = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = write_art(images, palettes, tmp)
+        for p in folder.iterdir(): out[f'{FOLDER}/{p.name}'] = p.read_bytes()
+    return out
+
+def add_to_package(out, package, rom=None):
+    """Called by catacombs_dlc.build(): the boss-chest drop and the old text slot.
+    The glyph row and art are in package 20 (add_to_glyph_package)."""
+    assert f'data/item/glyphset_dlc{package:02d}.dat' not in out, 'Arma Custos moved to package 20'
+    add_text(out, package)          # keeps text index 1 taken (souls use 2-4)
     chests = 0
     for rel in [r for r in out if r.startswith('data/stage/') and '_set' in r and r.endswith('.dat')]:
         out[rel], n = with_boss_drop(out[rel]); chests += n
     assert chests == 2, f'expected one boss chest in each of the two set files, found {chests}'
-    rom = ooe_rom(rom)
-    art = 'none (no OoE ROM recorded)'
-    if rom and rom.is_file():
-        images, palettes, _ = ooe_art(rom)
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = write_art(images, palettes, tmp)
-            for p in folder.iterdir():
-                rel = f'{FOLDER}/{p.name}'; assert rel not in out; out[rel] = p.read_bytes()
-        art = "OoE's own, from your ROM (this package now contains OoE art: do not share it)"
-    summary = (f'Arma Custos: glyph {GLYPH_INDEX} (item {ITEM_ID:#x}), {CONFIG["mp"]} MP, boss chest weight '
-               f'{CONFIG["boss_chest_weight"]} in {chests} set files; art: {art}')
+    summary = (f'Arma Custos: boss chest drop (glyph {GLYPH_INDEX}, item {ITEM_ID:#x}) weight '
+               f'{CONFIG["boss_chest_weight"]} in {chests} set files; the glyph itself is in package 20')
     print('  ' + summary)
     return summary
+
+def add_to_glyph_package(files, text_index, rom=None):
+    """Called for package 20: returns (row, {lang: (name, description)}) and adds the art to files."""
+    files.update(art_files(rom))
+    return glyph_row(text_index), {lang: tuple(CONFIG['text'][lang]) for lang in LANGS}
 
 def write_header():
     h = CONFIG['head']

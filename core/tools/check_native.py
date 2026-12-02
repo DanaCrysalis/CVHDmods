@@ -40,10 +40,10 @@ exe = edge_vars("CMakeFiles/harmonyrecomp.dir/src/shield_rod.cpp.obj:")
 dll = edge_vars("CMakeFiles/harmonyrecomp_dllTest12.dir/src/nathan_dss.cpp.obj:")
 defines = [d for d in words(exe["DEFINES"]) if not d.startswith("-DHARMONYRECOMP_POISONWORM")]
 flags = [
-    *[f"-DHODMOD_{n}=1" for n in ("SHIELD_ROD", "FAMILIARS", "GLYPHS", "NATHAN", "CATACOMBS")],
+    *[f"-DHODMOD_{n}=1" for n in ("SHIELD_ROD", "FAMILIARS", "GLYPHS", "NATHAN", "CATACOMBS", "SHANOA_GLYPHS", "RUSTY")],
 ]
 exe_inc = []
-for d in ["core/runtime", "mods/shield-rod/src", "mods/familiars/src", "mods/glyphs/src", "mods/nathan/src"]:
+for d in ["core/runtime", "mods/shield-rod/src", "mods/familiars/src", "mods/glyphs/src", "mods/nathan/src", "mods/rusty/src"]:
     exe_inc += ["-I", str(REPO / d)]
 # A clean recomp src/ folder holds only stock files and the generated headers;
 # HOD_CLEAN_SRC names a folder with just those headers (the live tree may still
@@ -70,10 +70,14 @@ units = {
     "refectio": REPO / "mods/glyphs/src/refectio.cpp",
     "arma_custos": REPO / "mods/glyphs/src/arma_custos.cpp",
     "nathan_dss_damage": REPO / "mods/nathan/src/nathan_dss_damage.cpp",
+    "shanoa_glyph_bridge": REPO / "mods/glyphs/src/shanoa_glyph_bridge.cpp",
+    "rusty_select": REPO / "mods/rusty/src/rusty_select.cpp",
+    "rusty_time_scale": REPO / "mods/rusty/src/rusty_time_scale.cpp",
 }
-def module_cmd(target, folder):
+def module_cmd(target, folders):
     v = edge_vars(f"CMakeFiles/{target}.dir/")
-    return [str(CLANG), *words(v["DEFINES"]), "-I", str(REPO / folder), "-I", str(REPO / "core/runtime"),
+    inc = [w for f in folders.split(",") for w in ("-I", str(REPO / f))]
+    return [str(CLANG), *words(v["DEFINES"]), *inc, "-I", str(REPO / "core/runtime"),
             *no_src_src(words(v["INCLUDES"])), *generated_root, *words(v["FLAGS"])]
 module_units = [
     ("nathan_dss", "harmonyrecomp_dllTest12", "mods/nathan/src", "nathan_dss.cpp"),
@@ -87,6 +91,11 @@ module_units = [
     ("skeleton_bomber_module", "harmonyrecomp_DLL_Cm007", "mods/catacombs/src", "skeleton_bomber_module.cpp"),
     ("skeleton_bomber_shot_module", "harmonyrecomp_dllshotCm007", "mods/catacombs/src", "skeleton_bomber_shot_module.cpp"),
     ("skeleton_bomber_soul_module", "harmonyrecomp_dllshotSoulCm007", "mods/catacombs/src", "skeleton_bomber_soul_module.cpp"),
+    *[(f"shanoa_glyph_{g.lower()}_module", f"harmonyrecomp_dllshotGlyph{g}", "mods/glyphs/src,mods/catacombs/src",
+       f"shanoa_glyph_{g.lower()}_module.cpp") for g in ("Arcus", "Ascia", "Scutum", "Umbra", "Cubus")],
+    ("rusty_voice", "harmonyrecomp_dllRusty", "mods/rusty/src,mods/glyphs/src,mods/catacombs/src", "rusty_voice.cpp"),
+    *[(f"rusty_{n}_module", f"harmonyrecomp_dllshotSubRusty{t}", "mods/rusty/src,mods/glyphs/src,mods/catacombs/src",
+       f"rusty_{n}_module.cpp") for n, t in (("wing", "Wing"), ("hourglass", "Hour"), ("bomber", "Bomb"), ("shield", "Shld"))],
 ]
 only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
 
@@ -96,7 +105,7 @@ def compile_one(name, src, cmd):
     return name, r.returncode, (r.stdout + r.stderr)[-6000:]
 
 jobs = [(n, s, exe_cmd) for n, s in units.items()]
-jobs += [(n, REPO / folder / f, module_cmd(t, folder)) for n, t, folder, f in module_units if f"CMakeFiles/{t}.dir/" in ninja]
+jobs += [(n, REPO / folder.split(",")[0] / f, module_cmd(t, folder)) for n, t, folder, f in module_units if f"CMakeFiles/{t}.dir/" in ninja]
 if only:
     jobs = [j for j in jobs if j[0] == only]
 failed = 0
@@ -116,7 +125,8 @@ if "--link" in sys.argv:
     inputs = line.split(":", 1)[1].split("||")[0].split("|")[0]
     objs = [o.replace("$ ", " ").replace("$:", ":") for o in re.findall(r"(?:\$ |\$:|[^ ])+", inputs.replace("CXX_EXECUTABLE_LINKER__harmonyrecomp_Release", ""))]
     objs = [o for o in objs if o.endswith(".obj")]
-    mod_names = {"shield_rod", "refectio", "arma_custos", "equip_card_icon", "alucard_familiar", "nathan_dss_damage", "shield_rod_bridge"}
+    mod_names = {"shield_rod", "refectio", "arma_custos", "equip_card_icon", "alucard_familiar", "nathan_dss_damage", "shield_rod_bridge",
+                 "shanoa_glyph_bridge", "rusty_select", "rusty_time_scale"}
     keep = [str(BUILD / o) for o in objs if Path(o).stem.replace(".cpp", "") not in mod_names]
     chosen = os.environ.get("HOD_UNITS")
     ours = [str(OUT / f"{n}.obj") for n in units if not chosen or n in chosen.split(",") or n.startswith("hod_")]

@@ -36,6 +36,7 @@
 #include "hurt_record_guest.h"
 #include "hod_guest.h"
 #include "hod_hooks.h"
+#include "shanoa_glyph_guest.h"
 #include <rex/logging.h>
 #include <rex/memory/utils.h>
 #include <rex/system/xmemory.h>
@@ -1939,6 +1940,9 @@ void ObserveHurtShape(uint8_t* base, uint32_t handle, uint32_t shape, uint32_t f
   if (!guest_record) {
     guest_record = AlignedScratch(hurt_record::kBytes);
     if (guest_record) hurt_record::Init(base, guest_record);
+    // Also for the Shanoa glyph modules (Umbra's seeking; shanoa_glyph_guest.h), which have no
+    // player block of their own to receive the address.
+    if (guest_record) harmony::shanoa_guest::Publish(harmony::shanoa_guest::kHurtRecordVar, guest_record);
   }
   if (guest_record) {
     hurt_record::Box shared;

@@ -1,26 +1,43 @@
 {
   "id": "glyphs",
-  "name": "New glyphs for Shanoa: Refectio and Arma Custos",
-  "summary": "Refectio, a heal-over-time glyph (package 20), and Arma Custos, a timed STR buff with Cerberus's third head above Shanoa (its glyph row lives in the Catacombs package 10).",
-  "characters": ["Shanoa (6)"],
-  "state": "Refectio: casts, heals and gains mastery in game; its optional OoE cast art not yet seen in game. Arma Custos: confirmed in game 2026-11-21 (timer, head art, status screen, Custos pair bonus).",
-  "features": [
-    {"id": "refectio", "runtime_switch": "hod_native_mods.txt or package 20 listed in dlc_packages.txt"},
-    {"id": "arma-custos", "runtime_switch": "hod_native_mods.txt or the Catacombs package 10 listed in dlc_packages.txt"}
+  "name": "New glyphs for Shanoa: Refectio, Arma Custos and the OoE glyph pack",
+  "summary": "Package 20, the Shanoa glyph pack: Refectio (heal over time) and Arma Custos (timed STR buff with Cerberus's third head) in exe code, plus Arcus, Ascia and Scutum (weapons 161-163) and Umbra and Cubus (glyphs 10-11), one shot module each, art from the player's OoE ROM. Arma Custos's boss-chest drop stays in the Catacombs package 10.",
+  "characters": [
+    "Shanoa (6)"
   ],
-  "cmake_option": "HODMOD_GLYPHS",
-  "depends": ["core", "catacombs (Arma Custos only: its glyph row, text, art and Cerberus boss-chest drop are built into package 10)"],
+  "state": "Refectio: casts, heals and gains mastery in game. Arma Custos: confirmed in game 2026-11-21; moved to package 20 on 2026-11-24. Glyph pack: test builds only, tested in game through eight rounds (2026-11-24); see docs/SHANOA_GLYPHS.md.",
+  "features": [
+    {
+      "id": "refectio",
+      "runtime_switch": "hod_native_mods.txt or package 20 listed in dlc_packages.txt"
+    },
+    {
+      "id": "arma-custos",
+      "runtime_switch": "hod_native_mods.txt or the Catacombs package 10 listed in dlc_packages.txt"
+    },
+    {
+      "id": "shanoa-glyphs",
+      "runtime_switch": "hod_native_mods.txt or package 20 listed in dlc_packages.txt (exe side: Cubus terrain, Scutum guard slot; the modules load only from package 20)"
+    }
+  ],
+  "cmake_option": "HODMOD_GLYPHS (Refectio, Arma Custos); HODMOD_SHANOA_GLYPHS (the glyph pack; default on in POISONWORM test builds)",
+  "depends": [
+    "core",
+    "catacombs (Arma Custos's boss-chest drop; src/cerberus_orb_spell.h for the glyph pack's shot engine)"
+  ],
   "packages": [
     {
       "number": 20,
       "content_id": "000000000000000000000000000000524600001458",
       "tag": "RF",
-      "built_by": "mods/glyphs/tools/refectio.py install",
+      "built_by": "mods/glyphs/tools/refectio.py install (shanoa_glyphs.py install adds the host modules)",
       "contents": [
         "000info/package20.dat",
-        "data/item/glyphset_dlc20.dat (glyph 8, item 0x815, cloned from Luminatio; power -60 -> -150, 40 MP, Shanoa only)",
-        "data/text/textres20_{de,en,es,fr,it,ja}.txrc",
-        "data/opd/skill/rfx/p_rfx00.opd (only when built with --ooe <the player's Order of Ecclesia ROM>)"
+        "data/item/glyphset_dlc20.dat: glyph 8 Refectio (item 0x815, from Luminatio), 9 Arma Custos (0x816), 10 Umbra (0x817), 11 Cubus (0x818)",
+        "data/item/weaponset_dlc20.dat: weapons 161 Arcus, 162 Ascia, 163 Scutum (from Dextro Custos, Shanoa only)",
+        "data/text/textres20_{de,en,es,fr,it,ja}.txrc (weapons groups 0/1, glyphs groups 13/14)",
+        "dll/shot/dllshotGlyph{Arcus,Ascia,Scutum,Umbra,Cubus}.dll (modules from 0x85A80000)",
+        "OoE art from the player's ROM: Refectio p_rfx00, Arma Custos rbc09, rap03/rap04/rap09/ram08/ram10"
       ]
     },
     {
@@ -29,41 +46,81 @@
       "tag": "CT",
       "built_by": "mods/catacombs/tools/catacombs_dlc.py build (calls arma_custos.add_to_package)",
       "contents": [
-        "glyph 9 row (item 0x816), 80 MP, 60 s STR buff",
-        "name and description text",
-        "Cerberus boss chest entry (category 9, index 9, weight 2500) in the chapter's own set files",
-        "the third head's sprite from the player's OoE ROM (rbc09), when recorded"
+        "Cerberus boss chest entry for Arma Custos (category 9, index 9, weight 2500) in the chapter's own set files",
+        "text index 1 kept (the souls use 2-4)"
       ]
     }
   ],
   "edits_outside_package": [
-    {"file": "data/stage/stage00_04_set.dat, stage00_04_set_hard.dat", "owner": "official DLC package 01 (Chapter 7, Astarte)", "copies": ["setup DLC source", "assets/dlc", "installed DLC folder"], "change": "Refectio (category 9, index 8) in the 5 purple chests (weight 300) and the boss chest (weight 1000), Normal and Hard", "tool": "refectio.py install / chests; uninstall removes them"}
+    {
+      "file": "data/stage/stage00_04_set.dat, stage00_04_set_hard.dat",
+      "owner": "official DLC package 01 (Chapter 7, Astarte)",
+      "copies": [
+        "setup DLC source",
+        "assets/dlc",
+        "installed DLC folder"
+      ],
+      "change": "Refectio (category 9, index 8) in the 5 purple chests (weight 300) and the boss chest (weight 1000), Normal and Hard",
+      "tool": "refectio.py install / chests; uninstall removes them"
+    }
   ],
   "native": {
-    "exe_sources": ["mods/glyphs/src/refectio.cpp", "mods/glyphs/src/arma_custos.cpp"],
-    "module_sources": [],
-    "own_overrides": {},
+    "exe_sources": [
+      "mods/glyphs/src/refectio.cpp",
+      "mods/glyphs/src/arma_custos.cpp",
+      "mods/glyphs/src/shanoa_glyph_bridge.cpp"
+    ],
+    "module_sources": [
+      "dllshotGlyph{Arcus,Ascia,Scutum,Umbra,Cubus}: mods/glyphs/src/shanoa_glyph_<key>_module.cpp over shanoa_glyph_shot.h",
+      "dllShanoa: shanoa_weapon_glyphs.cpp (generated into the recomp's src/ by shanoa_glyphs.py header)"
+    ],
+    "own_overrides": {
+      "823C31D8": "tile attribute: landed Cubus blocks are solid (shanoa-glyphs)"
+    },
     "shared_hooks": [
       "refectio: kSkillPreload 10, kSkillFactory 10, kPlayerUpdate 30, kOwnerDraw 20",
-      "arma-custos: kSkillPreload 20, kSkillFactory 20, kPlayerUpdate 20, kOwnerDraw 30, kStatusSummary 20, kAttackValue 10"
+      "arma-custos: kSkillPreload 20, kSkillFactory 20, kPlayerUpdate 20, kOwnerDraw 30, kStatusSummary 20, kAttackValue 10",
+      "shanoa-glyphs: kGuardStart 30 (Scutum guard slot)"
     ]
   },
   "claims": {
-    "glyphs": "8 Refectio (item 0x815), 9 Arma Custos (item 0x816); base glyphs 0-4, DLC 5-7",
-    "sprites": "data/opd/skill/rfx/p_rfx00.opd (Refectio, optional)"
+    "glyphs": "8 Refectio (0x815), 9 Arma Custos (0x816), 10 Umbra (0x817), 11 Cubus (0x818); base glyphs 0-4, DLC 5-7",
+    "sprites": "data/opd/skill/rfx/p_rfx00.opd (Refectio, optional)",
+    "weapons": "161 Arcus (0x0D4), 162 Ascia (0x0D5), 163 Scutum (0x0D6)",
+    "modules": "0x85A80000-0x85CFFFFF (five glyph shots; Rusty's sub-weapons follow at 0x85D00000)"
   },
   "generated_headers": [
-    {"file": "refectio_balance.h", "by": "refectio.py header (config/refectio.json)"},
-    {"file": "arma_custos_balance.h", "by": "arma_custos.py header (config/arma_custos.json)"}
+    {
+      "file": "refectio_balance.h",
+      "by": "refectio.py header (config/refectio.json)"
+    },
+    {
+      "file": "arma_custos_balance.h",
+      "by": "arma_custos.py header (config/arma_custos.json)"
+    },
+    {
+      "file": "shanoa_glyphs_balance.h, shanoa_weapon_glyphs.cpp",
+      "by": "shanoa_glyphs.py header (config/shanoa_glyphs.json, the OoE ROM, dllShanoa codegen)"
+    }
   ],
-  "user_inputs": ["Optional: USA Order of Ecclesia ROM (.nds) for Refectio's cast art and Arma Custos's head; without it Refectio draws no effect"],
+  "user_inputs": [
+    "USA Order of Ecclesia ROM (.nds): required for the glyph pack's art; optional for Refectio's cast art and Arma Custos's head (without it Refectio draws no effect)"
+  ],
   "build": [
-    "python mods/glyphs/tools/refectio.py install [--ooe <OoE ROM>]",
     "python mods/glyphs/tools/refectio.py header",
     "python mods/glyphs/tools/arma_custos.py header",
-    "python mods/glyphs/tools/arma_custos.py --ooe <OoE ROM>   (optional, records the ROM for the head art)",
-    "python mods/catacombs/tools/catacombs_dlc.py build          (Arma Custos data goes into package 10)",
-    "python core/tools/rebuild_recomp.py ON"
+    "python mods/glyphs/tools/shanoa_glyphs.py module",
+    "python mods/glyphs/tools/shanoa_glyphs.py codegen",
+    "python mods/glyphs/tools/shanoa_glyphs.py header",
+    "python mods/glyphs/tools/shanoa_glyphs.py build",
+    "python core/tools/rebuild_recomp.py ON POISONWORM",
+    "python mods/glyphs/tools/shanoa_glyphs.py install",
+    "python mods/catacombs/tools/catacombs_dlc.py build"
   ],
-  "docs": ["mods/glyphs/README.md"]
+  "docs": [
+    "mods/glyphs/README.md",
+    "mods/glyphs/docs/SHANOA_GLYPHS.md",
+    "mods/glyphs/docs/CUBUS_TECHNICAL.md",
+    "mods/glyphs/docs/SHANOA_GLYPHS_PORT.md"
+  ]
 }

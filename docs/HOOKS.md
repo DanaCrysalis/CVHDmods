@@ -126,6 +126,7 @@ incoming damage or heal
 
 | Order | Feature | Handler | File |
 | --- | --- | --- | --- |
+| 5 | rusty | `ShieldIncoming` | `mods/rusty/src/rusty_time_scale.cpp` |
 | 10 | shield-rod | `IncomingDamage` | `mods/shield-rod/src/shield_rod.cpp` |
 | 20 | nathan | `IncomingDamage` | `mods/nathan/src/nathan_dss_damage.cpp` |
 
@@ -137,6 +138,15 @@ STR/attack value getter -> f1
 | --- | --- | --- | --- |
 | 10 | arma-custos | `AttackValue` | `mods/glyphs/src/arma_custos.cpp` |
 | 20 | nathan | `AttackValue` | `mods/nathan/src/nathan_dss_damage.cpp` |
+
+### `82450658` guard start
+
+guard start, every owner every frame (owner)
+
+| Order | Feature | Handler | File |
+| --- | --- | --- | --- |
+| 20 | shield-rod | `GuardStart` | `mods/shield-rod/src/shield_rod.cpp` |
+| 30 | shanoa-glyphs | `ScutumGuardSlot` | `mods/glyphs/src/shanoa_glyph_bridge.cpp` |
 
 ## Overrides
 
@@ -176,6 +186,17 @@ Every guest function the exe or a module defines. `hub` rows are the shared hook
 | `823ED418` | core | - | `core/runtime/equip_card_icon.cpp` |
 | `823F46A8` | core | - | `core/runtime/equip_card_icon.cpp` |
 | `823F47C8` | core | - | `core/runtime/equip_card_icon.cpp` |
+| `823C31D8` | glyphs | shanoa-glyphs | `mods/glyphs/src/shanoa_glyph_bridge.cpp` |
+| `85A91D38` | glyphs | - | `mods/glyphs/src/shanoa_glyph_arcus_module.cpp` |
+| `85A92038` | glyphs | - | `mods/glyphs/src/shanoa_glyph_arcus_module.cpp` |
+| `85B11D38` | glyphs | - | `mods/glyphs/src/shanoa_glyph_ascia_module.cpp` |
+| `85B12038` | glyphs | - | `mods/glyphs/src/shanoa_glyph_ascia_module.cpp` |
+| `85B91D38` | glyphs | - | `mods/glyphs/src/shanoa_glyph_scutum_module.cpp` |
+| `85B92038` | glyphs | - | `mods/glyphs/src/shanoa_glyph_scutum_module.cpp` |
+| `85C11D38` | glyphs | - | `mods/glyphs/src/shanoa_glyph_umbra_module.cpp` |
+| `85C12038` | glyphs | - | `mods/glyphs/src/shanoa_glyph_umbra_module.cpp` |
+| `85C91D38` | glyphs | - | `mods/glyphs/src/shanoa_glyph_cubus_module.cpp` |
+| `85C92038` | glyphs | - | `mods/glyphs/src/shanoa_glyph_cubus_module.cpp` |
 | `82246DF0` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `823C4C40` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `823C4EC8` | hub | - | `core/runtime/hod_overrides.cpp` |
@@ -184,6 +205,7 @@ Every guest function the exe or a module defines. `hub` rows are the shared hook
 | `8244BF10` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `8244CA98` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `8244FFF8` | hub | - | `core/runtime/hod_overrides.cpp` |
+| `82450658` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `82451AA8` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `82452658` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `8245D9A0` | hub | - | `core/runtime/hod_overrides.cpp` |
@@ -193,17 +215,17 @@ Every guest function the exe or a module defines. `hub` rows are the shared hook
 | `8248A690` | hub | - | `core/runtime/hod_overrides.cpp` |
 | `823C90C0` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `823D2648` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
-| `823D31C8` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
-| `823D4098` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
+| `823D31C8` | nathan | nathan or rusty | `mods/nathan/src/nathan_dss_damage.cpp` |
+| `823D4098` | nathan | nathan or rusty | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `823D7170` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `823E4AB0` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `823ED2E0` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
-| `82412880` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
+| `82412880` | nathan | nathan or rusty | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `8244E3C8` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `8245BCA8` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `8245D008` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
-| `824699B8` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
-| `82469D18` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
+| `824699B8` | nathan | nathan or rusty | `mods/nathan/src/nathan_dss_damage.cpp` |
+| `82469D18` | nathan | nathan or rusty | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `8246C408` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `8246D8E8` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
 | `8246F5C0` | nathan | nathan | `mods/nathan/src/nathan_dss_damage.cpp` |
@@ -224,7 +246,18 @@ Every guest function the exe or a module defines. `hub` rows are the shared hook
 | `836D7C50` | nathan | - | `mods/nathan/src/nathan_dss.cpp` |
 | `836DBEF8` | nathan | - | `mods/nathan/src/nathan_dss.cpp` |
 | `836DC9A0` | nathan | - | `mods/nathan/src/nathan_dss.cpp` |
-| `82450658` | shield-rod | shield-rod | `mods/shield-rod/src/shield_rod.cpp` |
+| `823DC320` | rusty | rusty | `mods/rusty/src/rusty_select.cpp` |
+| `82446AD8` | rusty | rusty | `mods/rusty/src/rusty_time_scale.cpp` |
+| `83761238` | rusty | - | `mods/rusty/src/rusty_voice.cpp` |
+| `83761308` | rusty | - | `mods/rusty/src/rusty_voice.cpp` |
+| `85D11D38` | rusty | - | `mods/rusty/src/rusty_wing_module.cpp` |
+| `85D12038` | rusty | - | `mods/rusty/src/rusty_wing_module.cpp` |
+| `85D91D38` | rusty | - | `mods/rusty/src/rusty_hourglass_module.cpp` |
+| `85D92038` | rusty | - | `mods/rusty/src/rusty_hourglass_module.cpp` |
+| `85E11D38` | rusty | - | `mods/rusty/src/rusty_bomber_module.cpp` |
+| `85E12038` | rusty | - | `mods/rusty/src/rusty_bomber_module.cpp` |
+| `85E91D38` | rusty | - | `mods/rusty/src/rusty_shield_module.cpp` |
+| `85E92038` | rusty | - | `mods/rusty/src/rusty_shield_module.cpp` |
 | `824519C8` | shield-rod | shield-rod | `mods/shield-rod/src/shield_rod.cpp` |
 | `824526D0` | shield-rod | shield-rod | `mods/shield-rod/src/shield_rod.cpp` |
 | `825CED10` | shield-rod | shield-rod | `mods/shield-rod/src/shield_rod.cpp` |
@@ -237,7 +270,7 @@ The code generator emits direct calls inside a shard, and LLVM may fold them to 
 | Shard (`generated/default/harmonyrecomp_recomp.N.cpp`) | Functions |
 | --- | --- |
 | 1 | `82246DF0` |
-| 16 | `823D7170`, `823C4C40`, `823C5098`, `823C4EC8` |
+| 16 | `823D7170`, `823C4C40`, `823C5098`, `823C4EC8`, `823C31D8` |
 | 17 | `823E4AB0`, `823E0410`, `823E6958`, `823EA810`, `823ED418`, `823F46A8`, `823F47C8`, `8245D9A0` |
 | 18 | `82412880`, `8245D9A0` |
 | 20 | `82451AA8`, `82452658`, `824526D0`, `8244BF10`, `82450658`, `824519C8`, `8244CA98`, `8244FFF8` |

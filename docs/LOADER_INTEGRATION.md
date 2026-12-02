@@ -26,8 +26,9 @@ The recomp unpacks every listed package at start. Package numbers and content ID
 | nathan | 17 | `000000000000000000000000000000000C00001758` | 0C00 |
 | (CotM music pack, data only; not in this repo) | 18 | `0000000000000000000000000000004D5000001258` | MP |
 | shield-rod | 19 | `000000000000000000000000000000535200001358` | SR |
-| glyphs (Refectio) | 20 | `000000000000000000000000000000524600001458` | RF |
+| glyphs (Refectio, Arma Custos, the glyph pack) | 20 | `000000000000000000000000000000524600001458` | RF |
 | familiars | 21 | `000000000000000000000000000000464D00001558` | FM |
+| rusty | 23 | `000000000000000000000000000000525500001758` | RU |
 
 **No package ships pre-built.** Each is built on the player's machine from their own files: HoD and its DLC, plus a SotN disc, a CotM ROM or an optional OoE ROM (see each section's `user_inputs`). A loader runs the section's build tool once, or hands its inputs to the tool, and installs the result. The tools write packages with `core/tools/hod_musicpack.py`'s writer.
 
@@ -41,11 +42,11 @@ The recomp is a static recompile: the game's code becomes native code in one exe
 2. Otherwise a feature is on exactly when its package is listed in `dlc_packages.txt`. A loader that removes a package from the list therefore also switches its code off, with no extra step.
 3. With no `dlc_packages.txt` at all: on.
 
-Feature ids: `shield-rod`, `familiars`, `refectio`, `arma-custos`, `nathan`, `catacombs`. The game log lists each decision (`[hod] native mod familiars: off (package not listed in dlc_packages.txt)`) and every chain, so a loader can confirm what ran.
+Feature ids: `shield-rod`, `familiars`, `refectio`, `arma-custos`, `nathan`, `catacombs`, `shanoa-glyphs`, `rusty`. The game log lists each decision (`[hod] native mod familiars: off (package not listed in dlc_packages.txt)`) and every chain, so a loader can confirm what ran.
 
 **Module code.** Nathan's DSS (`dllTest12`) and every Catacombs enemy, shot and soul are **code modules**: rebased copies of official DLC modules, built with the release's toolchain and loaded only when their package is installed. This is the same model as the HoD Tools Enemy Maker's cloned enemies. Their overrides are inside their own modules and never affect anything else.
 
-**Hook surface**, in case a loader wants to host the code itself one day. 15 guest functions are owned by the hub, 6 by the core card icon, 5 by Shield Rod and 17 by Nathan in the exe. Every call site inside the same generated shard is rewritten to go through the guest dispatch table (`core/cmake/hodmods.cmake`; the list is in `HOOKS.md`). Anything that replaces those functions at run time instead of at link time needs the same rewrites. That route has not been tried.
+**Hook surface**, in case a loader wants to host the code itself one day. 16 guest functions are owned by the hub, 6 by the core card icon, 4 by Shield Rod, 17 by Nathan (5 of them shared with Rusty), 1 by the glyph pack and 2 by Rusty in the exe. Every call site inside the same generated shard is rewritten to go through the guest dispatch table (`core/cmake/hodmods.cmake`; the list is in `HOOKS.md`). Anything that replaces those functions at run time instead of at link time needs the same rewrites. That route has not been tried.
 
 ## 3. Edits to files a section does not own
 
@@ -79,20 +80,21 @@ Every section follows one model: the local machine decides, and peers replay. Ef
 
 | Resource | Used | Next free |
 | --- | --- | --- |
-| Package numbers | 10, 17, 18, 19, 20, 21 | enemy packages must stay ≤ 20 (Compendium keys); 22–23 were retired test packages |
-| Character ID | 12 (Nathan) | 13 |
-| WEPN index | 0x91–0x9F Nathan, 0xA0 Shield Rod | 0xA1 |
+| Package numbers | 10, 17, 18, 19, 20, 21, 23 (Rusty) | enemy packages must stay ≤ 20 (Compendium keys); 22 was a retired test package |
+| Character ID | 12 (Nathan), 13 (Rusty) | 14 |
+| WEPN index | 0x91–0x9F Nathan, 0xA0 Shield Rod, 0xA1–0xA3 (161–163) Arcus/Ascia/Scutum, 0xA4 Rusty's whip | 0xA5 |
 | Soul index | 90–110 Nathan, 111–115 familiars, 116–118 Catacombs | 119 |
-| Glyph index | 8 Refectio, 9 Arma Custos | 10 |
+| Glyph index | 8 Refectio, 9 Arma Custos, 10 Umbra, 11 Cubus | 12 |
+| Sub-weapon (SWPN) rows | 20–23 Rusty (items 0x623–0x626) | 24 |
 | Learning set (Charlotte) | 26 Lightning Orb | 27 |
 | Martial Art | 11 Tackle | 12 |
 | Sub-sheet icon cell | 80 Nathan, 81 familiars | 82 |
 | Menu frames (`p_ui_equip0`) | 180, 181 | 182 |
 | Collider tags (+0x190) | `SRKN`, `FMLG`, Nathan's own | new 4-byte tag |
 | Network tags (r9/r10) | "NA""TH", "SR""OD", "SB""RO" | new pair |
-| Module bases | enemies 0x89380000, 0x89400000; bosses 0x8BF00000; shots 0x85700000–0x85A7FFFF; Nathan 0x836C0000 | enemy 0x89480000, shot 0x85A80000 |
+| Module bases | enemies 0x89380000, 0x89400000; bosses 0x8BF00000; shots 0x85700000–0x85EFFFFF (glyph pack 0x85A80000–0x85CFFFFF, Rusty 0x85D00000–0x85EFFFFF); Nathan 0x836C0000; Rusty 0x83750000 | enemy 0x89480000, shot 0x85F00000 |
 | Shot IDs | 0x4050, 0x4068, 0x4007 | unique per (category, ID) |
-| Sound banks | `VX_NATHN`, `VXJ_NATHN`, `SE_SHIELDROD`, `SE_FAMILIAR`, `VX_ENEMY_CERBERUS` | unique name; all banks share a 16 MB heap that refuses large banks silently |
+| Sound banks | `VX_NATHN`, `VXJ_NATHN`, `SE_SHIELDROD`, `SE_FAMILIAR`, `VX_ENEMY_CERBERUS`, `SE_RUSTY` | unique name; all banks share a 16 MB heap that refuses large banks silently |
 
 ## Building it all
 

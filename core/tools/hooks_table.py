@@ -21,9 +21,11 @@ REPO = hodpaths.REPO
 SECTION_OF = {  # source folder -> repo section
     "core/runtime": "core", "mods/shield-rod/src": "shield-rod", "mods/familiars/src": "familiars",
     "mods/glyphs/src": "glyphs", "mods/nathan/src": "nathan", "mods/catacombs/src": "catacombs",
+    "mods/rusty/src": "rusty",
 }
 MOD_ID = {"kCore": "core", "kShieldRod": "shield-rod", "kFamiliars": "familiars", "kRefectio": "refectio",
-          "kArmaCustos": "arma-custos", "kNathan": "nathan", "kCatacombs": "catacombs"}
+          "kArmaCustos": "arma-custos", "kNathan": "nathan", "kCatacombs": "catacombs",
+          "kShanoaGlyphs": "shanoa-glyphs", "kRusty": "rusty"}
 
 
 def sources():
@@ -53,10 +55,10 @@ def build():
             table["kShapeRegister"]["observers"].append({"feature": MOD_ID[mod], "order": int(order), "handler": fn, "file": rel})
         for m in re.finditer(r"REX_EXTERN\(sub_([0-9A-F]{8})\)\s*\{(?=(.{0,160}))", text, re.S):
             address, body = m.groups()
-            gated = re.search(r"HOD_PASS_IF_OFF\((k\w+)", body)
+            gated = re.search(r"HOD_PASS_IF_OFF2?\((k\w+)(?:,\s*(k\w+))?", body)
             owner = "hub" if rel == "core/runtime/hod_overrides.cpp" else section
             overrides.append({"address": address, "owner": owner, "file": rel,
-                              "switch": MOD_ID[gated.group(1)] if gated else None})
+                              "switch": " or ".join(MOD_ID[g] for g in gated.groups() if g) if gated else None})
     for h in table.values():
         h["chain"].sort(key=lambda e: e["order"])
         h["observers"].sort(key=lambda e: e["order"])

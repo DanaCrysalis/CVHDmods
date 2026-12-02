@@ -9,6 +9,8 @@
                HARMONYRECOMP_POISONWORM=OFF, so the CMake cache never carries it
                into a normal build.
   -shield-rod, -familiars, -glyphs   leave that section out of this build.
+  -shanoa-glyphs, -rusty             leave a test-install section out of a POISONWORM
+               build (both are in it by default and never in a build without the word).
 
 The recomp tree must be prepared once with core/tools/setup_recomp.py.
 Output: <game>/.setup/package/src/out/build/win-amd64-release/harmonyrecomp.exe
@@ -27,6 +29,8 @@ nathan = next((a for a in args if a in ('ON', 'OFF')), 'ON')
 worm = 'ON' if 'POISONWORM' in args else 'OFF'
 sections = {'SHIELD-ROD': 'HODMOD_SHIELD_ROD', 'FAMILIARS': 'HODMOD_FAMILIARS', 'GLYPHS': 'HODMOD_GLYPHS'}
 options = [f'-D{flag}=' + ('OFF' if f'-{name}' in args else 'ON') for name, flag in sections.items()]
+test_sections = {'SHANOA-GLYPHS': 'HODMOD_SHANOA_GLYPHS', 'RUSTY': 'HODMOD_RUSTY'}
+options += [f'-D{flag}=' + ('ON' if worm == 'ON' and f'-{name}' not in args else 'OFF') for name, flag in test_sections.items()]
 env = os.environ.copy()
 env['PATH'] = os.pathsep.join([str(tc / 'cmake/bin'), str(tc / 'llvm/bin'), str(tc / 'ninja')] + env['PATH'].split(os.pathsep))
 

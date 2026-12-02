@@ -58,7 +58,8 @@ def require(cond, msg):
 def test_root():
     require((TEST / 'harmonyrecomp.exe').is_file() and (TEST / 'Play Test.bat').is_file(),
             f'Test install not found at {TEST}')
-    require(TEST.resolve() != ROOT.resolve(), 'Refusing to write to the main install')
+    # The test copy may hold the build environment itself (it has Play Test.bat); never the main install.
+    require(TEST.resolve() != ROOT.resolve() or (ROOT / 'Play Test.bat').is_file(), 'Refusing to write to the main install')
     return TEST
 
 

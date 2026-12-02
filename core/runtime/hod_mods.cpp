@@ -44,6 +44,12 @@
 #ifndef HODMOD_CATACOMBS
 #define HODMOD_CATACOMBS 0
 #endif
+#ifndef HODMOD_SHANOA_GLYPHS
+#define HODMOD_SHANOA_GLYPHS 0
+#endif
+#ifndef HODMOD_RUSTY
+#define HODMOD_RUSTY 0
+#endif
 
 namespace hod {
 namespace {
@@ -63,6 +69,8 @@ constexpr std::array<ModInfo, kMods> kInfo{{
     {"arma-custos", HODMOD_GLYPHS != 0, "000000000000000000000000000000435400000A58"},  // its glyph row is in the Catacombs package
     {"nathan", HODMOD_NATHAN != 0, "000000000000000000000000000000000C00001758"},
     {"catacombs", HODMOD_CATACOMBS != 0, "000000000000000000000000000000435400000A58"},
+    {"shanoa-glyphs", HODMOD_SHANOA_GLYPHS != 0, "000000000000000000000000000000524600001458"},  // package 20, with Refectio
+    {"rusty", HODMOD_RUSTY != 0, "000000000000000000000000000000525500001758"},
 }};
 
 std::string Lower(std::string s) {

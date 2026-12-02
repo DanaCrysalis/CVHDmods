@@ -30,7 +30,7 @@ The hub also owns the **collision lock** (`823C4C40` registration and `823C5098`
 
 ### Runtime switches (`hod_mods.cpp`)
 
-Each feature (`shield-rod`, `familiars`, `refectio`, `arma-custos`, `nathan`, `catacombs`) runs only when it is compiled in **and** switched on. The switch is decided once, at the first hooked call:
+Each feature (`shield-rod`, `familiars`, `refectio`, `arma-custos`, `nathan`, `catacombs`, `shanoa-glyphs`, `rusty`) runs only when it is compiled in **and** switched on. The switch is decided once, at the first hooked call:
 
 1. `hod_native_mods.txt` next to `harmonyrecomp.exe`, if it names the feature (`shield-rod = off`);
 2. otherwise on exactly when the feature's DLC package is listed in `dlc_packages.txt` (removing a package also switches its code off);

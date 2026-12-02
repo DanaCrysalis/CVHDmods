@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSS Pair Strength</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reference sheet. Assumptions bar on top, then one table per Action card. */
+:root {
+  --bg: #f5f4f8; --surface: #ffffff; --fg: #1d1b26; --muted: #686478; --line: #dddae6;
+  --accent: #9a7420; --accent-soft: #f3ead4;
+  --heal: #2f7d55; --heal-soft: #e1f1e8; --buff: #3d5fa8; --buff-soft: #e3e9f6;
+  --warn: #b23b2e; --warn-soft: #f8e3df; --util-soft: #ecebf1;
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --data: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15131c; --surface: #1e1b27; --fg: #ece9f4; --muted: #a29db4; --line: #312d3e;
+  --accent: #d8b260; --accent-soft: #3a3120; --heal: #6fcf9c; --heal-soft: #1d3428;
+  --buff: #8fb0f0; --buff-soft: #222c44; --warn: #f08a7c; --warn-soft: #3d2420; --util-soft: #2a2735; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15131c; --surface: #1e1b27; --fg: #ece9f4; --muted: #a29db4; --line: #312d3e;
+  --accent: #d8b260; --accent-soft: #3a3120; --heal: #6fcf9c; --heal-soft: #1d3428;
+  --buff: #8fb0f0; --buff-soft: #222c44; --warn: #f08a7c; --warn-soft: #3d2420; --util-soft: #2a2735; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px }
+h1 { font-family: var(--display); font-size: 1.9rem; letter-spacing: .04em; margin: 0; text-wrap: balance }
+h2 { font-family: var(--display); font-size: 1.15rem; letter-spacing: .06em; margin: 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap }
+h2 small { font-family: var(--body); font-size: .82rem; letter-spacing: 0; color: var(--muted); font-weight: 400 }
+.lede { color: var(--muted); max-width: 70ch; margin: 6px 0 0 }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 14px }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end }
+.field { display: grid; gap: 4px }
+.field label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+.field input { width: 92px; font: 500 .95rem var(--data); padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg) }
+.field input:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden }
+.seg button { font: 500 .85rem var(--body); padding: 7px 12px; border: 0; background: var(--bg); color: var(--fg); cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface) }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px }
+.level { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px }
+.level b { display: block; font-size: .9rem }
+.level span { color: var(--muted); font-size: .82rem }
+.notes { color: var(--muted); font-size: .82rem; margin: 0; padding-left: 18px; display: grid; gap: 3px }
+.table-wrap { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; min-width: 860px }
+th { text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap }
+td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+tr:last-child td { border-bottom: 0 }
+td.attr { font-weight: 600; white-space: nowrap }
+td.num { font-family: var(--data); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap }
+td.num.hi { font-weight: 700 }
+th.num { text-align: right }
+td.mp { font-family: var(--data); font-size: .85rem; white-space: nowrap; color: var(--muted) }
+.what { min-width: 220px }
+.tag { display: inline-block; font-size: .68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; white-space: nowrap }
+.t-attack { background: var(--accent-soft); color: var(--accent) }
+.t-heal { background: var(--heal-soft); color: var(--heal) }
+.t-buff { background: var(--buff-soft); color: var(--buff) }
+.t-util { background: var(--util-soft); color: var(--muted) }
+.flag { display: inline-block; margin-top: 4px; font-size: .74rem; padding: 1px 7px; border-radius: 5px; background: var(--warn-soft); color: var(--warn) }
+.changed { display: inline-block; margin-top: 4px; font-size: .74rem; padding: 1px 7px; border-radius: 5px; background: var(--buff-soft); color: var(--buff) }
+.sub { color: var(--muted); font-size: .8rem }
+.unit { color: var(--muted); font-size: .78rem; font-family: var(--body); font-weight: 400 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>DSS Pair Strength</h1>
+    <p class="lede">Every Action + Attribute pair of Nathan's DSS, worked out from the mod's own formulas. Attack numbers are damage per hit against an enemy with no resistances; heals are HP; buffs show the stat change. Change the assumptions and every number updates.</p>
+  </header>
+
+  <section class="panel" aria-label="Assumptions">
+    <div class="controls">
+      <div class="field"><label for="str">Nathan STR</label><input id="str" type="number" value="10" min="0" max="999"></div>
+      <div class="field"><label for="int">Nathan INT</label><input id="int" type="number" value="10" min="0" max="999"></div>
+      <div class="field"><label for="def">Enemy DEF</label><input id="def" type="number" value="10" min="0" max="255"></div>
+      <div class="field"><label for="hp">Nathan max HP</label><input id="hp" type="number" value="300" min="1" max="9999"></div>
+      <div class="field"><label>Values</label>
+        <div class="seg" role="group" aria-label="Values shown">
+          <button id="bd-now" type="button" aria-pressed="true">In game now</button>
+          <button id="bd-new" type="button" aria-pressed="false">Decided changes</button>
+          <button id="bd-rework" type="button" aria-pressed="false">Proposed rework</button>
+        </div></div>
+    </div>
+    <div class="levels">
+      <div class="level"><b>Pair level 1</b><span>both cards at 1 copy; 2 copies in total, whip ATK <span id="atk1"></span></span></div>
+      <div class="level"><b>Pair level 9</b><span>both cards at 9 copies; 18 copies in total, whip ATK <span id="atk9"></span></span></div>
+      <div class="level"><b>Pair level 9, full collection</b><span>all 20 cards at 9 copies (180), whip ATK <span id="atkmax"></span></span></div>
+    </div>
+    <ul class="notes">
+      <li>Whip ATK grows with all card copies (10 → 60 over 180). Pair level is the average copies of the two cards; damage and heals grow ×1 → ×2 from level 1 to 9 (decided: damage ×1 → ×1.5), and stat bonuses grow only their bonus part.</li>
+      <li>"Decided changes" shows the Black Dog table and the damage growth of ×1.5 at pair level 9 for every pair.</li>
+      <li>"Proposed rework" scales like HoD's own skills: each spell, familiar and summon has its own power row (level 1 ≈ today's level-1 power, max = 4 × that), picked by pair level, plus INT. No whip ATK or STR in them, so the collection no longer multiplies them. Whips, Mars weapons and the shadow are weapon attacks: the whip's attack with STR × the pair's multiplier, without pair growth. Heals and buffs are unchanged. Includes the decided Black Dog values.</li>
+      <li>Physical (whip, Mars, shadow): ATK + (ATK/64 + 0.25) × STR. Magic (shots, familiars, summons): P + (P/64 + 0.25) × INT, with P = ATK × the pair's scale. Mercury's multiplier applies to STR. Against DEF: (attack − DEF/2) × (256 − DEF)/256, at least 1.</li>
+      <li>Nathan's real STR and INT come from his equipment; 10 / 10 is a placeholder. Red flags mark known problems from the bug notes.</li>
+    </ul>
+  </section>
+
+  <div id="tables" class="wrap" style="gap:22px"></div>
+</div>
+
+<script>
+const ATTR = ["Salamander","Serpent","Mandragora","Golem","Cockatrice","Manticore","Griffin","Thunderbird","Unicorn","Black Dog"];
+// Drain rows are CotM 16.16 MP/frame, scaled to HoD (×59.7275 fps ×0.25).
+const perSec = r => (r/65536*59.7275*0.25);
+const fmt = v => (Math.round(v*100)/100).toString();
+const VENUS_D=[4368,4368,4368,17472,2184,2184,4368,17472,8736,8736], JUP_D=[4368,4368,17472,4368,8736,4368,4368,4368,8736,8736], PLU_D=[4368,4368,4368,8736,8736,0,4368,4368,21840,5460];
+const MERC_MP=[2,1,2,2,2,2,3,3,5,10], MARS_MP=[2,1,3,1,3,2,4,4,8,8], DIANA_MP=[8,16,24,4,4,4,32,3,12,8], APOLLO_MP=[5,5,10,8,15,3,15,20,20,30], SAT_MP=[1,1,1,1,2,2,2,4,8,1], URA=[40,30,25,25,50,20,25,50,25,25];
+const REHIT = "pierces: re-hits every 4 frames (~15/s) while touching";
+// kind: whip (mult on STR), phys (scale), magic (scale), heal (fraction of max HP), buff (fn), util (text)
+// row: [what, kind, value, mp, note, flag, bdNew]
+const P = {
+ "Hunter Whip": { sub: "the whip and the Tackle, without a DSS pair · damage per hit", labels: ["Swing","Held spin","Tackle"], rows: [
+  ["Whip swing","weapon",1,"—","1 hit per swing"],
+  ["Held spin, every hit while spinning","weapon",1,"—","same as a swing today","",{value:.25,note:"×0.25 of the whip's attack (a DSS pair can set its own)"}],
+  ["Tackle (Martial Art): dash through enemies","phys",1.75,"15/use","1 hit · grows with the DSS pair level today","far too much damage",{value:1,note:"×1.0 of the whip's attack, no pair growth",weapon:true}],
+ ]},
+ Mercury: { sub: "elemental whips · MP per paid swing", rows: [
+  ["Fire whip","whip",1.05,MERC_MP[0]+"/swing"],
+  ["Ice whip","whip",.71,MERC_MP[1]+"/swing"],
+  ["Plant whip","whip",1.10,MERC_MP[2]+"/swing"],
+  ["Earth whip","whip",1.0,MERC_MP[3]+"/swing"],
+  ["Stone whip","whip",1.10,MERC_MP[4]+"/swing"],
+  ["Poison whip","whip",.89,MERC_MP[5]+"/swing","", "diagonal whip: hitbox doesn't match"],
+  ["Wind whip; held spin ×0.63","whip",.87,MERC_MP[6]+"/swing"],
+  ["Thunder whip; held spin ×0.01","whip",1.0,MERC_MP[7]+"/swing","", "extended (spinning) whip hits for 1",{value:1.0,note:"held spin ×1.0 (full damage) in place of ×0.01"}],
+  ["Holy whip; heals 1% max HP per swing","whip",1.22,MERC_MP[8]+"/swing","heal 1%/swing"],
+  ["Dark whip","whip",1.41,MERC_MP[9]+"/swing","","",{value:1.25,note:"125 % STR"}],
+ ]},
+ Venus: { sub: "stat boosts · MP per second while on", rows: [
+  ["STR 112 %","buff",{stat:"STR",mult:1.12},fmt(perSec(VENUS_D[0]))+"/s"],
+  ["DEF +25 %","buff",{stat:"DEF",mult:1.25},fmt(perSec(VENUS_D[1]))+"/s"],
+  ["LCK +25 %","buff",{stat:"LCK",mult:1.25},fmt(perSec(VENUS_D[2]))+"/s"],
+  ["DEF +2 % per card owned (max 40 %)","buff",{stat:"DEF",cards:true},fmt(perSec(VENUS_D[3]))+"/s"],
+  ["Walking: +1 sub-weapon XP a minute","util","XP while walking",fmt(perSec(VENUS_D[4]))+"/s"],
+  ["Heart pickups give double MP","util","hearts ×2 MP",fmt(perSec(VENUS_D[5]))+"/s"],
+  ["INT +25 %","buff",{stat:"INT",mult:1.25},fmt(perSec(VENUS_D[6]))+"/s"],
+  ["ATK +2 % per card owned (max 40 %)","buff",{stat:"ATK",cards:true},fmt(perSec(VENUS_D[7]))+"/s"],
+  ["DEF ×2, STR 71 %","buff",{stat:"DEF",mult:2,extra:"STR 71 % (fixed)"},fmt(perSec(VENUS_D[8]))+"/s"],
+  ["STR 141 %, DEF half","buff",{stat:"STR",mult:1.41,extra:"DEF 50 % (fixed)"},fmt(perSec(VENUS_D[9]))+"/s"],
+ ]},
+ Jupiter: { sub: "shields and guards · MP per second while on", rows: [
+  ["Two orbiting flame shields","magic",1,fmt(perSec(JUP_D[0]))+"/s","each, every 0.27 s"],
+  ["Four fast ice shields","magic",.25,fmt(perSec(JUP_D[1]))+"/s","each shield"],
+  ["Heal while standing still","heal",.01,fmt(perSec(JUP_D[2]))+"/s","per second"],
+  ["Longer invulnerability after a hit","util","4 s after a hit",fmt(perSec(JUP_D[3]))+"/s"],
+  ["Stone immunity; walk at half speed","util","immune to stone",fmt(perSec(JUP_D[4]))+"/s"],
+  ["Damaging poison mist","magic",.25,fmt(perSec(JUP_D[5]))+"/s","while touching"],
+  ["Shield while moving","util","blocks hits while walking",fmt(perSec(JUP_D[6]))+"/s"],
+  ["Incoming damage halved","util","damage taken ×0.5",fmt(perSec(JUP_D[7]))+"/s"],
+  ["Holy orb; blocks enemy shots","magic",.6,fmt(perSec(JUP_D[8]))+"/s","plus a 32 px shot barrier"],
+  ["Dark cloud; poisons Nathan 1 %/s","magic",2,fmt(perSec(JUP_D[9]))+"/s","aura, re-hits","",{value:1,note:"×1"}],
+ ]},
+ Mars: { sub: "weapons · MP per attack", rows: [
+  ["Fire sword","phys",1.10,MARS_MP[0]],
+  ["Fast ice sword","phys",.71,MARS_MP[1]],
+  ["Large plant sword","phys",1.12,MARS_MP[2]],
+  ["Hammer and ground quake","phys",1,MARS_MP[3],"hammer + quake (2 hits)","hit lands in front even when the hammer is behind"],
+  ["Stone blades","phys",1.22,MARS_MP[4]],
+  ["Poison claws, two strikes","phys",.89,MARS_MP[5],"2 hits","check both hitboxes"],
+  ["Hold to charge a long slash","phys",1.41,MARS_MP[6],"charge up to ×4","constant hitbox while charging; wrong charge when mashed"],
+  ["Tap repeatedly: punch combo","phys",1,MARS_MP[7],"4 punches","plays the whole combo at once"],
+  ["Long holy sword","phys",1.73,MARS_MP[8]],
+  ["Slow, powerful dark gun","phys",2,MARS_MP[9],"1 shot","",{value:1.5,note:"×1.5"}],
+ ].map(r=>{r[3]=r[3]+"/attack";return r})},
+ Diana: { sub: "whip projectiles · MP per use", rows: [
+  ["Fireball","magic",1,DIANA_MP[0],"1 hit"],
+  ["Short-range ice shards","magic",1,DIANA_MP[1],"3 shards · "+REHIT],
+  ["Three petal plumes","magic",1,DIANA_MP[2],"3 shots"],
+  ["Earth wave along the ground","magic",1,DIANA_MP[3],REHIT],
+  ["Three petrifying stones","magic",1,DIANA_MP[4],"3 shots"],
+  ["Sticky poison blob","magic",.5,DIANA_MP[5],"sticks, hits every 0.13 s for up to 3 s"],
+  ["Fast piercing wind shot","magic",2,DIANA_MP[6],REHIT],
+  ["Lightning while spinning","magic",1,DIANA_MP[7],"every 0.25 s of spin"],
+  ["Homing holy orb","magic",.6,DIANA_MP[8],"every 0.2 s · pierces"],
+  ["Eight dark shots burst outward","magic",2,DIANA_MP[9],"8 shots · "+REHIT,"",{value:1,note:"×1, each enemy hit once per shot"}],
+ ].map(r=>{r[3]=r[3]+"/use";return r})},
+ Apollo: { sub: "thrown spells · MP per cast", rows: [
+  ["Fire bomb","magic",1.5,APOLLO_MP[0],"1 blast"],
+  ["Ice orb bursts into eight shards","magic",1,APOLLO_MP[1],"8 shards"],
+  ["Flower with a leaf trail","magic",1,APOLLO_MP[2],"leaves ×0.3 · "+REHIT],
+  ["Five spears rise","magic",1.3,APOLLO_MP[3],"5 spears, every 0.15 s"],
+  ["Six falling meteors","magic",1.3,APOLLO_MP[4],"6 meteors"],
+  ["Lingering poison cloud","magic",.25,APOLLO_MP[5],"every 0.3 s for 4 s"],
+  ["Tornado firing wind shots","magic",.5,APOLLO_MP[6],"4 shots every 0.4 s for 3 s"],
+  ["Lightning orb sticks to its target","magic",.6,APOLLO_MP[7],"every 0.25 s · pierces"],
+  ["Rain of eight holy lances","magic",1.4,APOLLO_MP[8],"8 lances"],
+  ["Large homing dark orb","magic",4,APOLLO_MP[9],"4 s · "+REHIT,"~700 a hit at max cards, many times a second",{value:1.5,note:"×1.5, sticks to one enemy, every 0.5 s (max 8 hits)"}],
+ ].map(r=>{r[3]=r[3]+"/cast";return r})},
+ Neptune: { sub: "resistances · 0.75 MP per second while on", rows: ATTR.map((a,i)=>[["Fire","Ice","Slash","Strike","Stone","Poison","Pierce","Lightning","Holy","Dark"][i]+" damage taken −50 %","util","resist 50 %",fmt(perSec(3276))+"/s"]) },
+ Saturn: { sub: "familiars · MP per familiar attack", rows: [
+  ["Bat shoots fireballs","magic",.5,SAT_MP[0]],
+  ["Ghost attacks nearby enemies","magic",.5,SAT_MP[1]],
+  ["Owl shoots when Nathan attacks","magic",.5,SAT_MP[2]],
+  ["Hawk dives into enemies","magic",.5,SAT_MP[3]],
+  ["Medusa fires petrifying shots","magic",.5,SAT_MP[4]],
+  ["Mist attacks enemies behind Nathan","magic",.5,SAT_MP[5],"only within 60 px behind","doesn't move"],
+  ["Fairy shoots while the whip spins","magic",.5,SAT_MP[6]],
+  ["Electric hawk dives","magic",.5,SAT_MP[7]],
+  ["Angel throws knives during spins","magic",.5,SAT_MP[8]],
+  ["Devil: spin longer for stronger shots","magic",2,SAT_MP[9],"×0.5 → up to ×2 with a 3 s spin","",{value:1.25,note:"up to ×1.25 (spin bonus capped at ×2.5)"}],
+ ].map(r=>{r[3]=r[3]+"/shot";return r})},
+ Uranus: { sub: "summons · MP per cast · damage per wave, 4 waves", rows: [
+  ["Fire across nearby enemies","magic",1,URA[0],"4 waves"],
+  ["Ice; freezes nearby enemies","magic",1,URA[1],"4 waves"],
+  ["Burst of plant energy","magic",1.12,URA[2],"4 waves"],
+  ["Falling rocks","magic",1.12,URA[3],"4 waves"],
+  ["Petrifying stone attacks","magic",1.10,URA[4],"4 waves"],
+  ["Cloud of poison","magic",.71,URA[5],"4 waves"],
+  ["Sweeping wind","magic",.84,URA[6],"4 waves"],
+  ["Lightning strikes","magic",1.32,URA[7],"4 waves"],
+  ["Heals Nathan and nearby allies 16 %","heal",.16,URA[8],"once per cast","MP to be doubled (50)"],
+  ["Darkness; hits heal 1 %","magic",.22,URA[9],"per enemy touched, 4 waves"],
+ ].map(r=>{r[3]=r[3]+"/cast";return r})},
+ Pluto: { sub: "specials · MP per second while on unless noted", rows: [
+  ["Item Crash from the B sub-weapon","magic",1.5,"10–25/cast","per crash hit; cost by sub-weapon"],
+  ["Extra sub-weapon (not Cross)","magic",1,fmt(perSec(PLU_D[1]))+"/s","per extra throw"],
+  ["Sub-weapon mastery XP +20 %","util","mastery +20 %",fmt(perSec(PLU_D[2]))+"/s"],
+  ["A shadow mirrors attacks","phys",1,fmt(perSec(PLU_D[3]))+"/s","0.4 s after each swing"],
+  ["DEF grows with Nathan playtime","buff",{stat:"DEF",time:true},fmt(perSec(PLU_D[4]))+"/s"],
+  ["Sub-weapon MP cost halved","util","sub-weapons ½ MP","0/s"],
+  ["Double walking speed","util","speed ×2",fmt(perSec(PLU_D[6]))+"/s"],
+  ["ATK grows with Nathan playtime","buff",{stat:"ATK",time:true},fmt(perSec(PLU_D[7]))+"/s"],
+  ["Invincible; attacks deal no damage","util","no damage taken",fmt(perSec(PLU_D[8]))+"/s","","his attacks still deal damage; MP to raise to ≥20/s"],
+  ["Skeleton throwing bones","magic",1,fmt(perSec(PLU_D[9]))+"/s","1 in 16 is the big bone: 9999"],
+ ]},
+};
+const LEVELS=[{copies:2,level:1},{copies:18,level:9},{copies:180,level:9}];
+let bdNew=false, mode=0;   // 0 in game now, 1 decided changes, 2 proposed rework (bdNew = decided values in use)
+const ROW_GROWTH=4, ROW_BASE=10.5;   // rework: level 1 = 10.5 × scale (today's level-1 whip ATK), max = 4 × level 1
+const rowOf = scale => { const l1=Math.max(1,Math.round(ROW_BASE*scale)); return [l1, l1*ROW_GROWTH]; };
+const v = id => Math.max(0, Number(document.getElementById(id).value)||0);
+const atkOf = c => 10 + 50*Math.min(c,180)/180;
+const grow = (level,atMax=2) => 1 + (atMax-1)*(level-1)/8;
+const vsDef = (a,def) => Math.max(1, Math.floor((a - def/2)*(256-def)/256));
+function value(row, L, s){
+  const [,kind,base]=row; const val = (bdNew && row[6] && row[6].value!==undefined) ? row[6].value : base;
+  const atk=atkOf(L.copies), g=grow(L.level, (mode===1 && kind!=="heal" && kind!=="buff") ? 1.5 : 2);
+  if(kind==="weapon"){ return {n:vsDef(Math.max(1,Math.floor((atk+(atk/64+.25)*s.str)*val)),s.def)}; }
+  if(kind==="phys" && bdNew && row[6] && row[6].weapon){ return {n:vsDef(Math.max(1,Math.floor((atk+(atk/64+.25)*s.str)*val)),s.def)}; }
+  if(mode===2){
+    if(kind==="magic"){ const [l1,lmax]=rowOf(val); const p=l1+(lmax-l1)*(L.level-1)/8;
+      return {n:vsDef(Math.max(1,Math.floor(p+(p/64+.25)*s.int)),s.def)}; }
+    if(kind==="whip"){ return {n:vsDef(Math.floor(atk+(atk/64+.25)*s.str*val),s.def)}; }
+    if(kind==="phys"){ return {n:vsDef(Math.max(1,Math.floor((atk+(atk/64+.25)*s.str)*val)),s.def)}; }
+  }
+  if(kind==="whip"){ const a=atk+(atk/64+.25)*s.str*val*g; return {n:vsDef(Math.floor(a),s.def)}; }
+  if(kind==="phys"){ const a=Math.floor((atk+(atk/64+.25)*s.str)*val*g); return {n:vsDef(Math.max(1,a),s.def)}; }
+  if(kind==="magic"){ const p=atk*val*g; const a=Math.max(1,Math.floor(p+(p/64+.25)*s.int)); return {n:vsDef(a,s.def)}; }
+  if(kind==="heal"){ return {n:Math.floor(s.hp*val*g), unit:"HP"}; }
+  if(kind==="buff"){
+    if(val.cards){ const cards=L.copies>=180?20:2; const b=Math.min(.4,cards*.02)*g; return {t:"+"+fmt(b*100)+" % "+val.stat}; }
+    if(val.time){ return {t:"up to +"+fmt(20*g)+" % "+val.stat}; }
+    const m=val.mult>1?1+(val.mult-1)*g:val.mult; return {t:val.stat+" "+fmt(m*100)+" %"+(val.extra?", "+val.extra:"")};
+  }
+  return {t:val};
+}
+function tagOf(kind){ return kind==="whip"||kind==="phys"||kind==="magic"||kind==="weapon" ? ["attack","Attack"] : kind==="heal" ? ["heal","Heal"] : kind==="buff" ? ["buff","Buff"] : ["util","Effect"]; }
+function render(){
+  const s={str:v("str"),int:v("int"),def:Math.min(255,v("def")),hp:Math.max(1,v("hp"))};
+  document.getElementById("atk1").textContent=fmt(atkOf(2));
+  document.getElementById("atk9").textContent=fmt(atkOf(18));
+  document.getElementById("atkmax").textContent=fmt(atkOf(180));
+  const out=[];
+  for(const [action,info] of Object.entries(P)){
+    let rows="";
+    info.rows.forEach((row,i)=>{
+      const [what,kind,,mp,note,flag,change]=row; const [tc,tl]=tagOf(kind);
+      const cells=LEVELS.map((L,k)=>{const r=value(row,L,s);
+        return r.n!==undefined ? `<td class="num${k===2?" hi":""}">${r.n}${r.unit?` <span class="unit">${r.unit}</span>`:""}</td>` : `<td class="sub">${r.t}</td>`;}).join("");
+      let noteText = (bdNew && change && change.note) ? change.note : (note||"");
+      if(mode===2 && kind==="magic"){ const val=(change&&change.value!==undefined)?change.value:row[2]; const [l1,lmax]=rowOf(val); noteText=`row ${l1} → ${lmax}`+(noteText?` · ${noteText}`:""); }
+      rows+=`<tr><td class="attr">${info.labels?info.labels[i]:ATTR[i]}</td><td class="what">${what}${(bdNew&&change)?`<br><span class="changed">decided: ${change.note}</span>`:""}${(!bdNew||!change)&&flag?`<br><span class="flag">${flag}</span>`:""}${bdNew&&change&&flag?`<br><span class="flag">${flag} (fixed by the decided change)</span>`:""}</td><td><span class="tag t-${tc}">${tl}</span></td><td class="mp">${mp}</td>${cells}<td class="sub">${noteText}</td></tr>`;
+    });
+    out.push(`<section class="panel"><h2>${action}<small>${info.sub}</small></h2><div class="table-wrap"><table><thead><tr><th>Attribute</th><th>What it does</th><th>Kind</th><th>MP</th><th class="num">Pair L1</th><th class="num">Pair L9</th><th class="num">L9, all cards</th><th>Hits</th></tr></thead><tbody>${rows}</tbody></table></div></section>`);
+  }
+  document.getElementById("tables").innerHTML=out.join("");
+}
+for(const id of ["str","int","def","hp"]) document.getElementById(id).addEventListener("input",render);
+const MODES=["bd-now","bd-new","bd-rework"];
+MODES.forEach((id,m)=>document.getElementById(id).addEventListener("click",()=>{mode=m;bdNew=m>=1;MODES.forEach((other,k)=>document.getElementById(other).setAttribute("aria-pressed",String(k===m)));render();}));
+render();
+</script>
+
+</body>
+</html>

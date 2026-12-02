@@ -1,0 +1,35 @@
+{
+ "_note": "cue -> [source, clip, volume byte]; source GAMES / EC / CLEAR (PPS effects) or VOICES. Edit, then: rusty_audio.py install (no code rebuild needed unless cue names change).",
+ "rates": {
+  "PPS": 16000,
+  "VOICES": 8000
+ },
+ "cues": {
+  "SE_RUSTY_HOURGLASS": [
+   "GAMES",
+   2,
+   68
+  ],
+  "SE_RUSTY_BOMBER": [
+   "GAMES",
+   0,
+   68
+  ],
+  "SE_RUSTY_SHIELD": [
+   "GAMES",
+   1,
+   68
+  ],
+  "SE_RUSTY_DEATH": [
+   "GAMES",
+   3,
+   68
+  ],
+  "SE_RUSTY_YATTA": [
+   "CLEAR",
+   0,
+   68
+  ]
+ },
+ "_user_2026_11_28": "16 kHz confirmed for the effects. GAMES 0 Bomber, 1 Shield, 2 Time Slow (Hourglass), 3 death; CLEAR 0 'Yatta!'; the Owl has no sound."
+}

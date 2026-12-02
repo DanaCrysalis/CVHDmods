@@ -35,6 +35,8 @@ enum class Mod : uint8_t {
   kArmaCustos,   // mods/glyphs            Catacombs package 10
   kNathan,       // mods/nathan            package 17
   kCatacombs,    // mods/catacombs         package 10 (code lives in its own modules)
+  kShanoaGlyphs, // mods/glyphs            package 20 glyph pack: Arcus, Ascia, Scutum, Umbra, Cubus
+  kRusty,        // mods/rusty             package 23 (character 13, built on Julius)
   kCount
 };
 
@@ -61,6 +63,7 @@ enum class Hook : uint8_t {
   kStatusSummary,    // 8245D9A0 status/equipment screen summary (character, out)
   kIncomingDamage,   // 8244BF10 incoming damage or heal
   kAttackValue,      // 82452658 STR/attack value getter -> f1
+  kGuardStart,       // 82450658 guard start, every owner every frame (owner)
   kCount
 };
 const char* HookName(Hook hook);
@@ -123,4 +126,11 @@ std::recursive_mutex& CollisionLock();
   if (!::hod::Enabled(::hod::Mod::mod)) {             \
     original(ctx, base);                              \
     return;                                           \
+  }
+// The same for an override two mods share without a hub chain: the game's
+// function unchanged only when both are off (each checks its own switch inside).
+#define HOD_PASS_IF_OFF2(mod_a, mod_b, original)                                     \
+  if (!::hod::Enabled(::hod::Mod::mod_a) && !::hod::Enabled(::hod::Mod::mod_b)) {   \
+    original(ctx, base);                                                             \
+    return;                                                                          \
   }

@@ -24,7 +24,7 @@
         "dll/shot/dllshotSoulCm050.dll, dllshotSoulCm068.dll, dllshotSoulCm007.dll (Soma souls 116-118)",
         "dll/shot/dllshotLearnCm068.dll (Charlotte's Lightning Orb, learningset index 26)",
         "soulset_dlc10 / learningset rows, text, enemy sprites and Compendium pictures, VX_ENEMY_CERBERUS sound bank",
-        "Arma Custos (mods/glyphs): glyph 9 row, text, head art, Cerberus boss-chest entry"
+        "Arma Custos (mods/glyphs): the Cerberus boss-chest entry and its old text index 1 (row, text and art moved to package 20 on 2026-11-24)"
       ]
     }
   ],
