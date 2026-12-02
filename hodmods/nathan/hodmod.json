@@ -2,13 +2,13 @@
  "format": "hodmod",
  "format_version": 1,
  "id": "nathan",
- "version": 8,
+ "version": 9,
  "title": "Nathan Graves (Circle of the Moon)",
  "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Nathan Graves as a new character on the Simon character host: the Hunter Whip, Circle of the Moon's Dual Set-up System (10 Action and 10 Attribute cards, all 100 pairs) and the Tackle, run as Lua scripts in the HoD proxy's behaviour engine. Cards drop from enemies and Hard boss chests. His sprites and sounds are made on your machine from your own CotM USA ROM and Simon Belmont DLC. Needs the Simon Belmont DLC.",
  "author": "Dana (danacrysalis), ported by HoD Map Editor",
  "made_with": {
-  "tool": "nathan_v8.py (update)",
-  "version": "8"
+  "tool": "nathan_v9.py (update)",
+  "version": "9"
  },
  "online": "safe",
  "backup": [
@@ -123,7 +123,8 @@
        "host": "simon"
       },
       "seat": 13,
-      "first": 149
+      "first": 149,
+      "sprites": 4294111728
      }
     },
     "data/text/textres18_de.txrc": {
@@ -5473,10 +5474,14 @@
      }
     },
     "data/opd/weapon/wp/": {
-     "kind": "host-weapon-art",
+     "kind": "cotm-nathan-art",
      "params": {
-      "host": "simon"
-     }
+      "files": {
+       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+      }
+     },
+     "take": "data/opd/weapon/wp/"
     },
     "data/opd/player/chost/p_body.opd": {
      "kind": "cotm-nathan-art",
@@ -5484,8 +5489,7 @@
       "files": {
        "graves_down_spike.png": "files/nathan/graves_down_spike.png",
        "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-      },
-      "weapon": "game"
+      }
      },
      "take": "p_nathan.opd"
     },
@@ -5515,8 +5519,7 @@
       "files": {
        "graves_down_spike.png": "files/nathan/graves_down_spike.png",
        "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-      },
-      "weapon": "game"
+      }
      },
      "take": "data/opd/player/nathan/"
     }
@@ -7589,91 +7592,6 @@
    "sha256": "acb7939cb82fdebe0cec79977a5fc55cefc5caa4246367392033669b41f9ff92"
   },
   {
-   "id": "host-weapon-p-wpf0-opd",
-   "target": "data/opd/weapon/wp/p_wpf0.opd",
-   "new": true,
-   "build": {
-    "kind": "cotm-nathan-art",
-    "params": {
-     "files": {
-      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
-      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-     },
-     "weapon": "game"
-    },
-    "output": "p_wpf0.opd"
-   },
-   "sha256": "d93146b3545daa22f281a7a0f864c7d6b082a1fb6c33ed4741ac17b6ac784961"
-  },
-  {
-   "id": "host-weapon-p-wpf1-opd",
-   "target": "data/opd/weapon/wp/p_wpf1.opd",
-   "new": true,
-   "build": {
-    "kind": "cotm-nathan-art",
-    "params": {
-     "files": {
-      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
-      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-     },
-     "weapon": "game"
-    },
-    "output": "p_wpf1.opd"
-   },
-   "sha256": "39067aefaab856aebeb7c684338cd925df4b7c06e0a2fb1171f94bef452e53cf"
-  },
-  {
-   "id": "host-weapon-p-wpf2-opd",
-   "target": "data/opd/weapon/wp/p_wpf2.opd",
-   "new": true,
-   "build": {
-    "kind": "cotm-nathan-art",
-    "params": {
-     "files": {
-      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
-      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-     },
-     "weapon": "game"
-    },
-    "output": "p_wpf2.opd"
-   },
-   "sha256": "74bd747b9862372df5796a43ef4cda53c6611270547cb15d957dcdfa98df6737"
-  },
-  {
-   "id": "host-weapon-c-wpf0-col",
-   "target": "data/opd/weapon/wp/c_wpf0.col",
-   "new": true,
-   "build": {
-    "kind": "cotm-nathan-art",
-    "params": {
-     "files": {
-      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
-      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-     },
-     "weapon": "game"
-    },
-    "output": "c_wpf0.col"
-   },
-   "sha256": "26bcd18c48a6d7f87f5c1d0bb4d18eadb10baa0d1fc546a9f4e47afee8e2a246"
-  },
-  {
-   "id": "host-weapon-f-wpf0-csr",
-   "target": "data/opd/weapon/wp/f_wpf0.csr",
-   "new": true,
-   "build": {
-    "kind": "cotm-nathan-art",
-    "params": {
-     "files": {
-      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
-      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-     },
-     "weapon": "game"
-    },
-    "output": "f_wpf0.csr"
-   },
-   "sha256": "975a54a18fa77913caf7eb4ce3525b332302859f1d1a82cd39f8430365af2320"
-  },
-  {
    "id": "host-equip-bits-guardset",
    "target": "data/player/guardset.dat",
    "build": {
@@ -7886,8 +7804,7 @@
       "files": {
        "graves_down_spike.png": "files/nathan/graves_down_spike.png",
        "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-      },
-      "weapon": "game"
+      }
      },
      "output": "dss_art.json"
     },

@@ -503,9 +503,11 @@ hod.on("after_update", function(p, dt)
     if s.action == MARS or pluto9 then clip = 32
     else clip = 2 + s.attribute * 3 + ((motion == 188 or motion == 192) and 1 or motion == 189 and 2 or 0) end
   end
-  if clip ~= v.clip then   -- (the whip's row 0x91 only, as the compiled clip)
-    v.clip = clip
-    if clip then hod.weapon_clip(p, clip, 0x91) else hod.weapon_clip(p, nil) end
+  if clip ~= v.clip then   -- (the Hunter Whip's row only, dss.json whip_row: his package's, as the compiled clip's
+    v.clip = clip           -- 0x91 was the compiled package's; an older dss.json without it: any row)
+    local row = S.whip_row
+    if math.type(row) ~= "integer" or row < 0 or row > 65535 then row = nil end
+    if clip then hod.weapon_clip(p, clip, row) else hod.weapon_clip(p, nil) end
   end
   -- Jupiter + Griffin: the moving shield is up while walking (MovingShield)
   s.shield = active_pair(p, s, JUPITER, 6) and s.moving and (s.held & 3) ~= 0 and (s.held & 3) ~= 3
@@ -528,7 +530,8 @@ hod.on("attack", function(p, hit)
   local v, s = state_of(p)
   if not alive(p) then return end
   local on = active(p, s)
-  if on and s.action == PLUTO and s.attribute == 8 then return {scale = 0} end   -- (cancel is ignored: 1 damage)
+  -- (cancel drops the hit on HoD Tools after 0.6.1; older tools ignore it, and scale = 0 leaves 1 damage)
+  if on and s.action == PLUTO and s.attribute == 8 then return {cancel = true, scale = 0} end
   local out
   if on and fire(s) then
     local e = element(s)
@@ -587,6 +590,16 @@ hod.on("hurt", function(target, source, amount, elements, status)
   end
   if s.shield then return {cancel = true} end
 end, BY_CHARACTER)
+
+-- Pluto + Unicorn: his native sub-weapons' hits do nothing either. hurt's 6th argument `by` is the player behind the
+-- source (HoD Tools after 0.6.1; nil before, so nothing changes there). No filter: an enemy target never matches the
+-- character filter.
+hod.on("hurt", function(target, source, amount, elements, status, by)
+  if not by or by == target then return end
+  local v = hod.vars(by)
+  local s = v and v.dss
+  if s and active_pair(by, s, PLUTO, 8) then return {cancel = true} end
+end)
 
 -- ---- step 4: the projectile pool (nathan_projectiles_guest.h, nathan_dss_combinations.h) ---------------------------
 -- Dana's 16-slot pool as Lua tables in the DSS state (s.pool), moved in after_update; damage by hod.strike at the
@@ -1600,14 +1613,9 @@ local MARS_ROWS = {91, 94, 97, 100, 103, 106, 109, 115, 118, 121}
 local STAGE = 0
 if DRAW_ON then hod.on("stage_start", function() STAGE = STAGE + 1 end) end
 local FX_PALETTE = "p_wpf0"   -- (the invisible weapon's resource: Dana's effect palette)
--- Simon's weapons never load p_wpf0 for the host: it is loaded here as a mod sprite, which the proxy loads with each
--- stage once the mod serves it as a game file (with its palette c_wpf0.col and page beside it; the make_hodmods side
--- is still to come: until then the proxy logs "no art" for it and nothing changes); the game registers it by its name,
--- so palette_of's lookup finds it (until then the palette_of layers are skipped and the Skeleton's frames draw with
--- the body's own palette). Never drawn itself.
-if DRAW_ON and hod.sprite and not pcall(hod.sprite, "data/opd/weapon/wp/p_wpf0.opd") then
-  hod.log("warn", "dss: p_wpf0 can't be loaded as a mod sprite: the effect palette shows only if the game loads it")
-end
+-- The game loads p_wpf0 itself: it is the Hunter Whip's sprite (his weapon row names p_wpf0-2, in his package, as the
+-- compiled Nathan's), and it registers it by its name, so palette_of's lookup finds it (until it is loaded the
+-- palette_of layers are skipped and the Skeleton's frames draw with the body's own palette). Never drawn itself.
 -- a draw's options for frame f: the effect palette on the shared DSS effect frames
 local PAL = nil   -- (whether this engine's hod.draw takes palettes: probed once with an invisible draw)
 local BPAL = nil   -- (false: this engine's hod.body_override takes no palette_of, found at its first use)

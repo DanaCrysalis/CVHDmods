@@ -360,6 +360,7 @@
  "jupiter_cockatrice_penalty": -50,
  "heart_mp_multiplier": 2.0,
  "mastery_bonus": 0.2,
+ "whip_row": 149,
  "int_lck_bonus": 1.25,
  "jupiter_invulnerable_seconds": 4,
  "jupiter_half": 0.5,

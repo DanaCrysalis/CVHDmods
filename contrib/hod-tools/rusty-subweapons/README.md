@@ -4,6 +4,17 @@ From HoD Tools' `examples/lua/thrown_subweapon/` (paths below starting `docs/` o
 this repository). The engine side of your request is built: the only gap was the throw frame, now the `cast_fire`
 event, and `hod.claim_skill` takes `kind = "subweapon"`. Spec: `BEHAVIOUR_API_SPEC.md`, "Dana's request 9".
 
+**`mods/rusty/README.md` lists three reasons she stays native. All three are in HoD Tools after 0.6.1:**
+
+- **A Julius host template:** `host:julius` (his whip in every direction, the diagonals, the Magnes swing), like
+  `host:simon` for Nathan.
+- **A PC-98 disk-image source:** `pc98-hdi` (HDI/NHD images, the Japanese release and the English patch told apart
+  by hash), with `rom-sprite` source `pc98-tbl` and `rom-sound` sources `pc98-voice` / `pc98-pps`, so her art and
+  voice are made on the player's PC from their own disk, with her own draw offsets.
+- **No guest DLL needed:** her four sub-weapons as Lua actors (below); Time Slow and Shadow Dance map onto
+  `hod.modifier` and `hurt` (see "Rusty's four").
+
+So a `.hodmod` Rusty is possible without native code. Nothing of hers was built on our side.
 
 `main.lua` is a worked example for porting a compiled sub-weapon shot module (Rusty's four, Dana's request 9) to a
 script. It throws a spinning blade drawn from Rusty's PC-98 art, hits through the game's own collider and bursts on a

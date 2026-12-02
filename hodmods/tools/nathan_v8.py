@@ -285,6 +285,14 @@ def change_main_lua(t):
 
 def build():
     man, files, d = dropin.unpack_fresh("nathan")
+    change(man, files)
+    dropin.write_work(d, man, files)
+    print("nathan v8 written to", d)
+    return dropin.main(["pack", "nathan"])
+
+
+def change(man, files):
+    """The version 8 changes, in place, on the shipped version 7 (man, files); nathan_v9.py builds on them."""
     assert man["version"] == 7, "the shipped nathan is version %s: check this builder against it" % man["version"]
     man["version"] = 8
     man["made_with"] = {"tool": "nathan_v8.py (update)", "version": "8"}
@@ -297,9 +305,6 @@ def build():
     lua = files[DIR + "dss.lua"].decode("utf-8")
     files[DIR + "dss.lua"] = change_dss_lua(lua).encode("utf-8")
     files[DIR + "main.lua"] = change_main_lua(files[DIR + "main.lua"].decode("utf-8")).encode("utf-8")
-    dropin.write_work(d, man, files)
-    print("nathan v8 written to", d)
-    return dropin.main(["pack", "nathan"])
 
 
 if __name__ == "__main__":
