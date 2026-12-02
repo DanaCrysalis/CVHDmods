@@ -1,0 +1,358 @@
+diff --git a/tools/make_hodmods.py b/tools/make_hodmods.py
+index 83d65e5..c0bec11 100644
+--- a/tools/make_hodmods.py
++++ b/tools/make_hodmods.py
+@@ -1980,8 +1986,7 @@ def cotm_rom(path=COTM_ZIP):
+ def nathan_files(read, rom, files, host=False):
+     """The nathan mod's overlays, card-icon frames and nathan-dss data entry, made on the player's files and ROM: ->
+     (overlays, [feature data], {target: bytes}, {data file: bytes}, info). host (the host-only build): the Tackle's
+-    mask names the host Nathan, no compiled Nathan's permission bits, no feature data; the art run is NATHAN_HOST_ART
+-    and the data files hold its weapon sprite files too (nathan_host_weapon_overlays)."""
++    mask names the host Nathan, no compiled Nathan's permission bits, no feature data; the art run is NATHAN_HOST_ART."""
+     from hodlib import nathan_text
+     overlays, made = [], {}
+ 
+@@ -2068,8 +2073,6 @@ def nathan_files(read, rom, files, host=False):
+     assert struct.unpack_from(">I", mart, 8)[0] == TACKLE_ART + 1 and \
+         struct.unpack_from(">IIII", mart, 16 + 60 * TACKLE_ART)[1:3] == (TACKLE_TEXT, TACKLE_TEXT)
+     data = {"nathan-dss.dat": dat, resrecipes.NATHAN_DSS_ART: outputs[resrecipes.NATHAN_DSS_ART]}
+-    if host:
+-        data.update((n, outputs[n]) for n in NATHAN_HOST_WEAPON_FILES)
+     return overlays, feature_data, made, data, {"card_frames": frames, "art_files": len(outputs)}
+ 
+ 
+@@ -2110,14 +2113,20 @@ NATHAN_HOST_BUILT = 18     # (the package's number as built: the loader picks it
+ NATHAN_HOST_SEAT = 13      # (his preferred seat; the loader seats him per start, CHARACTER_HOST_DESIGN.md §12d)
+ NATHAN_HOST_DEF = "data/player/player_test%d.def" % NATHAN_HOST_SEAT
+ NATHAN_HOST_WEAPON = 0x95  # (his weapon row's index: Nathan's 0x91-0x92, the test characters' 0x93-0x94, Shield Rod 0xA0)
++# (his whip's sprite ids: the compiled Nathan's, nathan_weapon_params: Dana's invisible whip p_wpf0-2, whose hit clips
++# fit the whip his body frames draw and hold the DSS clips 2-32 dss.lua's hod.weapon_clip plays; never Simon's
++# visible p_wpaa-ac with his shorter reach, which 0.6.0-0.6.1 gave him: two whips, a short hit area)
++NATHAN_HOST_WHIP_SPRITES = 0xFF000000 | 0xF2 << 16 | 0xF1 << 8 | 0xF0
+ NATHAN_HOST_CARD_SWAP = NATHAN_HOST_WEAPON + 1   # (0x96, item 0xC9: Card Swap, the table's utility row 1)
+ NATHAN_HOST_CARD_SWAP_TEXT = {"en": list(CARD_SWAP_TEXT)}
+ NATHAN_HOST_WHIP_TEXT = {"en": ["Hunter Whip", "The whip of the Hunter.\nHeld on the character host."]}
+ # (the host's per-seat files, taken from his art and voice runs: placeholder name -> (kind, params, output))
+-# (the art run: NATHAN_ART with weapon "game", so its invisible weapon sprite p_wpf0 and that sprite's palette and page
+-# are new game files, NATHAN_HOST_WEAPON_FILES (nathan_host_weapon_overlays), which dss.lua loads as a mod sprite
+-# (hod.sprite: game files only) for its palette_of "p_wpf0": Simon's weapons never load it)
+-NATHAN_HOST_ART = dict(NATHAN_ART, weapon="game")
++# (the art run: the compiled package's, NATHAN_ART (weapon in the package): its invisible weapon sprites p_wpf0-2 and
++# their palette and page NATHAN_HOST_WEAPON_FILES are the Hunter Whip's (NATHAN_HOST_WHIP_SPRITES) in his package's
++# weapon folder, NATHAN_HOST_WHIP; the game loads p_wpf0 for the whip, which is the sprite dss.lua's palette_of
++# "p_wpf0" names, as the compiled Nathan's effect palette. No game-file copies: his installed package would shadow
++# them, which the Loader reports as a clash)
++NATHAN_HOST_ART = NATHAN_ART
+ NATHAN_HOST_WEAPON_FILES = ("p_wpf0.opd", "p_wpf1.opd", "p_wpf2.opd", "c_wpf0.col", "f_wpf0.csr")
+ NATHAN_HOST_TAKES = {"data/opd/player/chost/p_body.opd": ("cotm-nathan-art", NATHAN_HOST_ART, "p_nathan.opd"),
+                      "data/sound/VX_CH.xsb": ("cotm-nathan-bank", {}, "VX_NATHN.xsb"),
+@@ -2129,6 +2138,10 @@ NATHAN_HOST_TAKES = {"data/opd/player/chost/p_body.opd": ("cotm-nathan-art", NAT
+ # palette without a folder and the game looks for them beside it; the stock characters' sprites are preloaded by name,
+ # which is why test13's stand-in drew from simon/, but Nathan's are loaded only when seat 12 plays.)
+ NATHAN_HOST_PAGES = {"data/opd/player/chost/": ("cotm-nathan-art", NATHAN_HOST_ART, "data/opd/player/nathan/")}
++# (the Hunter Whip's sprites p_wpf0-2 and their page and palette in his package's own weapon folder: the game looks for
++# a DLC row's weapon sprites in the package that holds the row, CHARACTER_HOST_DESIGN.md 12j; the same run's weapon
++# folder)
++NATHAN_HOST_WHIP = {"data/opd/weapon/wp/": ("cotm-nathan-art", NATHAN_HOST_ART, "data/opd/weapon/wp/")}
+ 
+ 
+ # His cards on the host seat (docs/research/charhost/HOST_CARDS_RE.md P3): the def's equipment-row mask (+0x2C, Simon's
+@@ -2161,8 +2174,8 @@ def nathan_host_package():
+     with seat_names the body sprite and voice banks the compiled package makes (the same kinds and params, so one run
+     each) at the host's placeholders, moved to the seat's names (chost<seat>/p_body.opd, VX_CH<seat>, VXJ_CH<seat>),
+     with the sprite's palette and pages (c_nath.col, f_nathanNN.csr, f_ndssN.csr: NATHAN_HOST_PAGES) beside it in
+-    chost<seat>/ (an .opd names them without a folder). The Hunter Whip's art (Simon's p_wpaa-ac and their pages and
+-    palettes) comes from the player's own DLC 15 (equipment.package_make: host-weapon-art)."""
++    chost<seat>/ (an .opd names them without a folder). The Hunter Whip's sprites are Dana's invisible p_wpf0-2
++    (NATHAN_HOST_WHIP_SPRITES) in his package's weapon folder (NATHAN_HOST_WHIP), so no host-weapon-art."""
+     from charhost import equipment, template as T
+     t = T.load("simon")
+     make = {NATHAN_HOST_DEF: {"kind": "def-clone", "params": {
+@@ -2171,7 +2184,8 @@ def nathan_host_package():
+                 "bits": NATHAN_HOST_CARD_BITS, "text_ids": NATHAN_HOST_TEXT_IDS}},
+             "data/menu/": {"kind": "nathan-menu-art", "params": dict(NATHAN_MENU, seat=NATHAN_HOST_SEAT)}}
+     make.update(equipment.package_make(t, NATHAN_HOST_SEAT, NATHAN_HOST_WEAPON, NATHAN_HOST_BUILT,
+-                                       NATHAN_HOST_WHIP_TEXT, [NATHAN_HOST_CARD_SWAP_TEXT]))
++                                       NATHAN_HOST_WHIP_TEXT, [NATHAN_HOST_CARD_SWAP_TEXT],
++                                       sprites=NATHAN_HOST_WHIP_SPRITES))
+     from hodlib import nathan_text
+     for lang in equipment.LANGS:   # (his name, biography and short name at groups 6-8: NATHAN_HOST_TEXT_IDS; the card
+         # names (13) and rules, the 100 pair descriptions and the Tackle (14), as the compiled package's banks: dss.lua's
+@@ -2180,26 +2194,13 @@ def nathan_host_package():
+         bank["strings"] = bank["strings"] + [[g, {"text": x}] for g, x in zip((6, 7, 8), NATHAN_NAME[lang])] + \
+             [[13, {"text": t}] for t in nathan_text.names(lang)] + \
+             [[14, {"text": t}] for t in nathan_text.descriptions(lang)]
+-    for rel, (kind, params, out) in list(NATHAN_HOST_TAKES.items()) + list(NATHAN_HOST_PAGES.items()):
++    for rel, (kind, params, out) in (list(NATHAN_HOST_TAKES.items()) + list(NATHAN_HOST_PAGES.items()) +
++                                     list(NATHAN_HOST_WHIP.items())):
+         make[rel] = {"kind": kind, "params": params, "take": out}
+     return {"id": NATHAN_HOST_PKG, "title": "Nathan Graves (host)", "built_package": NATHAN_HOST_BUILT,
+             "max_package": 63, "seat_names": True, "make": make}
+ 
+ 
+-def nathan_host_weapon_overlays(read, art):
+-    """The host Nathan's invisible weapon sprite files as new game files (NATHAN_HOST_ART's run, weapon "game"): art
+-    {name: bytes} of that run. dss.lua loads p_wpf0 for its palette_of (his Pluto and Black Dog effects)."""
+-    out = []
+-    for name in NATHAN_HOST_WEAPON_FILES:
+-        target = resrecipes.output("cotm-nathan-art", resrecipes.parse("cotm-nathan-art", NATHAN_HOST_ART), name)[1]
+-        if read(target) is not None:
+-            raise SystemExit("the game already has a %s" % target)
+-        out.append({"id": "host-weapon-%s" % name.replace(".", "-").replace("_", "-"), "target": target, "new": True,
+-                    "build": {"kind": "cotm-nathan-art", "params": NATHAN_HOST_ART, "output": name},
+-                    "sha256": hashlib.sha256(art[name]).hexdigest()})
+-    return out
+-
+-
+ def nathan_host_overlays(read, made):
+     """The host Nathan's equipment bits (charhost equipment.bits_overlays: his bit, by reference, on every armour and
+     sub-weapon row with Simon's), after the compiled Nathan's own overlays. made: {target: bytes} those leave (with
+@@ -2268,6 +2269,7 @@ def nathan_host_dss():
+         "mp_regen_per_second": nm.MP_REGEN_PER_SECOND, "native_mp_regen": 1.0,
+         "pluto_griffin_boots": 100, "jupiter_cockatrice_penalty": -50,
+         "heart_mp_multiplier": 2.0, "mastery_bonus": 0.2,
++        "whip_row": NATHAN_HOST_WEAPON,   # (the Hunter Whip's WEPN row: dss.lua's hod.weapon_clip filter)
+         "int_lck_bonus": 1.25, "jupiter_invulnerable_seconds": 4, "jupiter_half": 0.5, "neptune_resist": 0.5,
+         "neptune_flash_seconds": 0.5, "pluto_kill_damage": 1000000,
+         "sounds": {"start": 300, "summon": 349},
+@@ -2385,10 +2387,9 @@ def nathan_host_only(exe, content=None, cotm=COTM_ZIP):
+     """(manifest, carried files) of the host-only Nathan (version 7; the release after 0.5.5: no compiled Dana mod, no
+     mod-specific HoD proxy code, user 2026-12-01): Nathan on the Simon character host (H6), his DSS in Lua (dss.lua),
+     seated per start. One package (nathan_host_package: his def, whip row, text banks with the cards' and pairs' texts,
+-    menu art, the body sprite and voice banks), the base-game overlays the compiled build had but its permission bits
++    menu art, the body sprite and voice banks, his invisible whip p_wpf0-2), the base-game overlays the compiled build had but its permission bits
+     (the Tackle, its text, card drops, Hard boss chests, the card icon's frames), his equipment bits on Simon's armour
+-    and sub-weapons, his invisible weapon sprite files as new game files (dss.lua's palette_of "p_wpf0") and the
+-    behaviour block (scripts, data, host entry, his card icon as a menu_icons row). No player module, no features."""
++    and sub-weapons and the behaviour block (scripts, data, host entry, his card icon as a menu_icons row). No player module, no features."""
+     read, _stack = glyph_reader(exe, content)
+     rom = cotm_rom(cotm)
+     files = nathan_carried()
+@@ -2396,7 +2397,7 @@ def nathan_host_only(exe, content=None, cotm=COTM_ZIP):
+         raise SystemExit("the Simon Belmont DLC (official package 15) is not installed")
+     packages = [nathan_host_package()]
+     overlays, _feature_data, made, data, info = nathan_files(read, rom, files, host=True)
+-    overlays = overlays + nathan_host_weapon_overlays(read, data) + nathan_host_overlays(read, made)
++    overlays = overlays + nathan_host_overlays(read, made)
+     bh_block, bh_files = nathan_host_behaviour(nathan_host_uuid(), data[resrecipes.NATHAN_DSS_ART])
+     files.update(bh_files)
+     items = nathan_items(True)
+@@ -2404,8 +2405,8 @@ def nathan_host_only(exe, content=None, cotm=COTM_ZIP):
+         NATHAN_HOST_PKG, NATHAN_HOST_BUILT, len(packages[0]["make"]), len(overlays),
+         sum("enabled_if" in o for o in overlays), info["card_frames"]))
+     m = {
+-        "format": "hodmod", "format_version": 1, "id": "nathan", "version": 9,   # (raise it with any change; 9: Card
+-        # Swap row, above Dana's v8 update)
++        "format": "hodmod", "format_version": 1, "id": "nathan", "version": 10,   # (raise it with any change; 10: his
++        # own invisible whip p_wpf0-2 again and the DSS whip clips on his row; 9: Card Swap row, above Dana's v8 update)
+         "title": "Nathan Graves (Circle of the Moon)",
+         "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Nathan Graves as a new "
+                    "character on the Simon character host: the Hunter Whip, Circle of the Moon's Dual Set-up System "
+diff --git a/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.lua b/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.lua
+index 3ff2b50..e4827dc 100644
+--- a/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.lua
++++ b/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.lua
+@@ -500,9 +500,11 @@ hod.on("after_update", function(p, dt)
+     if s.action == MARS or pluto9 then clip = 32
+     else clip = 2 + s.attribute * 3 + ((motion == 188 or motion == 192) and 1 or motion == 189 and 2 or 0) end
+   end
+-  if clip ~= v.clip then   -- (the whip's row 0x91 only, as the compiled clip)
+-    v.clip = clip
+-    if clip then hod.weapon_clip(p, clip, 0x91) else hod.weapon_clip(p, nil) end
++  if clip ~= v.clip then   -- (the Hunter Whip's row only, dss.json whip_row: his package's, as the compiled clip's
++    v.clip = clip           -- 0x91 was the compiled package's; an older dss.json without it: any row)
++    local row = S.whip_row
++    if math.type(row) ~= "integer" or row < 0 or row > 65535 then row = nil end
++    if clip then hod.weapon_clip(p, clip, row) else hod.weapon_clip(p, nil) end
+   end
+   -- Jupiter + Griffin: the moving shield is up while walking (MovingShield)
+   s.shield = active_pair(p, s, JUPITER, 6) and s.moving and (s.held & 3) ~= 0 and (s.held & 3) ~= 3
+@@ -1526,14 +1528,10 @@ local MARS_ROWS = {91, 94, 97, 100, 103, 106, 109, 115, 118, 121}
+ local STAGE = 0
+ if DRAW_ON then hod.on("stage_start", function() STAGE = STAGE + 1 end) end
+ local FX_PALETTE = "p_wpf0"   -- (the invisible weapon's resource: Dana's effect palette)
+--- Simon's weapons never load p_wpf0 for the host: it is loaded here as a mod sprite, which the proxy loads with each
+--- stage once the mod serves it as a game file (with its palette c_wpf0.col and page beside it; the make_hodmods side
+--- is still to come: until then the proxy logs "no art" for it and nothing changes); the game registers it by its name,
+--- so palette_of's lookup finds it (until then the palette_of layers draw with the sprite's own palette at row 0, since
+--- ddc859d, and the Skeleton's frames draw with the body's own palette). Never drawn itself.
+-if DRAW_ON and hod.sprite and not pcall(hod.sprite, "data/opd/weapon/wp/p_wpf0.opd") then
+-  hod.log("warn", "dss: p_wpf0 can't be loaded as a mod sprite: the effect palette shows only if the game loads it")
+-end
++-- The game loads p_wpf0 itself: it is the Hunter Whip's sprite (his weapon row names p_wpf0-2, in his package, as the
++-- compiled Nathan's), and it registers it by its name, so palette_of's lookup finds it (until it is loaded the
++-- palette_of layers draw with the sprite's own palette at row 0, since ddc859d, and the Skeleton's frames draw with
++-- the body's own palette). Never drawn itself.
+ -- a draw's options for frame f: the effect palette on the shared DSS effect frames
+ local PAL = nil   -- (whether this engine's hod.draw takes palettes: probed once with an invisible draw)
+ local BPAL = nil   -- (false: this engine's hod.body_override takes no palette_of, found at its first use)
+diff --git a/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.json b/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.json
+index 53dda42..05eddba 100644
+--- a/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.json
++++ b/tools/hodproxy/behaviour/proof/proof-nathan-host/dss.json
+@@ -360,6 +360,7 @@
+  "jupiter_cockatrice_penalty": -50,
+  "heart_mp_multiplier": 2.0,
+  "mastery_bonus": 0.2,
++ "whip_row": 149,
+  "int_lck_bonus": 1.25,
+  "jupiter_invulnerable_seconds": 4,
+  "jupiter_half": 0.5,
+diff --git a/tools/hodproxy/behaviour/proof/proof-nathan-host/offline/test_dss.lua b/tools/hodproxy/behaviour/proof/proof-nathan-host/offline/test_dss.lua
+index 825a90f..0049883 100644
+--- a/tools/hodproxy/behaviour/proof/proof-nathan-host/offline/test_dss.lua
++++ b/tools/hodproxy/behaviour/proof/proof-nathan-host/offline/test_dss.lua
+@@ -117,6 +117,7 @@ local function mock(with_art)
+   local data = {dss = json(assert(read_file(DIR .. "dss.json"), "dss.json")), items = ITEMS, ["dss-art"] = art,
+                 commands = json(assert(read_file(DIR .. "commands.json"), "commands.json")),
+                 ["dss-text"] = not NO_TEXT and {package = 17, text_bank = 0x44000000} or nil}
++  if NO_WHIP_ROW then data.dss.whip_row = nil end   -- (an older dss.json: the clip on any row)
+   M.strikes, M.draws, M.floor_y, M.touch, M.enemy, M.roll, M.anchors = {}, {}, 1e9, false, nil, 5, {}
+   local hod, vars = {}, {}
+   function hod.data(n) return assert(data[n], "hod.data: no data " .. n) end
+@@ -518,8 +519,7 @@ s = turn_on(M, p)
+ local fxd = last_draw(M, 5641) or last_draw(M, 5642)
+ check(fxd and fxd[4].palette_of == "p_wpf0" and fxd[4].palette == nil,
+       "Apollo + Golem's fields (shared effect frames) drawn with p_wpf0's palette")
+-check(#M.sprites == 1 and M.sprites[1] == "data/opd/weapon/wp/p_wpf0.opd",
+-      "p_wpf0 (the effect palette's resource) loaded as a mod sprite at load")
++check(#M.sprites == 0, "p_wpf0 (the effect palette's resource) is not loaded as a mod sprite: the whip loads it")
+ -- Pluto + Black Dog: drawn as the Skeleton (fx 99's sequence over the anim's frame); Mars + Serpent's swing effect
+ M = mock(true) D = M.env.DSS
+ p = player("pluto", "black-dog", {mp = 50, body = {frame = 10}})
+@@ -615,13 +615,22 @@ p = player("pluto", "salamander", {mp = 50})
+ p.fields["equip.8"] = 0x60F
+ s = turn_on(M, p, 1)
+ check(M.footers[ITEMS.salamander.id][2] == S.cost.crash[1], "Pluto + Salamander: MP = the knife's Item Crash cost")
+--- the whip's clip only on its row 0x91
++-- the whip's clip only on his whip's row (dss.json whip_row: the host package's 0x95, not the compiled 0x91)
+ M = mock(true) D = M.env.DSS
+ p = player("mercury", "salamander", {mp = 50})
+ s = turn_on(M, p, 40)
+ p.fields.state, p.fields.motion = 23, 187
+ step(M, p, 0x20)
+-check(M.clips[#M.clips] == 2 and M.clip_rows[#M.clip_rows] == 0x91, "the whip's clip for weapon row 0x91 only")
++check(S.whip_row == 0x95 and M.clips[#M.clips] == 2 and M.clip_rows[#M.clip_rows] == 0x95,
++      "the whip's clip for weapon row 0x95 (dss.json whip_row) only")
++NO_WHIP_ROW = true
++M = mock(true) D = M.env.DSS
++p = player("mercury", "salamander", {mp = 50})
++s = turn_on(M, p, 40)
++p.fields.state, p.fields.motion = 23, 187
++step(M, p, 0x20)
++check(M.clips[#M.clips] == 2 and M.clip_rows[#M.clip_rows] == false, "no whip_row in dss.json: the clip on any row")
++NO_WHIP_ROW = nil
+ -- no dss-text: one warning, footers but no texts
+ NO_TEXT = true
+ M = mock(true) D = M.env.DSS
+diff --git a/tools/hodlib/test_nathan_mod.py b/tools/hodlib/test_nathan_mod.py
+index f497d88..ad190e9 100644
+--- a/tools/hodlib/test_nathan_mod.py
++++ b/tools/hodlib/test_nathan_mod.py
+@@ -15,6 +15,7 @@ only), the built nathan.hodmod and familiars.hodmod and, for Familiars, the SotN
+ import hashlib
+ import json
+ import os
++import re
+ import shutil
+ import struct
+ import sys
+@@ -254,8 +255,8 @@ def real(tmp, built=BUILT):
+     check(g.id == "nathan" and m["online"] == "safe" and m["backup"] == ["saves"] and
+           set(m["needs"]) == {"packages", "resources", "cotm-convert", "file-overlay", "table-edit", "sprite-edit",
+                               "item-slots", "behaviour"} and
+-          len(m["item_slots"]) == 20 and m["version"] == 9,
+-          "nathan.hodmod v9: online safe, saves backed up, needs %s (no nathan-dss, no card-icon)" %
++          len(m["item_slots"]) == 20 and m["version"] == 10,
++          "nathan.hodmod v10: online safe, saves backed up, needs %s (no nathan-dss, no card-icon)" %
+           ", ".join(m["needs"]))
+     check({f["id"] for f in m["features"]} == {"behaviour", "kinds"},
+           "features: only the engine's (behaviour, kinds): no HoD proxy feature of his own (%s)" %
+@@ -286,9 +287,10 @@ def real(tmp, built=BUILT):
+     kinds_of = {k: v["kind"] for k, v in spec["make"].items()}
+     check("data/player/dllTest12.dll" not in kinds_of and "nathan-module" not in kinds_of.values() and
+           kinds_of.get(make_hodmods.NATHAN_HOST_DEF) == "def-clone" and kinds_of.get("data/menu/") == "nathan-menu-art"
+-          and all(spec["make"][k]["params"] == make_hodmods.NATHAN_HOST_ART for k, v in kinds_of.items()
+-                  if v == "cotm-nathan-art"),
+-          "its make: def from host simon, menu art, the art run with weapon \"game\" (one run); no module")
++          and all(spec["make"][k]["params"] == make_hodmods.NATHAN_HOST_ART == make_hodmods.NATHAN_ART
++                  for k, v in kinds_of.items() if v == "cotm-nathan-art"),
++          "its make: def from host simon, menu art, the compiled package's art run (one run, the whip in his "
++          "package); no module")
+     rs = m["resources"]
+     check(rs["sources"][0]["kind"] == "gba-rom" and rs["sources"][0]["accept"][0]["game_code"] == "AAME" and
+           rs["files"] == [{"name": "raw/cotm/rom.gba", "from": "cotm", "get": {"offset": 0, "size": 8 << 20},
+@@ -313,15 +315,13 @@ def real(tmp, built=BUILT):
+     wp_ov = [o for o in m["overlays"] if o["id"].startswith("host-weapon-")]
+     check(len(host_ov) == 8 and host_dlc == 6 and m["overlays"][-len(host_ov):] == host_ov,
+           "his equipment bits: 8 tables (6 on DLC), last")
+-    check(sorted(o["target"] for o in wp_ov) == sorted("data/opd/weapon/wp/" + n
+-                                                       for n in make_hodmods.NATHAN_HOST_WEAPON_FILES) and
+-          all(o["new"] and o["build"]["params"] == make_hodmods.NATHAN_HOST_ART for o in wp_ov),
+-          "p_wpf0 (its palette and pages p_wpf1-2, c_wpf0, f_wpf0) as new game files from his own art run")
++    check(not wp_ov and not any(o["target"].startswith("data/opd/weapon/wp/") for o in m["overlays"]),
++          "no game-file copies of p_wpf0-2 (his package carries them: an installed package would shadow them)")
+     check(ov_kinds.count("table-row") == 1 and ov_kinds.count("text-add") == 6 and ov_kinds.count("table-bits") == 8
+           and ov_kinds.count("enemy-drops") == 2 and ov_kinds.count("chest-items") == 10 and
+-          ov_kinds.count("card-icon-art") == 2 and ov_kinds.count("cotm-nathan-art") == 5,
++          ov_kinds.count("card-icon-art") == 2 and ov_kinds.count("cotm-nathan-art") == 0,
+           "overlays: the Tackle, its text in six base banks, 2 drop tables, 10 Hard boss chests, the card icon, his 8 "
+-          "bits tables, his 5 weapon files; no compiled Nathan's permission bits (%d)" % len(ov_kinds))
++          "bits tables; no compiled Nathan's permission bits (%d)" % len(ov_kinds))
+     tackle = next(o for o in m["overlays"] if o["id"] == "tackle")
+     check(tackle.get("raw_params") is not None and
+           [0x2C, "u32", {"character": hu, "as": "bit"}] in tackle["raw_params"]["set"],
+@@ -348,10 +348,8 @@ def real(tmp, built=BUILT):
+     last = {o["target"]: o for o in m["overlays"]}
+     check(len(files) == len(last) and all(sha(files[t]) == o["sha256"] for t, o in last.items()),
+           "every overlay's file comes out as the mod's sha256 says (%d files)" % len(files))
+-    check(all(t in files and stack.original(t) is None for t in ("data/opd/weapon/wp/" + n for n in
+-                                                               make_hodmods.NATHAN_HOST_WEAPON_FILES)) and
+-          files["data/opd/weapon/wp/p_wpf0.opd"][:4] != b"\0\0\0\0",
+-          "p_wpf0.opd and its files are served as new game files (dss.lua's hod.sprite finds them)")
++    check(not any(t.startswith("data/opd/weapon/wp/") for t in files),
++          "no weapon sprite is served as a game file (p_wpf0-2 are his package's)")
+     check(r["plan"]["feature_data"] == {} and r["plan"]["feature_values"] == {"card-icon": {"card_frame": 180,
+                                                                                             "card_dim_frame": 181}},
+           "no feature data; the card icon run's frames (180/181, Dana's) for the menu_icons row")
+@@ -429,8 +427,11 @@ def real(tmp, built=BUILT):
+           struct.unpack_from(">I", hd, 0x34)[0] == 0xC9, "Card Swap: named at index 1 of groups 0/1, his def's word 1")
+     check("data/opd/player/chost13/p_ch13.opd" in hp and "data/sound/VX_CH13.xwb" in hp and "data/menu/ui_face12.dds" in hp
+           and not any("nathan/" in k or "NATHN" in k or k.endswith((".dll", ".h", "nathan-dss.dat")) or
+-                      k.startswith("data/opd/weapon/wp/p_wpf") for k in hp),
+-          "body sprite, voice banks and menu art at seat 13's names; no module, headers, feature data or weapon copy")
++                      (k.startswith("data/opd/weapon/wp/") and not re.fullmatch(
++                          r"data/opd/weapon/wp/(p_wpf[0-2]\.opd|c_wpf0\.col|f_wpf0\.csr)", k)) for k in hp) and
++          all("data/opd/weapon/wp/" + n in hp for n in make_hodmods.NATHAN_HOST_WEAPON_FILES),
++          "body sprite, voice banks and menu art at seat 13's names, his whip p_wpf0-2 in his package; no module, "
++          "headers, feature data or Simon's whip art")
+     clash = [k for k in hp if k.startswith("data/") and stack.original(k.lower()) is not None]
+     check(not clash, "no package file is a game file (%s)" % clash[:3])
+     # ---- the behaviour data the loader writes at Start: dss-text from the package's number
+diff --git a/tools/modloader/test_charhost_mods.py b/tools/modloader/test_charhost_mods.py
+index f78743b..fd88290 100644
+--- a/tools/modloader/test_charhost_mods.py
++++ b/tools/modloader/test_charhost_mods.py
+@@ -363,14 +364,19 @@ def test_nathan_hodmod():
+     check(list(pk) == ["nathan-host"] and host.get("seat_files") and not host.get("player_module"),
+           "one package, the host's: seat_names, no player module")
+     takes = {k: v.get("take") for k, v in (host.get("make") or {}).items() if v.get("take")}
+-    check(set(takes) == set(make_hodmods.NATHAN_HOST_TAKES) | set(make_hodmods.NATHAN_HOST_PAGES) and
++    check(set(takes) == set(make_hodmods.NATHAN_HOST_TAKES) | set(make_hodmods.NATHAN_HOST_PAGES) |
++          set(make_hodmods.NATHAN_HOST_WHIP) and
+           any(v.endswith("p_nathan.opd") for v in takes.values()) and
+           takes.get("data/opd/player/chost/") == "data/opd/player/nathan/",
+           "the host package takes the body sprite, its pages and palette (the art run's nathan/ folder) and the four "
+           "voice banks (%s)" % takes)
+     check(host.get("seat_folders") == {"data/opd/player/chost/": "data/opd/player/chost13/"} and
+-          (host.get("make") or {}).get("data/opd/weapon/wp/", {}).get("kind") == "host-weapon-art",
+-          "the pages move with the body to chost13/; the Hunter Whip's art from the player's DLC 15 (%s)" % (
++          ((host.get("make") or {}).get("data/opd/weapon/wp/") or {}).get("take") == "data/opd/weapon/wp/" and
++          (((host.get("make") or {}).get("data/item/weaponset_dlc%02d.dat" % make_hodmods.NATHAN_HOST_BUILT) or {})
++           .get("params") or {}).get("sprites") == make_hodmods.NATHAN_HOST_WHIP_SPRITES,
++          "the pages move with the body to chost13/; the Hunter Whip is his own invisible p_wpf0-2 in his package, "
++          "not Simon's art "
++          "(%s)" % (
+               host.get("seat_folders"),))
+     bh = p.m.get("behaviour") or {}
+     ent = (bh.get("characters") or {}).get("nathan") or {}
