@@ -1,0 +1,53 @@
+# Local settings (game folder, work folder, private words for check_repo.py)
+hodmods.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Anything built from the player's own game files, discs and ROMs never ships.
+# The tools write it to the work folder (<game>/modding by default); these
+# patterns catch it if a work folder is ever pointed inside the checkout.
+/work/
+build/
+dist/
+backups/
+originals/
+releases/
+*.dds
+*.opd
+*.csr
+*.col
+*.dat
+*.txrc
+*.def
+*.xsb
+*.xwb
+*.xgs
+*.arc
+*.hodchapter
+*.header
+*.stfs
+*.dll
+*.exe
+*.lib
+*.obj
+*.pdb
+*.map
+*.bin
+*.gba
+*.nds
+*.iso
+*.cue
+*.wav
+*.xex
+*.xexp
+*.zip
+
+# Headers the tools generate into the recomp's src/ folder (never here)
+*_balance.h
+*_assets.h
+*_audio.h
+*_art.h
+*_trace.h
+nathan_dss_menu.h

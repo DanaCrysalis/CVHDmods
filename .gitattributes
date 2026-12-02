@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+# The recomp patch must keep its exact bytes (setup_recomp.py applies it itself).
+*.patch -text
