@@ -1,0 +1,978 @@
+{
+ "format": "hodmod",
+ "format_version": 1,
+ "id": "familiars",
+ "version": 9,
+ "title": "Familiars (Alucard)",
+ "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Five Symphony of the Night familiar cards for Alucard's Enchanted row: the equipped card's familiar (Bat, Ghost, Faerie, Demon or Sword) follows him and fights or heals; more copies make it stronger. The Bat, Ghost and Imp drop cards; Faerie and Sword are in Chapter 7 and 8 Hard's purple chests. Art and sounds are made from your own SotN USA disc and game files; scripts in the HoD proxy's behaviour engine run the familiars and show the card icon on the Enchanted row. Needs the Pyramid Map Pack and One Who is Many DLC.",
+ "author": "Dana (danacrysalis), ported by HoD Map Editor",
+ "made_with": {
+  "tool": "familiars_v9.py (update)",
+  "version": "9"
+ },
+ "online": "safe",
+ "backup": [
+  "saves"
+ ],
+ "warning": "Saves that hold a familiar card (or one in Alucard's Enchanted slot) may not load right once this mod is off. Your saves are backed up each time you turn it on.",
+ "needs": [
+  "file-overlay",
+  "table-edit",
+  "resources",
+  "sotn-convert",
+  "sprite-edit",
+  "item-slots",
+  "behaviour"
+ ],
+ "item_slots": [
+  {
+   "id": "bat",
+   "kind": "soul",
+   "tested_index": 111,
+   "from": "data/player/soulset.dat",
+   "from_sha256": "3ac8e7704a1262e2e7dd9b5cbacb535d24ea5de2c2a296b227e7c6195def2335",
+   "row": 10,
+   "check": [
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     52,
+     "u16",
+     22
+    ]
+   ],
+   "fill": [
+    [
+     4,
+     60,
+     0
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     2
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     81
+    ],
+    [
+     56,
+     "u16",
+     9
+    ],
+    [
+     62,
+     "u16",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Fledermauskarte",
+     "Ruft eine Fledermaus als\nVertraute. Greift Gegner an."
+    ],
+    "en": [
+     "Bat Card",
+     "Summon a Bat as a familiar.\nIt attacks nearby enemies."
+    ],
+    "es": [
+     "Carta Murciélago",
+     "Invoca un murciélago como\nfamiliar. Ataca a enemigos."
+    ],
+    "fr": [
+     "Carte Chauve-souris",
+     "Invoque une chauve-souris\nfamilière qui attaque."
+    ],
+    "it": [
+     "Carta Pipistrello",
+     "Evoca un pipistrello famiglio.\nAttacca i nemici vicini."
+    ],
+    "ja": [
+     "コウモリのカード",
+     "使い魔「コウモリ」を呼ぶ\n近くの敵を攻撃する"
+    ]
+   },
+   "uuid": "db7a09ad-75e0-55bc-a5db-35b248a809a8"
+  },
+  {
+   "id": "ghost",
+   "kind": "soul",
+   "tested_index": 112,
+   "from": "data/player/soulset.dat",
+   "from_sha256": "3ac8e7704a1262e2e7dd9b5cbacb535d24ea5de2c2a296b227e7c6195def2335",
+   "row": 10,
+   "check": [
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     52,
+     "u16",
+     22
+    ]
+   ],
+   "fill": [
+    [
+     4,
+     60,
+     0
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     2
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     81
+    ],
+    [
+     56,
+     "u16",
+     9
+    ],
+    [
+     62,
+     "u16",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Geisterkarte",
+     "Ruft einen Geist als Vertrauten.\nEntzieht Gegnern HP."
+    ],
+    "en": [
+     "Ghost Card",
+     "Summon a Ghost as a familiar.\nIt drains HP from enemies."
+    ],
+    "es": [
+     "Carta Fantasma",
+     "Invoca un fantasma como\nfamiliar. Absorbe PS."
+    ],
+    "fr": [
+     "Carte Fantôme",
+     "Invoque un fantôme familier\nqui absorbe des PV."
+    ],
+    "it": [
+     "Carta Fantasma",
+     "Evoca un fantasma famiglio.\nAssorbe PS dai nemici."
+    ],
+    "ja": [
+     "ゴーストのカード",
+     "使い魔「ゴースト」を呼ぶ\n敵のHPを吸収する"
+    ]
+   },
+   "uuid": "0d680d9b-1f26-5c95-a146-e591f25fa17a"
+  },
+  {
+   "id": "faerie",
+   "kind": "soul",
+   "tested_index": 113,
+   "from": "data/player/soulset.dat",
+   "from_sha256": "3ac8e7704a1262e2e7dd9b5cbacb535d24ea5de2c2a296b227e7c6195def2335",
+   "row": 10,
+   "check": [
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     52,
+     "u16",
+     22
+    ]
+   ],
+   "fill": [
+    [
+     4,
+     60,
+     0
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     2
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     81
+    ],
+    [
+     56,
+     "u16",
+     9
+    ],
+    [
+     62,
+     "u16",
+     0
+    ]
+   ],
+   "text": {
+    "de": [
+     "Feenkarte",
+     "Ruft eine Fee als Vertraute.\nHeilt Zustände und HP."
+    ],
+    "en": [
+     "Faerie Card",
+     "Summon a Faerie as a familiar.\nShe cures ailments and heals."
+    ],
+    "es": [
+     "Carta Hada",
+     "Invoca un hada como familiar.\nCura estados y PS."
+    ],
+    "fr": [
+     "Carte Fée",
+     "Invoque une fée familière qui\nsoigne états et PV."
+    ],
+    "it": [
+     "Carta Fata",
+     "Evoca una fata famiglio.\nCura stati alterati e PS."
+    ],
+    "ja": [
+     "フェアリーのカード",
+     "使い魔「フェアリー」を呼ぶ\n状態異常とHPを回復する"
+    ]
+   },
+   "uuid": "3b123093-fb0a-5861-90b6-71faee5703a8"
+  },
+  {
+   "id": "demon",
+   "kind": "soul",
+   "tested_index": 114,
+   "from": "data/player/soulset.dat",
+   "from_sha256": "3ac8e7704a1262e2e7dd9b5cbacb535d24ea5de2c2a296b227e7c6195def2335",
+   "row": 10,
+   "check": [
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     52,
+     "u16",
+     22
+    ]
+   ],
+   "fill": [
+    [
+     4,
+     60,
+     0
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     2
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     81
+    ],
+    [
+     56,
+     "u16",
+     9
+    ],
+    [
+     62,
+     "u16",
+     0
+    ]
+   ],
+   "text": {
+    "de": [
+     "Dämonenkarte",
+     "Ruft einen Dämon als Vertrauten.\nWirkt Elementzauber."
+    ],
+    "en": [
+     "Demon Card",
+     "Summon a Demon as a familiar.\nIt casts elemental spells."
+    ],
+    "es": [
+     "Carta Demonio",
+     "Invoca un demonio como\nfamiliar. Lanza hechizos."
+    ],
+    "fr": [
+     "Carte Démon",
+     "Invoque un démon familier qui\nlance des sorts."
+    ],
+    "it": [
+     "Carta Demone",
+     "Evoca un demone famiglio.\nLancia incantesimi elementali."
+    ],
+    "ja": [
+     "デーモンのカード",
+     "使い魔「デーモン」を呼ぶ\n属性魔法で攻撃する"
+    ]
+   },
+   "uuid": "e6a19593-ecf1-5606-b42b-bf704f00e79b"
+  },
+  {
+   "id": "sword",
+   "kind": "soul",
+   "tested_index": 115,
+   "from": "data/player/soulset.dat",
+   "from_sha256": "3ac8e7704a1262e2e7dd9b5cbacb535d24ea5de2c2a296b227e7c6195def2335",
+   "row": 10,
+   "check": [
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     52,
+     "u16",
+     22
+    ]
+   ],
+   "fill": [
+    [
+     4,
+     60,
+     0
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     2
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     81
+    ],
+    [
+     56,
+     "u16",
+     9
+    ],
+    [
+     62,
+     "u16",
+     0
+    ]
+   ],
+   "text": {
+    "de": [
+     "Schwertkarte",
+     "Ruft ein Schwert als Vertrauten.\nSchwertbrüder: ↓↘→↗↑↓+X/Y\n                                  MP 30"
+    ],
+    "en": [
+     "Sword Card",
+     "Summon a Sword as a familiar.\nSword Brothers: ↓↘→↗↑↓+X/Y\n                                  MP 30"
+    ],
+    "es": [
+     "Carta Espada",
+     "Invoca una espada como familiar.\nHermanos Espada: ↓↘→↗↑↓+X/Y\n                                  MP 30"
+    ],
+    "fr": [
+     "Carte Épée",
+     "Invoque une épée familière.\nFrères d'épée : ↓↘→↗↑↓+X/Y\n                                  MP 30"
+    ],
+    "it": [
+     "Carta Spada",
+     "Evoca una spada famiglio.\nFratelli Spada: ↓↘→↗↑↓+X/Y\n                                  MP 30"
+    ],
+    "ja": [
+     "ソードのカード",
+     "使い魔「ソード」を呼ぶ\nソードブラザーズ：↓＼→／↑↓＋ＸかＹ\n　　　　　　　　　　ＭＰ３０"
+    ]
+   },
+   "uuid": "65755b66-9c8f-5f92-99bd-8627d957990f"
+  }
+ ],
+ "touches": [
+  "alucard-equip-row-13",
+  "alucard-familiar-art"
+ ],
+ "builds": [
+  {
+   "name": "wrexxial-v0.6.0-2d977c2",
+   "family": "wrexxial",
+   "tested": false
+  },
+  {
+   "name": "wrexxial-v0.6.0",
+   "family": "wrexxial",
+   "tested": false
+  }
+ ],
+ "resources": {
+  "sources": [
+   {
+    "id": "sotn",
+    "label": "Castlevania: Symphony of the Night (USA) disc",
+    "kind": "ps1-disc",
+    "required": true,
+    "hint": "Your own USA disc image (.cue + .bin, .iso or .chd). Other regions are not supported.",
+    "accept": [
+     {
+      "id": "usa",
+      "label": "USA (SLUS-00067)",
+      "volume_id": "SLUS_00067",
+      "files": {
+       "SLUS_000.67": "8f3e09b5b607a49aab94a5516ca742a3a1ca93b086d0e91a8067c79faeaeab08"
+      }
+     }
+    ]
+   }
+  ],
+  "files": [
+   {
+    "name": "raw/sotn/SLUS_000.67",
+    "from": "sotn",
+    "get": {
+     "path": "SLUS_000.67"
+    },
+    "size": 563200,
+    "sha256": "8f3e09b5b607a49aab94a5516ca742a3a1ca93b086d0e91a8067c79faeaeab08"
+   },
+   {
+    "name": "raw/sotn/BIN/F_GAME.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "BIN/F_GAME.BIN"
+    },
+    "size": 270336,
+    "sha256": "0984439a9e480017eb5e3bbad421aaa86e976d65dfb31b68c201cc80ed6fc0ce"
+   },
+   {
+    "name": "raw/sotn/SERVANT/TT_000.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/TT_000.BIN"
+    },
+    "size": 40960,
+    "sha256": "60594ae52709763aac0a0c4c758b997b7fe8a96cdedfd54a9f3464acca8de185"
+   },
+   {
+    "name": "raw/sotn/SERVANT/FT_000.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/FT_000.BIN"
+    },
+    "size": 24576,
+    "sha256": "fa7fccca5feb89e7eeb8e5655d594b0f0ae57c459ee95b178948d95e6bd42151"
+   },
+   {
+    "name": "raw/sotn/SERVANT/TT_001.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/TT_001.BIN"
+    },
+    "size": 40960,
+    "sha256": "d6ad7579f908f175827f9f909f03dbb129ca5724ce2e05d20b75b09f87c49a4d"
+   },
+   {
+    "name": "raw/sotn/SERVANT/FT_001.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/FT_001.BIN"
+    },
+    "size": 24576,
+    "sha256": "fa7fccca5feb89e7eeb8e5655d594b0f0ae57c459ee95b178948d95e6bd42151"
+   },
+   {
+    "name": "raw/sotn/SERVANT/TT_002.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/TT_002.BIN"
+    },
+    "size": 40960,
+    "sha256": "d8152e162b79eb77941ac6d49b9415fec092a482bf45266661cefcc83faea661"
+   },
+   {
+    "name": "raw/sotn/SERVANT/FT_002.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/FT_002.BIN"
+    },
+    "size": 24576,
+    "sha256": "eb569d5c232df883a81de75655110b747bd787d32181b1653e0be9eb7496ac2a"
+   },
+   {
+    "name": "raw/sotn/SERVANT/TT_003.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/TT_003.BIN"
+    },
+    "size": 40960,
+    "sha256": "4f4dd92fbfa19f6f2cabf8fb3375dc80cf35f0c7ce89b279e1f05c6b5fba1da7"
+   },
+   {
+    "name": "raw/sotn/SERVANT/FT_003.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/FT_003.BIN"
+    },
+    "size": 24576,
+    "sha256": "d00dea11cfb15024dce54cd1e6960e69c6e2cf54d60b47e2f21fbeed4e2b1518"
+   },
+   {
+    "name": "raw/sotn/SERVANT/TT_004.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/TT_004.BIN"
+    },
+    "size": 40960,
+    "sha256": "a09cd2f2cc5e4cf4c41bcc1d94f444768f1ce5e1eeece711b203796ca4d59963"
+   },
+   {
+    "name": "raw/sotn/SERVANT/FT_004.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/FT_004.BIN"
+    },
+    "size": 24576,
+    "sha256": "9b4bc118c3b5b2b55e4bcd237de182ddfd451ccf9a6c4c2e132870624019827a"
+   },
+   {
+    "name": "raw/sotn/DRA.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "DRA.BIN"
+    },
+    "size": 1153136,
+    "sha256": "6cb1383b5b94e0bcad041af9856853907226091c184071917a739b91734af66b"
+   },
+   {
+    "name": "raw/sotn/SERVANT/SD_FAIRY.VH",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/SD_FAIRY.VH"
+    },
+    "size": 4128,
+    "sha256": "d1c205c59563d9b5063333edb56037736f140bcdbbd060461171d8366745b4ef"
+   },
+   {
+    "name": "raw/sotn/SERVANT/SD_FAIRY.VB",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/SD_FAIRY.VB"
+    },
+    "size": 63552,
+    "sha256": "ad8a703c2ace9d8f65f09dc64d06a522d21fdb9665eff6fedbef0b40b47d8355"
+   },
+   {
+    "name": "raw/sotn/SERVANT/SD_DEVIL.VH",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/SD_DEVIL.VH"
+    },
+    "size": 3616,
+    "sha256": "141de6a1224c0344187967ee9e47c779fa6adfe908c59b7c6ea8003082d89599"
+   },
+   {
+    "name": "raw/sotn/SERVANT/SD_DEVIL.VB",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/SD_DEVIL.VB"
+    },
+    "size": 59392,
+    "sha256": "f9dd35a82d594d8c7893de8cf01ffbe42c70afb7c526e2d9c4a4f08737b8d86b"
+   },
+   {
+    "name": "raw/sotn/SERVANT/SD_SWORD.VH",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/SD_SWORD.VH"
+    },
+    "size": 3104,
+    "sha256": "fee1c5572b97ef24af7b1e108755435bd6e6907bf114e8c9ebad535f0b7f41cc"
+   },
+   {
+    "name": "raw/sotn/SERVANT/SD_SWORD.VB",
+    "from": "sotn",
+    "get": {
+     "path": "SERVANT/SD_SWORD.VB"
+    },
+    "size": 64496,
+    "sha256": "c6aa64d4fd7f15abcbbf95f815d463fa132d4cebb477cc5217ad5af355a5b338"
+   }
+  ]
+ },
+ "overlays": [
+  {
+   "id": "chests-faerie",
+   "target": "dlc:01/data/stage/stage00_04_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 5,
+     "expect_chests": 5,
+     "add": [
+      [
+       6,
+       {
+        "item": "3b123093-fb0a-5861-90b6-71faee5703a8"
+       },
+       30
+      ]
+     ]
+    }
+   },
+   "sha256": "67a9d61ebf8a20424123e1bf6e226bd581854f4b610377362e49fcb76d8aede5",
+   "expect_sha256": "33eea4cfde4a12fc610f8e8aafd297c2c81298b762a2042bad9efb3f4726f9c6"
+  },
+  {
+   "id": "chests-sword",
+   "target": "dlc:02/data/stage/stage00_03_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 5,
+     "expect_chests": 4,
+     "add": [
+      [
+       6,
+       {
+        "item": "65755b66-9c8f-5f92-99bd-8627d957990f"
+       },
+       30
+      ]
+     ]
+    }
+   },
+   "sha256": "b8a886b663c443d536b5384554cf0f655c3c131efb39008634eeb980f10f3981",
+   "expect_sha256": "1c84428256f8628d3d4c019980bc5252f72147de714bc5c241481d00d079c628"
+  },
+  {
+   "id": "enemy-drops",
+   "target": "data/enemy/enemyparam.dat",
+   "build": {
+    "kind": "enemy-drops",
+    "params": {
+     "drops": [
+      [
+       "armc02",
+       {
+        "item": "db7a09ad-75e0-55bc-a5db-35b248a809a8",
+        "as": "ref"
+       },
+       10
+      ],
+      [
+       "sf_bor",
+       {
+        "item": "0d680d9b-1f26-5c95-a146-e591f25fa17a",
+        "as": "ref"
+       },
+       10
+      ],
+      [
+       "imp",
+       {
+        "item": "e6a19593-ecf1-5606-b42b-bf704f00e79b",
+        "as": "ref"
+       },
+       25
+      ]
+     ]
+    }
+   },
+   "sha256": "5a0e248501c1bce5da4f0e9a8f2b5655383069261d5d1924ead01612e6b6221e",
+   "expect_sha256": "24a8657f0f5e30aa34b3cac95ad3fa18f2134d575386e84271c7f57f7dd3c951"
+  },
+  {
+   "id": "enchanted-row",
+   "target": "data/player/player_default.def",
+   "build": {
+    "kind": "def-field",
+    "params": {
+     "record": 0,
+     "size": 48,
+     "header": 340,
+     "offset": 44,
+     "type": "u16",
+     "expect": 20479,
+     "value": 28671
+    }
+   },
+   "sha256": "72cf2a7a9cd3fc25a5c5b5c9ba15ace28c12e69e7e0c4f47dd21abdbb080168c",
+   "expect_sha256": "ca8970c0031f63a5b5e06dfe67795e0f7c7f99f5480cbef320e4f37f4f22fb2a"
+  },
+  {
+   "id": "font-arrows",
+   "target": "data/arc/font.arc",
+   "build": {
+    "kind": "font-glyphs",
+    "params": {
+     "set": "arrows"
+    }
+   },
+   "sha256": "9a60ec8788a1d912d98e141e5ef7a37b17344261d94045ba13bfc54feb96cd23",
+   "expect_sha256": "3c7cf304eb33e7ffec7e9c2a3f7515a2000d47a93e081798bb14ff2543121019"
+  },
+  {
+   "id": "familiar-art-c_arfm.col",
+   "target": "data/opd/player/aru/c_arfm.col",
+   "build": {
+    "kind": "sotn-familiar-art",
+    "params": {
+     "behaviour": true
+    },
+    "output": "C_ARFM.COL"
+   },
+   "sha256": "efc83d0cb7b8a1c034afe2faefb2a5353cb24cced116155a292505e31c5a7ac4",
+   "new": true
+  },
+  {
+   "id": "familiar-art-p_aru_00.opd",
+   "target": "data/opd/player/aru/p_aru_00.opd",
+   "build": {
+    "kind": "sotn-familiar-art",
+    "params": {
+     "behaviour": true
+    },
+    "output": "P_ARU_00.OPD"
+   },
+   "sha256": "d56c4f1f293121e59fd576c48a4c0b2a1ed615107cd39de8f978c4487653f4a0",
+   "expect_sha256": "15603f34e72657ba57bb39788c4999332ad0948d1f5aaf42ac6f6728bcad0115"
+  },
+  {
+   "id": "familiar-art-t_arfm01.csr",
+   "target": "data/opd/player/aru/t_arfm01.csr",
+   "build": {
+    "kind": "sotn-familiar-art",
+    "params": {
+     "behaviour": true
+    },
+    "output": "T_ARFM01.CSR"
+   },
+   "sha256": "e386196fb993b34df2d6d7c5e3fbc1edf5a7dded15f55fb7abd85a4d9590d26b",
+   "new": true
+  },
+  {
+   "id": "familiar-art-t_arfm02.csr",
+   "target": "data/opd/player/aru/t_arfm02.csr",
+   "build": {
+    "kind": "sotn-familiar-art",
+    "params": {
+     "behaviour": true
+    },
+    "output": "T_ARFM02.CSR"
+   },
+   "sha256": "990c6ac9b90b7cae0480371f1a27b9bdfb1f97fe8260dc5c91db0199fd6f31bc",
+   "new": true
+  },
+  {
+   "id": "familiar-art-t_arfm03.csr",
+   "target": "data/opd/player/aru/t_arfm03.csr",
+   "build": {
+    "kind": "sotn-familiar-art",
+    "params": {
+     "behaviour": true
+    },
+    "output": "T_ARFM03.CSR"
+   },
+   "sha256": "62bd3981aaa0fb766e96aeac02ea3c3ced6b5a5b69b73ce652266aac8ab1b4c9",
+   "new": true
+  },
+  {
+   "id": "familiar-art-t_arfm04.csr",
+   "target": "data/opd/player/aru/t_arfm04.csr",
+   "build": {
+    "kind": "sotn-familiar-art",
+    "params": {
+     "behaviour": true
+    },
+    "output": "T_ARFM04.CSR"
+   },
+   "sha256": "63585a816dd0ac4771ca42417c9102d0bd02cd051de21762bc24e3ecb7ae1281",
+   "new": true
+  },
+  {
+   "id": "familiar-bank-se_familiar.xsb",
+   "target": "data/sound/se_familiar.xsb",
+   "build": {
+    "kind": "sotn-familiar-bank",
+    "params": {},
+    "output": "SE_FAMILIAR.xsb"
+   },
+   "sha256": "34d52ac48bee9158300b4a81af83950e5d10442138c5551b0e62d03adebbc34b",
+   "new": true
+  },
+  {
+   "id": "familiar-bank-se_familiar.xwb",
+   "target": "data/sound/se_familiar.xwb",
+   "build": {
+    "kind": "sotn-familiar-bank",
+    "params": {},
+    "output": "SE_FAMILIAR.xwb"
+   },
+   "sha256": "7534909a5227e444991753fbdeed4c7e40bf533eff9a3ad20e2c250d60d1936f",
+   "new": true
+  },
+  {
+   "id": "card-icon-icon00_sub.dds",
+   "target": "data/gimmick/icon/icon00_sub.dds",
+   "build": {
+    "kind": "sotn-card-icon",
+    "params": {},
+    "output": "icon00_sub.dds"
+   },
+   "sha256": "2ebe8e56a025f5e0c66585d02cfc148343bd273d034eea38e20702466d4c8ba4",
+   "expect_sha256": "6ff8a31bec04bee0b9a616c7552efe7cc4c418eaf26093e513e48dba68407750"
+  },
+  {
+   "id": "card-icon-f-ui-equip1a",
+   "target": "data/opd/menu/f_ui_equip1a.csr",
+   "build": {
+    "kind": "card-icon-art",
+    "params": {
+     "files": {
+      "card_slot_icon_source.png": "files/card/card_slot_icon_source.png"
+     }
+    },
+    "output": "f_ui_equip1a.csr"
+   },
+   "expect_sha256": "a8ea2ffab3ff0b3dff7c756f0aa174d6249203878b5f9b7de55975c2d931f695",
+   "sha256": "e203611d8f55c255d6397c8b33247d32107db89f0647ce6e36de2b00409a7acd"
+  },
+  {
+   "id": "card-icon-p-ui-equip0",
+   "target": "data/opd/menu/p_ui_equip0.opd",
+   "build": {
+    "kind": "card-icon-art",
+    "params": {
+     "files": {
+      "card_slot_icon_source.png": "files/card/card_slot_icon_source.png"
+     }
+    },
+    "output": "p_ui_equip0.opd"
+   },
+   "expect_sha256": "f9b12f1042daf064255b9421629000cabb231a639dc3011deec85fd4b5dec014",
+   "sha256": "acb7939cb82fdebe0cec79977a5fc55cefc5caa4246367392033669b41f9ff92"
+  }
+ ],
+ "features": [],
+ "groups": [],
+ "behaviour": {
+  "api": 1,
+  "families": [
+   "wrexxial"
+  ],
+  "scripts": [
+   {
+    "id": "familiars",
+    "lua": "files/behaviour/familiars/main.lua"
+   }
+  ],
+  "data": {
+   "settings": "files/behaviour/familiars/settings.json",
+   "art": {
+    "build": {
+     "kind": "sotn-familiar-art",
+     "params": {
+      "behaviour": true
+     },
+     "output": "art.json"
+    },
+    "sha256": "a30340c0678029048dcbce47f3f8d1d7d882ff0e779377360dd0c3b95e3d1439"
+   }
+  },
+  "items": {
+   "bat": {
+    "item": "db7a09ad-75e0-55bc-a5db-35b248a809a8"
+   },
+   "ghost": {
+    "item": "0d680d9b-1f26-5c95-a146-e591f25fa17a"
+   },
+   "faerie": {
+    "item": "3b123093-fb0a-5861-90b6-71faee5703a8"
+   },
+   "demon": {
+    "item": "e6a19593-ecf1-5606-b42b-bf704f00e79b"
+   },
+   "sword": {
+    "item": "65755b66-9c8f-5f92-99bd-8627d957990f"
+   }
+  },
+  "menu_icons": [
+   {
+    "slot": "enchanted",
+    "characters": [
+     2
+    ],
+    "frame": "card-icon/card_frame",
+    "dim_frame": "card-icon/card_dim_frame"
+   }
+  ]
+ },
+ "uuid": "8c2f6b14-9eed-5c18-b1d1-76cce0d910d0"
+}

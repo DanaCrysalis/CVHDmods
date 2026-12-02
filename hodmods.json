@@ -1,6 +1,6 @@
 {
   "name": "hod-mods",
-  "description": "Mods for the HarmonyRecomp build of Castlevania: Harmony of Despair: shared hook hub plus five independent sections.",
+  "description": "Mods for the HarmonyRecomp build of Castlevania: Harmony of Despair: shared hook hub plus six independent native sections, and the .hodmod versions for the HoD Tools Mod Loader.",
   "recomp": {
     "project": "HarmonyRecomp",
     "version": "v0.6.0",
@@ -13,7 +13,8 @@
     "mods/glyphs/mod.json",
     "mods/shield-rod/mod.json",
     "mods/familiars/mod.json",
-    "mods/nathan/mod.json"
+    "mods/nathan/mod.json",
+    "mods/rusty/mod.json"
   ],
   "hooks": "core/hooks.json",
   "runtime_switches": {
@@ -21,5 +22,32 @@
     "format": "<feature id> = on|off, one per line, # comments",
     "default": "on when the feature's package is listed in dlc_packages.txt; on when there is no dlc_packages.txt",
     "environment": "HOD_NATIVE_MODS=feature=off,feature=on overrides the file"
+  },
+  "hodmods": {
+    "folder": "hodmods",
+    "loader": "HoD Tools Mod Loader (0.6.1+: updates of built-ins go in with Add)",
+    "mods": [
+      {
+        "id": "nathan",
+        "version": 8,
+        "path": "hodmods/nathan"
+      },
+      {
+        "id": "glyphs",
+        "version": 8,
+        "path": "hodmods/glyphs"
+      },
+      {
+        "id": "familiars",
+        "version": 9,
+        "path": "hodmods/familiars"
+      },
+      {
+        "id": "shield-rod",
+        "version": 7,
+        "path": "hodmods/shield-rod"
+      }
+    ],
+    "tools": "hodmods/tools (hodmod_dropin.py base/pack/check; <id>_v<N>.py builders)"
   }
 }

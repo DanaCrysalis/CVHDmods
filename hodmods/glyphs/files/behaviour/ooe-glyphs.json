@@ -1,0 +1,14 @@
+{
+ "_comment": "Tuning for ooe-glyphs.lua. Times in 60 Hz ticks, distances in px, speeds in px a tick. Numbers are Dana's test-build values (docs/shanoa_glyphs_port/src) unless noted. centre_up: how far above the player's position her body centre is (the test build placed the glyphs from her centre).",
+ "centre_up": 24,
+ "arcus": {"hand_forward": 24, "hand_down": 0, "release_tick": 53, "bow_ticks": 64, "arrow_speed": 10,
+           "arrow_ticks": 60, "nock_back": 5, "hit_hw": 8, "hit_hh": 4},
+ "ascia": {"hand_forward": 8, "hand_up": 8, "throw_x": 0.75, "throw_y": -3.7, "gravity": 0.083, "spin": 0.25,
+           "ticks": 160, "ceiling_drop": 0.3, "floor_hop": -1.6, "slide": 0.5, "wall_back": -0.3, "fade_ticks": 20,
+           "spark_step": 2, "hit_half": 12, "repeat_seconds": 1.0},
+ "scutum": {"forward": 2, "dy": 0, "min_ticks": 12, "max_ticks": 3600, "block_radius": 22, "block_dy": -49,
+            "resend_seconds": 1.0},
+ "umbra": {"hand_forward": 16, "speed_scale": 0.7, "summon_ticks": 6, "max_ticks": 360, "leave_range": 480,
+           "seek_range": 400, "ahead": 160, "raise": 128, "trail_back": 60, "art_trail": 63, "hit_hw": 13,
+           "hit_hh": 8, "repeat_seconds": 0.25}
+}

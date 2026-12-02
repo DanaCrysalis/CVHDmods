@@ -1,0 +1,857 @@
+{
+ "format": "hodmod",
+ "format_version": 1,
+ "id": "shield-rod",
+ "version": 7,
+ "title": "Shield Rod (Alucard)",
+ "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Symphony of the Night's Shield Rod for Alucard: hold a shield in one hand and the rod in the other, guard with the shield and press the rod's button to cast that shield's SotN spell (13 spells). Rarely drops from Chapter 8 Hard's boss chest. Its sprite, spell art and sounds are made on your machine from your own SotN USA disc and game files; a script in the HoD proxy's behaviour engine runs the spells. Needs the One Who is Many DLC.",
+ "author": "Dana (danacrysalis), ported by HoD Map Editor",
+ "made_with": {
+  "tool": "make_hodmods.py",
+  "version": "0.5.5-SUPERALPHA"
+ },
+ "online": "safe",
+ "backup": [
+  "saves"
+ ],
+ "warning": "Saves that hold the Shield Rod may not load right once this mod is off. Your saves are backed up each time you turn it on.",
+ "needs": [
+  "file-overlay",
+  "table-edit",
+  "resources",
+  "sotn-convert",
+  "item-slots",
+  "behaviour"
+ ],
+ "touches": [
+  "alucard-weapon-sprite-1b",
+  "alucard-shield-sprites"
+ ],
+ "builds": [
+  {
+   "name": "wrexxial-v0.6.0-2d977c2",
+   "family": "wrexxial",
+   "tested": false
+  },
+  {
+   "name": "wrexxial-v0.6.0",
+   "family": "wrexxial",
+   "tested": false
+  }
+ ],
+ "resources": {
+  "sources": [
+   {
+    "id": "sotn",
+    "label": "Castlevania: Symphony of the Night (USA) disc",
+    "kind": "ps1-disc",
+    "required": true,
+    "hint": "Your own USA disc image (.cue + .bin, .iso or .chd). Other regions are not supported.",
+    "accept": [
+     {
+      "id": "usa",
+      "label": "USA (SLUS-00067)",
+      "volume_id": "SLUS_00067",
+      "files": {
+       "SLUS_000.67": "8f3e09b5b607a49aab94a5516ca742a3a1ca93b086d0e91a8067c79faeaeab08"
+      }
+     }
+    ]
+   }
+  ],
+  "files": [
+   {
+    "name": "raw/sotn/SLUS_000.67",
+    "from": "sotn",
+    "get": {
+     "path": "SLUS_000.67"
+    },
+    "size": 563200,
+    "sha256": "8f3e09b5b607a49aab94a5516ca742a3a1ca93b086d0e91a8067c79faeaeab08"
+   },
+   {
+    "name": "raw/sotn/DRA.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "DRA.BIN"
+    },
+    "size": 1153136,
+    "sha256": "6cb1383b5b94e0bcad041af9856853907226091c184071917a739b91734af66b"
+   },
+   {
+    "name": "raw/sotn/BIN/WEAPON0.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "BIN/WEAPON0.BIN"
+    },
+    "size": 1691648,
+    "sha256": "073325c7e39c3830237c4fd79f7cfdb28e707b43999c177e7a95683283a0d516"
+   },
+   {
+    "name": "raw/sotn/BIN/F_GAME.BIN",
+    "from": "sotn",
+    "get": {
+     "path": "BIN/F_GAME.BIN"
+    },
+    "size": 270336,
+    "sha256": "0984439a9e480017eb5e3bbad421aaa86e976d65dfb31b68c201cc80ed6fc0ce"
+   }
+  ]
+ },
+ "item_slots": [
+  {
+   "id": "shield-rod",
+   "kind": "weapon",
+   "tested_index": 160,
+   "package": 2,
+   "from": "data/player/weaponset.dat",
+   "from_sha256": "5e16c45739fee354e9c3e11eae4508a58faf8769da0a84ff1814c8b01a0a2c1b",
+   "row": 65,
+   "check": [
+    [
+     10,
+     "u16",
+     11
+    ],
+    [
+     60,
+     "u32",
+     69
+    ]
+   ],
+   "fill": [
+    [
+     84,
+     44,
+     255
+    ]
+   ],
+   "set": [
+    [
+     32,
+     "u16",
+     16
+    ],
+    [
+     34,
+     "u16",
+     16
+    ],
+    [
+     36,
+     "u16",
+     2
+    ],
+    [
+     48,
+     "u16",
+     66
+    ],
+    [
+     52,
+     "u32",
+     25000
+    ],
+    [
+     56,
+     "u32",
+     2
+    ],
+    [
+     91,
+     "u8",
+     27
+    ],
+    [
+     148,
+     "u16",
+     4
+    ],
+    [
+     152,
+     "u16",
+     0
+    ]
+   ],
+   "text": {
+    "de": [
+     {
+      "game": [
+       0,
+       68
+      ]
+     },
+     {
+      "game": [
+       1,
+       68
+      ]
+     }
+    ],
+    "en": [
+     {
+      "game": [
+       0,
+       68
+      ]
+     },
+     {
+      "game": [
+       1,
+       68
+      ]
+     }
+    ],
+    "es": [
+     {
+      "game": [
+       0,
+       68
+      ]
+     },
+     {
+      "game": [
+       1,
+       68
+      ]
+     }
+    ],
+    "fr": [
+     {
+      "game": [
+       0,
+       68
+      ]
+     },
+     {
+      "game": [
+       1,
+       68
+      ]
+     }
+    ],
+    "it": [
+     {
+      "game": [
+       0,
+       68
+      ]
+     },
+     {
+      "game": [
+       1,
+       68
+      ]
+     }
+    ],
+    "ja": [
+     {
+      "game": [
+       0,
+       68
+      ]
+     },
+     {
+      "game": [
+       1,
+       68
+      ]
+     }
+    ]
+   },
+   "uuid": "c9b59d9e-014e-4a08-8c44-7b0fa7f3a3ab"
+  }
+ ],
+ "overlays": [
+  {
+   "id": "chest",
+   "target": "dlc:02/data/stage/stage00_03_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      208
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       3,
+       {
+        "item": "c9b59d9e-014e-4a08-8c44-7b0fa7f3a3ab"
+       },
+       5
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "1c84428256f8628d3d4c019980bc5252f72147de714bc5c241481d00d079c628",
+   "sha256": "40de47173245fd93751e89ea42f47c063959f909e995401624bab450e62a97de"
+  },
+  {
+   "id": "rod-sprite-p_arsw1b.opd",
+   "target": "dlc:02/data/opd/weapon/ar/p_arsw1b.opd",
+   "build": {
+    "kind": "sotn-rod-sprite",
+    "params": {
+     "sprite_id": 27,
+     "package": 2
+    },
+    "output": "P_ARSW1B.OPD"
+   },
+   "sha256": "99efeedc99ea50bbc8e322c2ff42889597a2ab3963068dced564ae800fefb67d",
+   "new": true
+  },
+  {
+   "id": "rod-sprite-t_arsw1b.csr",
+   "target": "dlc:02/data/opd/weapon/ar/t_arsw1b.csr",
+   "build": {
+    "kind": "sotn-rod-sprite",
+    "params": {
+     "sprite_id": 27,
+     "package": 2
+    },
+    "output": "T_ARSW1B.CSR"
+   },
+   "sha256": "e538b037923cb798aef8933ce1337156f1dde63d938c39d1c659f6435442aa6e",
+   "new": true
+  },
+  {
+   "id": "shield-spells-c_arsh00.col",
+   "target": "data/opd/weapon/ar/c_arsh00.col",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "C_ARSH00.COL"
+   },
+   "sha256": "5e8a0c5135327eedefa4b8130c36b1cab0bed8d02effda791b6c07ce49341372",
+   "expect_sha256": "8973cb0e594f0e5565c7c5ac49855fc58506ca60034fb73e4cd2162ee6a678e6"
+  },
+  {
+   "id": "shield-spells-c_arsh01.col",
+   "target": "data/opd/weapon/ar/c_arsh01.col",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "C_ARSH01.COL"
+   },
+   "sha256": "76dc21b9815ad2fe7e1a199a9a4c13f1fd9641ab4b7d7c7f82d2c1dac9f6ffe6",
+   "expect_sha256": "282324a955b61cf765a882eee3270a1c14ebc85b90992022445b830499a59787"
+  },
+  {
+   "id": "shield-spells-p_arsh00.opd",
+   "target": "data/opd/weapon/ar/p_arsh00.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH00.OPD"
+   },
+   "sha256": "216ce209bbc61f5d3bf482e59189beebb328c1c4e253f5890e09b01e54bf0baf",
+   "expect_sha256": "5d85fdc8b332a066e4f3de09cfa12fab883e1e483f98c0f561317ee83168f5ed"
+  },
+  {
+   "id": "shield-spells-p_arsh01.opd",
+   "target": "data/opd/weapon/ar/p_arsh01.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH01.OPD"
+   },
+   "sha256": "97f8d9dd5077cc5cb458b9f799855fd50e4d172a86a6025524e15a13c772d87e",
+   "expect_sha256": "b3f43f2e0ad2a54d9050bbf40628d1cb50e04f0a7454d592885885ddacc32dd2"
+  },
+  {
+   "id": "shield-spells-p_arsh02.opd",
+   "target": "data/opd/weapon/ar/p_arsh02.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH02.OPD"
+   },
+   "sha256": "ddf92656b55a5789ec1061c4cc9fff4d4c9abe4415bd7f87a205e7cdd1adc6fb",
+   "expect_sha256": "7584b9974ecbf4f233376d05437ecca39b2d2a839682528cb009b8db481cd056"
+  },
+  {
+   "id": "shield-spells-p_arsh03.opd",
+   "target": "data/opd/weapon/ar/p_arsh03.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH03.OPD"
+   },
+   "sha256": "7682fad89939ef1396dda9618ac560ab89241a84a49a03c24dc9f9d6c35e6d7d",
+   "expect_sha256": "0ff2ac7293b27bdfe3ef673dfc70fbbdc6a5274b9067505c47b43268df92eea2"
+  },
+  {
+   "id": "shield-spells-p_arsh04.opd",
+   "target": "data/opd/weapon/ar/p_arsh04.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH04.OPD"
+   },
+   "sha256": "fd2e1adaeb5fa626d362f293dfb0911eb9987750dfd12e98bd105ec9eb4cbb5d",
+   "expect_sha256": "36a9eab0ac524ccea38af2bdd6b5b9ceb7687eaef90287871ce61874c4849d74"
+  },
+  {
+   "id": "shield-spells-p_arsh05.opd",
+   "target": "data/opd/weapon/ar/p_arsh05.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH05.OPD"
+   },
+   "sha256": "d296f3587a2047b4f7a085a68693f6d65d4f252837c79eefc803a316acf78ef3",
+   "expect_sha256": "a2fdfa7acddb8c9c08367dc48a0cd9e8f50593b63c405fd5a7d7e8015c028723"
+  },
+  {
+   "id": "shield-spells-p_arsh06.opd",
+   "target": "data/opd/weapon/ar/p_arsh06.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH06.OPD"
+   },
+   "sha256": "ed702ddfdb3ffb8f68a90c196c66f3cbc80fd30e3f23a1f89c26b5f1bca9d31c",
+   "expect_sha256": "a1d2120167d089e3b674b8a0b3bd2623f16fd99d4ea36b6e385701e9d65964ca"
+  },
+  {
+   "id": "shield-spells-p_arsh07.opd",
+   "target": "data/opd/weapon/ar/p_arsh07.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH07.OPD"
+   },
+   "sha256": "d5bf6da1d4e79235eaad6b290fce50cfa2f77909fafdf82103291e3bb411b42a",
+   "expect_sha256": "3665b172878fbc172d2ae7e1fdf325b8dc63a065b203bfce1df47c4d0b4c3ebe"
+  },
+  {
+   "id": "shield-spells-p_arsh08.opd",
+   "target": "data/opd/weapon/ar/p_arsh08.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH08.OPD"
+   },
+   "sha256": "762fdc7ee196e3ffac6e724934cae7ba45b32dab420dfcda3916afe8f9078387",
+   "expect_sha256": "6860c07c055b673389d2459f2de8d2d5e32358a1d7b3a19e9a565af2e77a2bc3"
+  },
+  {
+   "id": "shield-spells-p_arsh09.opd",
+   "target": "data/opd/weapon/ar/p_arsh09.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH09.OPD"
+   },
+   "sha256": "5e71572b8d1be6f3f3c49b69cb482dad80342914d30baec3b18014079d776552",
+   "expect_sha256": "8c40b77e6119eef1d5d384edb4b5717465e20fdba09931ecbd2c97403cad20ad"
+  },
+  {
+   "id": "shield-spells-p_arsh0a.opd",
+   "target": "data/opd/weapon/ar/p_arsh0a.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH0A.OPD"
+   },
+   "sha256": "89b4fbcde0a3daf0455f13d66baa0d1553f6d6fc3ee85fd7e1e19f1d3694701c",
+   "expect_sha256": "74e4dd81d66c50f0480614adaf715897dbc94a884031abb368a16ce425759d7c"
+  },
+  {
+   "id": "shield-spells-p_arsh0b.opd",
+   "target": "data/opd/weapon/ar/p_arsh0b.opd",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "P_ARSH0B.OPD"
+   },
+   "sha256": "80890aa42a1bbf113389468e81d194a90cfbc129df2b010f8aff466b3007df18",
+   "expect_sha256": "489cdc2fd3915074e0da83e8233bddf620ea6169ebc0a18393b3d9a2a7c4917c"
+  },
+  {
+   "id": "shield-spells-t_sf080.csr",
+   "target": "data/opd/weapon/ar/t_sf080.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF080.CSR"
+   },
+   "sha256": "19b6156d926ca7f33581d0bb955604b365f29e56151b6560317e925cc5054ba0",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf083.csr",
+   "target": "data/opd/weapon/ar/t_sf083.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF083.CSR"
+   },
+   "sha256": "240418cb47281670bc78a20194652f5875fecbfb6d17203aca80b82d0b8084c0",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf090.csr",
+   "target": "data/opd/weapon/ar/t_sf090.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF090.CSR"
+   },
+   "sha256": "9ac41053b6c6440ace2e259e7f6c33b0d4bd17bf3eb2586ecb59335267bc5f60",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf093.csr",
+   "target": "data/opd/weapon/ar/t_sf093.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF093.CSR"
+   },
+   "sha256": "e3fcc1a960522eea5675c91f033cfac316d9656b24fe3da4381c7ad78b702348",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf0a0.csr",
+   "target": "data/opd/weapon/ar/t_sf0a0.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF0A0.CSR"
+   },
+   "sha256": "cb9967376fb2b86096bac3bec883b90975b70cef1445a13e1302f41d567a5216",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf0a1.csr",
+   "target": "data/opd/weapon/ar/t_sf0a1.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF0A1.CSR"
+   },
+   "sha256": "05fc3893c3ef90b79b82dc4995e30526ea14d67257fc8a782d6f232e55881b13",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf0a3.csr",
+   "target": "data/opd/weapon/ar/t_sf0a3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF0A3.CSR"
+   },
+   "sha256": "38461d82f0c85110a77450f760045ae383cd6e6429dd68640a407c4c5ae64513",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf0b0.csr",
+   "target": "data/opd/weapon/ar/t_sf0b0.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF0B0.CSR"
+   },
+   "sha256": "7121ccf5d9a10193261984dcc9353937adc98bca58ed9284911ec5bea61107d6",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf0b3.csr",
+   "target": "data/opd/weapon/ar/t_sf0b3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF0B3.CSR"
+   },
+   "sha256": "7320cc46de7db008573547dc2a66de744f1f03c9914fa648c0759ec022e0236b",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf170.csr",
+   "target": "data/opd/weapon/ar/t_sf170.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF170.CSR"
+   },
+   "sha256": "e8d30eaac49475aae46c469e02e6ba65abca5b2327ac8c91d1446e68332b0e68",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf171.csr",
+   "target": "data/opd/weapon/ar/t_sf171.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF171.CSR"
+   },
+   "sha256": "42c81b2f5899c3b6b0f870ff2cd73ab8c411076216b1bd487e131e4697744a19",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf173.csr",
+   "target": "data/opd/weapon/ar/t_sf173.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF173.CSR"
+   },
+   "sha256": "a6a66ba28dda3e68d5c34c22c02c2960d99ad7db900338d703aca26ba687d1cf",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf180.csr",
+   "target": "data/opd/weapon/ar/t_sf180.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF180.CSR"
+   },
+   "sha256": "d86747a39f086a799b0da21efd3d5497b33c604140e594d1d72ac7dbc1ab52a1",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf183.csr",
+   "target": "data/opd/weapon/ar/t_sf183.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF183.CSR"
+   },
+   "sha256": "96019af1520b6538aa6a108d28ba3b35635db88e67f90bf32622dbd05f509849",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf190.csr",
+   "target": "data/opd/weapon/ar/t_sf190.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF190.CSR"
+   },
+   "sha256": "ae3e4fe1d87c076e553d30ccc015f0414a986ac4f7907d43f78c2bdfb66cd866",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf193.csr",
+   "target": "data/opd/weapon/ar/t_sf193.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF193.CSR"
+   },
+   "sha256": "d589ff481dd2162cacfe985d4073871b673990c2612ddf6b34528b89f7a282b7",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1a0.csr",
+   "target": "data/opd/weapon/ar/t_sf1a0.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1A0.CSR"
+   },
+   "sha256": "daac5cb43b14cb4791420dff72ea95965453b1f1498d8c8110b2e96f14d1417e",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1a3.csr",
+   "target": "data/opd/weapon/ar/t_sf1a3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1A3.CSR"
+   },
+   "sha256": "657ce9b7022d1d1f7d42575e17c0fa0320461299a96954725b8e1782605c2967",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1b0.csr",
+   "target": "data/opd/weapon/ar/t_sf1b0.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1B0.CSR"
+   },
+   "sha256": "a3dc2b712a292def11e051becc715251c1519410fac040e907a34a85667f3b70",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1b3.csr",
+   "target": "data/opd/weapon/ar/t_sf1b3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1B3.CSR"
+   },
+   "sha256": "9edf3cdcc42ae64c65c0d6b0484703a3e7f507a82015b1cb9148e19fb481679c",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1c0.csr",
+   "target": "data/opd/weapon/ar/t_sf1c0.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1C0.CSR"
+   },
+   "sha256": "7c13c830d7f7fb911954d194eb651d4acc42f9e295e1d0c4d6ef487f89c45f6c",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1c2.csr",
+   "target": "data/opd/weapon/ar/t_sf1c2.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1C2.CSR"
+   },
+   "sha256": "a3e29aa5a607051b3c1831f905e5a9cb47b7818ae05619eb4459a5d1ad4c5a41",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1c3.csr",
+   "target": "data/opd/weapon/ar/t_sf1c3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1C3.CSR"
+   },
+   "sha256": "6171896fb795a6f1fbfb1715efd5f9bd8c2993652600db73743be7e23e824248",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1d0.csr",
+   "target": "data/opd/weapon/ar/t_sf1d0.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1D0.CSR"
+   },
+   "sha256": "64f718fe64230281b6ca4f83f01be45657ab2cca0436c1a78681f5e6685a3226",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf1d3.csr",
+   "target": "data/opd/weapon/ar/t_sf1d3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF1D3.CSR"
+   },
+   "sha256": "38427f5f6d8ad82d96faee1081efdc67fbb2517b7817eaf64f6d4eb0dc121c50",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf340.csr",
+   "target": "data/opd/weapon/ar/t_sf340.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF340.CSR"
+   },
+   "sha256": "3be724ec597110d75371cc51b797e7fda892327601652c8ab397e543247a99e2",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf343.csr",
+   "target": "data/opd/weapon/ar/t_sf343.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF343.CSR"
+   },
+   "sha256": "785a9ac78b4fec3dccde370c108947276c8fe97f4c7d814372a49306074facd2",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sf3a3.csr",
+   "target": "data/opd/weapon/ar/t_sf3a3.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SF3A3.CSR"
+   },
+   "sha256": "785a9ac78b4fec3dccde370c108947276c8fe97f4c7d814372a49306074facd2",
+   "new": true
+  },
+  {
+   "id": "shield-spells-t_sfnotice.csr",
+   "target": "data/opd/weapon/ar/t_sfnotice.csr",
+   "build": {
+    "kind": "sotn-shield-spells",
+    "params": {},
+    "output": "T_SFNOTICE.CSR"
+   },
+   "sha256": "dbb6decc991eb9288a7f7a9cd8beebd9b5691557aa8f782ea375968fc3c135df",
+   "new": true
+  },
+  {
+   "id": "shield-rod-bank-se_shieldrod.xsb",
+   "target": "data/sound/se_shieldrod.xsb",
+   "build": {
+    "kind": "sotn-shield-rod-bank",
+    "params": {},
+    "output": "SE_SHIELDROD.xsb"
+   },
+   "sha256": "fb39f6de7efd7fb3f4bd1e20dbbd8531f4ac92b84354d988546e7422c40fcb2e",
+   "new": true
+  },
+  {
+   "id": "shield-rod-bank-se_shieldrod.xwb",
+   "target": "data/sound/se_shieldrod.xwb",
+   "build": {
+    "kind": "sotn-shield-rod-bank",
+    "params": {},
+    "output": "SE_SHIELDROD.xwb"
+   },
+   "sha256": "d273e79298609ab9f13d1b3f803249c2e29cd4d3eff011f5ee4f8e45d6c8e0a2",
+   "new": true
+  }
+ ],
+ "features": [],
+ "groups": [],
+ "behaviour": {
+  "api": 1,
+  "families": [
+   "wrexxial"
+  ],
+  "scripts": [
+   {
+    "id": "shield-rod",
+    "lua": "files/behaviour/shield-rod.lua"
+   }
+  ],
+  "data": {
+   "settings": "files/behaviour/settings.json"
+  },
+  "items": {
+   "shield-rod": {
+    "item": "c9b59d9e-014e-4a08-8c44-7b0fa7f3a3ab"
+   }
+  },
+  "bins": {
+   "spells": {
+    "build": {
+     "kind": "sotn-shield-spells",
+     "params": {},
+     "output": "shield-rod.dat"
+    },
+    "sha256": "f23258c0024e14d1b4142927f19db7304e36bad680a7c1899f8bc941105082f3"
+   }
+  },
+  "rows": [
+   {
+    "item": {
+     "item": "c9b59d9e-014e-4a08-8c44-7b0fa7f3a3ab"
+    },
+    "default": "native"
+   }
+  ]
+ },
+ "uuid": "f1e44835-7d51-5ac2-8150-fc467dbe4b53"
+}

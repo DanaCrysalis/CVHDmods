@@ -1,0 +1,8009 @@
+{
+ "format": "hodmod",
+ "format_version": 1,
+ "id": "nathan",
+ "version": 8,
+ "title": "Nathan Graves (Circle of the Moon)",
+ "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Nathan Graves as a new character on the Simon character host: the Hunter Whip, Circle of the Moon's Dual Set-up System (10 Action and 10 Attribute cards, all 100 pairs) and the Tackle, run as Lua scripts in the HoD proxy's behaviour engine. Cards drop from enemies and Hard boss chests. His sprites and sounds are made on your machine from your own CotM USA ROM and Simon Belmont DLC. Needs the Simon Belmont DLC.",
+ "author": "Dana (danacrysalis), ported by HoD Map Editor",
+ "made_with": {
+  "tool": "nathan_v8.py (update)",
+  "version": "8"
+ },
+ "online": "safe",
+ "backup": [
+  "saves"
+ ],
+ "warning": "Saves that hold Nathan, his cards or the Hunter Whip may not load right once this mod is off. Your saves are backed up each time you turn it on.",
+ "needs": [
+  "packages",
+  "resources",
+  "cotm-convert",
+  "file-overlay",
+  "table-edit",
+  "sprite-edit",
+  "item-slots",
+  "behaviour"
+ ],
+ "touches": [
+  "soul-index-90-110",
+  "martial-art-11"
+ ],
+ "builds": [
+  {
+   "name": "wrexxial-v0.6.0-2d977c2",
+   "family": "wrexxial",
+   "tested": false
+  },
+  {
+   "name": "wrexxial-v0.6.0",
+   "family": "wrexxial",
+   "tested": false
+  }
+ ],
+ "resources": {
+  "sources": [
+   {
+    "id": "cotm",
+    "label": "Castlevania: Circle of the Moon (USA) ROM",
+    "kind": "gba-rom",
+    "required": true,
+    "hint": "Your own USA ROM (.gba, or a .zip holding it). Other regions are not supported.",
+    "accept": [
+     {
+      "id": "usa",
+      "label": "USA (AAME)",
+      "game_code": "AAME",
+      "sha256": "ad9fabaf4398e0f4a2a095bacddc6c0dc7e139903b41e088ca3590c44b684da0"
+     }
+    ]
+   }
+  ],
+  "files": [
+   {
+    "name": "raw/cotm/rom.gba",
+    "from": "cotm",
+    "get": {
+     "offset": 0,
+     "size": 8388608
+    },
+    "sha256": "ad9fabaf4398e0f4a2a095bacddc6c0dc7e139903b41e088ca3590c44b684da0",
+    "size": 8388608
+   }
+  ]
+ },
+ "packages": [
+  {
+   "id": "nathan-host",
+   "title": "Nathan Graves (host)",
+   "built_package": 18,
+   "max_package": 63,
+   "seat_names": true,
+   "make": {
+    "data/player/player_test13.def": {
+     "kind": "def-clone",
+     "params": {
+      "from": {
+       "host": "simon"
+      },
+      "seat": 13,
+      "fields": {
+       "weapon": 200,
+       "equip_60": 1741,
+       "equip_64": 1742
+      },
+      "bits": [
+       [
+        44,
+        "u16",
+        12288,
+        0
+       ]
+      ],
+      "text_ids": [
+       8,
+       12,
+       16
+      ]
+     }
+    },
+    "data/menu/": {
+     "kind": "nathan-menu-art",
+     "params": {
+      "files": {
+       "nathan_menu_art.png": "files/nathan/nathan_menu_art.png"
+      },
+      "seat": 13
+     }
+    },
+    "data/item/weaponset_dlc18.dat": {
+     "kind": "table-row",
+     "params": {
+      "from": {
+       "host": "simon"
+      },
+      "seat": 13,
+      "first": 149
+     }
+    },
+    "data/text/textres18_de.txrc": {
+     "kind": "text-bank",
+     "params": {
+      "lang": "de",
+      "groups": 17,
+      "strings": [
+       [
+        0,
+        {
+         "text": "Hunter Whip"
+        }
+       ],
+       [
+        1,
+        {
+         "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        6,
+        {
+         "text": "Nathan Graves"
+        }
+       ],
+       [
+        7,
+        {
+         "text": "Schüler von Morris Baldwin,\nein Vampirjäger mit\nder Jägerpeitsche."
+        }
+       ],
+       [
+        8,
+        {
+         "text": "Nathan"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Merkur"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Salamander"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Serpent"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mandragora"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Golem"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Cockatrice"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Manticore"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Griffin"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Thunderbird"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Unicorn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Black Dog"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Venus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Jupiter"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mars"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Diana"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Apollo"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Neptune"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Saturn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Uranus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Pluto"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Rempler"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Aktionskarte. Mit einer Attribut-\nkarte kombinieren; RB schaltet DSS.\nMP-Verbrauch pro Peitschenhieb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Verstärkungs-Aktionskarte.\nRB schaltet Statusboni um.\nVerbraucht MP, solange aktiv."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Schild-Aktionskarte.\nRB schaltet den Schild um.\nVerbraucht MP, solange aktiv."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Waffen-Aktionskarte.\nRB schaltet die Waffe um.\nVerbraucht MP pro Angriff."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Geschoss-Aktionskarte.\nRB schaltet Peitschengeschosse um.\nVerbraucht MP pro Peitschenhieb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Explosions-Aktionskarte.\nRB wirkt den Zauber direkt.\nMP-Verbrauch pro Zauber."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Resistenz-Aktionskarte.\nRB schaltet eine Resistenz um.\nVerbraucht MP, solange aktiv."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Vertrauten-Aktionskarte.\nRB schaltet den Vertrauten um.\nMP-Verbrauch pro Angriff."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Beschwörungs-Aktionskarte.\nRB wirkt die Beschwörung.\nMP-Verbrauch pro Beschwörung."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Spezial-Aktionskarte.\nSalamander: RB wirkt Item Crash.\nSonst: RB schaltet den Effekt."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Salamander\nFire Whip; STR 105%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Serpent\nIce Whip; STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Mandragora\nPlant Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Golem\nEarth Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Cockatrice\nStone Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Manticore\nPoison Whip; STR 89%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Griffin\nWind Whip; STR 87%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Thunderbird\nLightning Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Unicorn\nHoly Whip; STR 122%. Heals 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Black Dog\nDark Whip; STR 141%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Salamander\nSTR 112%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Serpent\nDEF +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Mandragora\nLCK +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Golem\nDEF +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Cockatrice\nWalking: +1 XP/min per equipped skill."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Manticore\nHeart MP x2."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Griffin\nINT +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Thunderbird\nATK +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Unicorn\nDEF x2, STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Black Dog\nSTR 141%, DEF half."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Salamander\nTwo orbiting flame shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Serpent\nFour fast orbiting ice shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Mandragora\nRecover HP while standing still."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Golem\nExtended post-hit invulnerability."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Cockatrice\nStone immunity; movement slowed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Manticore\nDamaging poison mist."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Griffin\nShields Nathan while moving."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Thunderbird\nIncoming damage is halved."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Unicorn\nHoly barrier blocks enemy shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Black Dog\nDark cloud; poisons Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Salamander\nFire sword; 110% attack power."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Serpent\nFast ice sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Mandragora\nLarge plant sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Golem\nHammer plus a ground quake."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Cockatrice\nStone blades."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Manticore\nPoison claws strike twice."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Griffin\nHold X to charge a long slash."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Thunderbird\nTap X repeatedly for a combo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Unicorn\nLong holy sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Black Dog\nSlow, powerful dark gun."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Salamander\nWhip launches a fireball."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Serpent\nShort-range ice shards pierce enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Mandragora\nThree drifting petal plumes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Golem\nPiercing earth wave follows the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Cockatrice\nThree arcing petrifying stones."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Manticore\nSticky poison blob hits repeatedly."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Griffin\nFast piercing wind shot."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Thunderbird\nLightning while spinning the whip."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Unicorn\nHoming holy orb; repeated hits."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Black Dog\nEight piercing dark shots burst outward."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Salamander\nThrow a fire bomb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Serpent\nIce orb bursts into eight shards."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Mandragora\nFlower leaves a damaging leaf trail."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Golem\nFive spears rise from the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Cockatrice\nSix falling stone meteors."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Manticore\nLingering poison cloud."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Griffin\nTornado fires wind projectiles."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Thunderbird\nLightning orb sticks to its target."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Unicorn\nRain of holy lances."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Black Dog\nLarge homing dark orb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Salamander\nFire damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Serpent\nIce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Mandragora\nSlash damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Golem\nStrike damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Cockatrice\nStone damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Manticore\nPoison damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Griffin\nPierce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Thunderbird\nLightning damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Unicorn\nHoly damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Black Dog\nDark damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Salamander\nBat familiar shoots when you attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Serpent\nGhost attacks nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Mandragora\nOwl shoots when Nathan attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Golem\nHawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Cockatrice\nMedusa fires petrifying shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Manticore\nMist attacks enemies behind Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Griffin\nFairy shoots while the whip spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Thunderbird\nElectric hawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Unicorn\nAngel throws knives during spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Black Dog\nDevil: spin longer for stronger shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Salamander\nSummon fire across nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Serpent\nSummon ice; freezes nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Mandragora\nSummon a burst of plant energy."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Golem\nSummon falling rocks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Cockatrice\nSummon petrifying stone attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Manticore\nSummon a cloud of poison."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Griffin\nSummon a sweeping wind attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Thunderbird\nSummon nearby lightning strikes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Unicorn\nHeals you and nearby allies for 16% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Black Dog\nSummon darkness; hits heal 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Salamander\nItem Crash from your B subweapon."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Mandragora\nSubweapon mastery XP +20%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Golem\nA shadow mirrors attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Cockatrice\nDEF +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Manticore\nSubweapon MP costs reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Griffin\nDouble movement speed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Thunderbird\nATK +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Unicorn\nInvincible; attacks deal no damage."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Black Dog\nSkeleton: any hit kills; rare big bone."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Schulterangriff nach vorn, der\nGegner auf dem Weg trifft."
+        }
+       ]
+      ]
+     }
+    },
+    "data/text/textres18_en.txrc": {
+     "kind": "text-bank",
+     "params": {
+      "lang": "en",
+      "groups": 17,
+      "strings": [
+       [
+        0,
+        {
+         "text": "Hunter Whip"
+        }
+       ],
+       [
+        1,
+        {
+         "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        6,
+        {
+         "text": "Nathan Graves"
+        }
+       ],
+       [
+        7,
+        {
+         "text": "Morris Baldwin's student,\na vampire hunter armed\nwith the Hunter Whip."
+        }
+       ],
+       [
+        8,
+        {
+         "text": "Nathan"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mercury"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Salamander"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Serpent"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mandragora"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Golem"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Cockatrice"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Manticore"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Griffin"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Thunderbird"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Unicorn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Black Dog"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Venus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Jupiter"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mars"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Diana"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Apollo"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Neptune"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Saturn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Uranus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Pluto"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Tackle"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Action Card. Pair with an\nAttribute Card. RB toggles DSS.\nMP is consumed per whip swing."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Enhancement Action Card.\nRB toggles stat boosts.\nConsumes MP while active."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Shield Action Card.\nRB toggles the equipped shield.\nConsumes MP while active."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Weapon Action Card.\nRB toggles the equipped weapon.\nConsumes MP per attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Projectile Action Card.\nRB toggles whip projectiles.\nConsumes MP per whip swing."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Explosive Action Card.\nRB casts the equipped spell directly.\nMP is consumed once per cast."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Resistance Action Card.\nRB toggles a damage resistance.\nConsumes MP while active."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Familiar Action Card.\nRB toggles the equipped familiar.\nConsumes MP per familiar attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Summoning Action Card.\nRB casts the equipped summon.\nConsumes MP once per cast."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Special Action Card.\nSalamander: RB casts Item Crash.\nOther pairs: RB toggles the effect."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Salamander\nFire Whip; STR 105%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Serpent\nIce Whip; STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Mandragora\nPlant Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Golem\nEarth Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Cockatrice\nStone Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Manticore\nPoison Whip; STR 89%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Griffin\nWind Whip; STR 87%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Thunderbird\nLightning Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Unicorn\nHoly Whip; STR 122%. Heals 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Black Dog\nDark Whip; STR 141%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Salamander\nSTR 112%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Serpent\nDEF +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Mandragora\nLCK +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Golem\nDEF +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Cockatrice\nWalking: +1 XP/min per equipped skill."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Manticore\nHeart MP x2."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Griffin\nINT +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Thunderbird\nATK +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Unicorn\nDEF x2, STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Black Dog\nSTR 141%, DEF half."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Salamander\nTwo orbiting flame shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Serpent\nFour fast orbiting ice shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Mandragora\nRecover HP while standing still."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Golem\nExtended post-hit invulnerability."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Cockatrice\nStone immunity; movement slowed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Manticore\nDamaging poison mist."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Griffin\nShields Nathan while moving."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Thunderbird\nIncoming damage is halved."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Unicorn\nHoly barrier blocks enemy shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Black Dog\nDark cloud; poisons Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Salamander\nFire sword; 110% attack power."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Serpent\nFast ice sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Mandragora\nLarge plant sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Golem\nHammer plus a ground quake."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Cockatrice\nStone blades."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Manticore\nPoison claws strike twice."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Griffin\nHold X to charge a long slash."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Thunderbird\nTap X repeatedly for a combo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Unicorn\nLong holy sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Black Dog\nSlow, powerful dark gun."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Salamander\nWhip launches a fireball."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Serpent\nShort-range ice shards pierce enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Mandragora\nThree drifting petal plumes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Golem\nPiercing earth wave follows the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Cockatrice\nThree arcing petrifying stones."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Manticore\nSticky poison blob hits repeatedly."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Griffin\nFast piercing wind shot."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Thunderbird\nLightning while spinning the whip."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Unicorn\nHoming holy orb; repeated hits."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Black Dog\nEight piercing dark shots burst outward."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Salamander\nThrow a fire bomb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Serpent\nIce orb bursts into eight shards."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Mandragora\nFlower leaves a damaging leaf trail."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Golem\nFive spears rise from the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Cockatrice\nSix falling stone meteors."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Manticore\nLingering poison cloud."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Griffin\nTornado fires wind projectiles."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Thunderbird\nLightning orb sticks to its target."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Unicorn\nRain of holy lances."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Black Dog\nLarge homing dark orb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Salamander\nFire damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Serpent\nIce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Mandragora\nSlash damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Golem\nStrike damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Cockatrice\nStone damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Manticore\nPoison damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Griffin\nPierce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Thunderbird\nLightning damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Unicorn\nHoly damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Black Dog\nDark damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Salamander\nBat familiar shoots when you attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Serpent\nGhost attacks nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Mandragora\nOwl shoots when Nathan attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Golem\nHawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Cockatrice\nMedusa fires petrifying shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Manticore\nMist attacks enemies behind Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Griffin\nFairy shoots while the whip spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Thunderbird\nElectric hawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Unicorn\nAngel throws knives during spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Black Dog\nDevil: spin longer for stronger shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Salamander\nSummon fire across nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Serpent\nSummon ice; freezes nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Mandragora\nSummon a burst of plant energy."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Golem\nSummon falling rocks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Cockatrice\nSummon petrifying stone attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Manticore\nSummon a cloud of poison."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Griffin\nSummon a sweeping wind attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Thunderbird\nSummon nearby lightning strikes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Unicorn\nHeals you and nearby allies for 16% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Black Dog\nSummon darkness; hits heal 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Salamander\nItem Crash from your B subweapon."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Mandragora\nSubweapon mastery XP +20%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Golem\nA shadow mirrors attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Cockatrice\nDEF +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Manticore\nSubweapon MP costs reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Griffin\nDouble movement speed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Thunderbird\nATK +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Unicorn\nInvincible; attacks deal no damage."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Black Dog\nSkeleton: any hit kills; rare big bone."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Dash forward with a shoulder\ncharge that strikes foes in your\npath."
+        }
+       ]
+      ]
+     }
+    },
+    "data/text/textres18_es.txrc": {
+     "kind": "text-bank",
+     "params": {
+      "lang": "es",
+      "groups": 17,
+      "strings": [
+       [
+        0,
+        {
+         "text": "Hunter Whip"
+        }
+       ],
+       [
+        1,
+        {
+         "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        6,
+        {
+         "text": "Nathan Graves"
+        }
+       ],
+       [
+        7,
+        {
+         "text": "Discípulo de Morris Baldwin,\ncazavampiros armado con\nel Látigo del cazador."
+        }
+       ],
+       [
+        8,
+        {
+         "text": "Nathan"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mercurio"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Salamandra"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Serpent"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mandragora"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Golem"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Cockatrice"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Manticore"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Griffin"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Thunderbird"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Unicorn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Black Dog"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Venus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Jupiter"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mars"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Diana"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Apollo"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Neptune"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Saturn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Uranus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Pluto"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Placaje"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción. Combínala con\nuna carta de atributo. RB: DSS.\nGasta PM con cada latigazo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de mejora.\nRB activa mejoras de atributos.\nGasta PM mientras está activa."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de escudo.\nRB activa el escudo equipado.\nGasta PM mientras está activa."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de arma.\nRB activa el arma equipada.\nGasta PM con cada ataque."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de proyectil.\nRB activa los disparos del látigo.\nGasta PM con cada latigazo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción explosiva.\nRB lanza el hechizo directamente.\nGasta PM con cada hechizo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de resistencia.\nRB activa una resistencia.\nGasta PM mientras está activa."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de familiar.\nRB activa el familiar equipado.\nGasta PM con cada ataque."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción de invocación.\nRB lanza la invocación equipada.\nGasta PM con cada invocación."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta de acción especial.\nSalamandra: RB lanza Item Crash.\nOtras: RB activa el efecto."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Salamander\nFire Whip; STR 105%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Serpent\nIce Whip; STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Mandragora\nPlant Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Golem\nEarth Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Cockatrice\nStone Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Manticore\nPoison Whip; STR 89%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Griffin\nWind Whip; STR 87%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Thunderbird\nLightning Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Unicorn\nHoly Whip; STR 122%. Heals 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Black Dog\nDark Whip; STR 141%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Salamander\nSTR 112%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Serpent\nDEF +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Mandragora\nLCK +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Golem\nDEF +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Cockatrice\nWalking: +1 XP/min per equipped skill."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Manticore\nHeart MP x2."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Griffin\nINT +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Thunderbird\nATK +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Unicorn\nDEF x2, STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Black Dog\nSTR 141%, DEF half."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Salamander\nTwo orbiting flame shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Serpent\nFour fast orbiting ice shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Mandragora\nRecover HP while standing still."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Golem\nExtended post-hit invulnerability."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Cockatrice\nStone immunity; movement slowed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Manticore\nDamaging poison mist."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Griffin\nShields Nathan while moving."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Thunderbird\nIncoming damage is halved."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Unicorn\nHoly barrier blocks enemy shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Black Dog\nDark cloud; poisons Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Salamander\nFire sword; 110% attack power."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Serpent\nFast ice sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Mandragora\nLarge plant sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Golem\nHammer plus a ground quake."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Cockatrice\nStone blades."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Manticore\nPoison claws strike twice."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Griffin\nHold X to charge a long slash."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Thunderbird\nTap X repeatedly for a combo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Unicorn\nLong holy sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Black Dog\nSlow, powerful dark gun."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Salamander\nWhip launches a fireball."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Serpent\nShort-range ice shards pierce enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Mandragora\nThree drifting petal plumes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Golem\nPiercing earth wave follows the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Cockatrice\nThree arcing petrifying stones."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Manticore\nSticky poison blob hits repeatedly."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Griffin\nFast piercing wind shot."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Thunderbird\nLightning while spinning the whip."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Unicorn\nHoming holy orb; repeated hits."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Black Dog\nEight piercing dark shots burst outward."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Salamander\nThrow a fire bomb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Serpent\nIce orb bursts into eight shards."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Mandragora\nFlower leaves a damaging leaf trail."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Golem\nFive spears rise from the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Cockatrice\nSix falling stone meteors."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Manticore\nLingering poison cloud."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Griffin\nTornado fires wind projectiles."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Thunderbird\nLightning orb sticks to its target."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Unicorn\nRain of holy lances."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Black Dog\nLarge homing dark orb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Salamander\nFire damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Serpent\nIce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Mandragora\nSlash damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Golem\nStrike damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Cockatrice\nStone damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Manticore\nPoison damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Griffin\nPierce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Thunderbird\nLightning damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Unicorn\nHoly damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Black Dog\nDark damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Salamander\nBat familiar shoots when you attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Serpent\nGhost attacks nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Mandragora\nOwl shoots when Nathan attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Golem\nHawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Cockatrice\nMedusa fires petrifying shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Manticore\nMist attacks enemies behind Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Griffin\nFairy shoots while the whip spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Thunderbird\nElectric hawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Unicorn\nAngel throws knives during spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Black Dog\nDevil: spin longer for stronger shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Salamander\nSummon fire across nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Serpent\nSummon ice; freezes nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Mandragora\nSummon a burst of plant energy."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Golem\nSummon falling rocks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Cockatrice\nSummon petrifying stone attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Manticore\nSummon a cloud of poison."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Griffin\nSummon a sweeping wind attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Thunderbird\nSummon nearby lightning strikes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Unicorn\nHeals you and nearby allies for 16% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Black Dog\nSummon darkness; hits heal 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Salamander\nItem Crash from your B subweapon."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Mandragora\nSubweapon mastery XP +20%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Golem\nA shadow mirrors attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Cockatrice\nDEF +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Manticore\nSubweapon MP costs reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Griffin\nDouble movement speed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Thunderbird\nATK +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Unicorn\nInvincible; attacks deal no damage."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Black Dog\nSkeleton: any hit kills; rare big bone."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Embiste hacia delante con el\nhombro y golpea a los enemigos."
+        }
+       ]
+      ]
+     }
+    },
+    "data/text/textres18_fr.txrc": {
+     "kind": "text-bank",
+     "params": {
+      "lang": "fr",
+      "groups": 17,
+      "strings": [
+       [
+        0,
+        {
+         "text": "Hunter Whip"
+        }
+       ],
+       [
+        1,
+        {
+         "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        6,
+        {
+         "text": "Nathan Graves"
+        }
+       ],
+       [
+        7,
+        {
+         "text": "Élève de Morris Baldwin,\nchasseur de vampires armé\ndu Fouet du chasseur."
+        }
+       ],
+       [
+        8,
+        {
+         "text": "Nathan"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mercure"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Salamandre"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Serpent"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mandragora"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Golem"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Cockatrice"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Manticore"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Griffin"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Thunderbird"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Unicorn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Black Dog"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Venus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Jupiter"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mars"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Diana"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Apollo"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Neptune"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Saturn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Uranus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Pluto"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Charge"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action. À combiner avec\nune carte d'attribut. RB : DSS.\nCoûte des PM à chaque coup."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action d'amélioration.\nRB active les bonus de stats.\nConsomme des PM tant qu'active."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action de bouclier.\nRB active le bouclier équipé.\nConsomme des PM tant qu'active."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action d'arme.\nRB active l'arme équipée.\nCoûte des PM à chaque attaque."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action de projectile.\nRB active les tirs du fouet.\nCoûte des PM à chaque coup."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action explosive.\nRB lance le sort directement.\nCoûte des PM à chaque sort."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action de résistance.\nRB active une résistance.\nConsomme des PM tant qu'active."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action de familier.\nRB active le familier équipé.\nCoûte des PM à chaque attaque."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action d'invocation.\nRB lance l'invocation équipée.\nCoûte des PM par invocation."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carte d'action spéciale.\nSalamandre : RB lance Item Crash.\nSinon : RB active l'effet."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Salamander\nFire Whip; STR 105%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Serpent\nIce Whip; STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Mandragora\nPlant Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Golem\nEarth Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Cockatrice\nStone Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Manticore\nPoison Whip; STR 89%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Griffin\nWind Whip; STR 87%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Thunderbird\nLightning Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Unicorn\nHoly Whip; STR 122%. Heals 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Black Dog\nDark Whip; STR 141%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Salamander\nSTR 112%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Serpent\nDEF +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Mandragora\nLCK +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Golem\nDEF +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Cockatrice\nWalking: +1 XP/min per equipped skill."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Manticore\nHeart MP x2."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Griffin\nINT +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Thunderbird\nATK +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Unicorn\nDEF x2, STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Black Dog\nSTR 141%, DEF half."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Salamander\nTwo orbiting flame shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Serpent\nFour fast orbiting ice shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Mandragora\nRecover HP while standing still."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Golem\nExtended post-hit invulnerability."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Cockatrice\nStone immunity; movement slowed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Manticore\nDamaging poison mist."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Griffin\nShields Nathan while moving."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Thunderbird\nIncoming damage is halved."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Unicorn\nHoly barrier blocks enemy shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Black Dog\nDark cloud; poisons Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Salamander\nFire sword; 110% attack power."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Serpent\nFast ice sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Mandragora\nLarge plant sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Golem\nHammer plus a ground quake."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Cockatrice\nStone blades."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Manticore\nPoison claws strike twice."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Griffin\nHold X to charge a long slash."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Thunderbird\nTap X repeatedly for a combo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Unicorn\nLong holy sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Black Dog\nSlow, powerful dark gun."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Salamander\nWhip launches a fireball."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Serpent\nShort-range ice shards pierce enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Mandragora\nThree drifting petal plumes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Golem\nPiercing earth wave follows the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Cockatrice\nThree arcing petrifying stones."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Manticore\nSticky poison blob hits repeatedly."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Griffin\nFast piercing wind shot."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Thunderbird\nLightning while spinning the whip."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Unicorn\nHoming holy orb; repeated hits."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Black Dog\nEight piercing dark shots burst outward."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Salamander\nThrow a fire bomb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Serpent\nIce orb bursts into eight shards."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Mandragora\nFlower leaves a damaging leaf trail."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Golem\nFive spears rise from the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Cockatrice\nSix falling stone meteors."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Manticore\nLingering poison cloud."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Griffin\nTornado fires wind projectiles."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Thunderbird\nLightning orb sticks to its target."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Unicorn\nRain of holy lances."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Black Dog\nLarge homing dark orb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Salamander\nFire damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Serpent\nIce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Mandragora\nSlash damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Golem\nStrike damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Cockatrice\nStone damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Manticore\nPoison damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Griffin\nPierce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Thunderbird\nLightning damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Unicorn\nHoly damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Black Dog\nDark damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Salamander\nBat familiar shoots when you attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Serpent\nGhost attacks nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Mandragora\nOwl shoots when Nathan attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Golem\nHawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Cockatrice\nMedusa fires petrifying shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Manticore\nMist attacks enemies behind Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Griffin\nFairy shoots while the whip spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Thunderbird\nElectric hawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Unicorn\nAngel throws knives during spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Black Dog\nDevil: spin longer for stronger shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Salamander\nSummon fire across nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Serpent\nSummon ice; freezes nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Mandragora\nSummon a burst of plant energy."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Golem\nSummon falling rocks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Cockatrice\nSummon petrifying stone attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Manticore\nSummon a cloud of poison."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Griffin\nSummon a sweeping wind attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Thunderbird\nSummon nearby lightning strikes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Unicorn\nHeals you and nearby allies for 16% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Black Dog\nSummon darkness; hits heal 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Salamander\nItem Crash from your B subweapon."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Mandragora\nSubweapon mastery XP +20%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Golem\nA shadow mirrors attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Cockatrice\nDEF +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Manticore\nSubweapon MP costs reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Griffin\nDouble movement speed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Thunderbird\nATK +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Unicorn\nInvincible; attacks deal no damage."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Black Dog\nSkeleton: any hit kills; rare big bone."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Foncez en avant d'un coup\nd'épaule qui frappe les ennemis."
+        }
+       ]
+      ]
+     }
+    },
+    "data/text/textres18_it.txrc": {
+     "kind": "text-bank",
+     "params": {
+      "lang": "it",
+      "groups": 17,
+      "strings": [
+       [
+        0,
+        {
+         "text": "Hunter Whip"
+        }
+       ],
+       [
+        1,
+        {
+         "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        6,
+        {
+         "text": "Nathan Graves"
+        }
+       ],
+       [
+        7,
+        {
+         "text": "Allievo di Morris Baldwin,\ncacciatore di vampiri\ncon la Frusta del cacciatore."
+        }
+       ],
+       [
+        8,
+        {
+         "text": "Nathan"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mercurio"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Salamandra"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Serpent"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mandragora"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Golem"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Cockatrice"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Manticore"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Griffin"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Thunderbird"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Unicorn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Black Dog"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Venus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Jupiter"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Mars"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Diana"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Apollo"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Neptune"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Saturn"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Uranus"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Pluto"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "Carica"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione. Da abbinare a una\ncarta attributo. RB: DSS.\nConsuma PM a ogni frustata."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione di potenziamento.\nRB attiva i bonus alle statistiche.\nConsuma PM finché è attiva."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione scudo.\nRB attiva lo scudo equipaggiato.\nConsuma PM finché è attiva."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione arma.\nRB attiva l'arma equipaggiata.\nConsuma PM a ogni attacco."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione proiettile.\nRB attiva i colpi della frusta.\nConsuma PM a ogni frustata."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione esplosiva.\nRB lancia l'incantesimo subito.\nConsuma PM a ogni lancio."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione resistenza.\nRB attiva una resistenza.\nConsuma PM finché è attiva."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione famiglio.\nRB attiva il famiglio equipaggiato.\nConsuma PM a ogni attacco."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione evocazione.\nRB lancia l'evocazione.\nConsuma PM a ogni evocazione."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Carta azione speciale.\nSalamandra: RB lancia Item Crash.\nAltre: RB attiva l'effetto."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Salamander\nFire Whip; STR 105%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Serpent\nIce Whip; STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Mandragora\nPlant Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Golem\nEarth Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Cockatrice\nStone Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Manticore\nPoison Whip; STR 89%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Griffin\nWind Whip; STR 87%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Thunderbird\nLightning Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Unicorn\nHoly Whip; STR 122%. Heals 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Black Dog\nDark Whip; STR 141%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Salamander\nSTR 112%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Serpent\nDEF +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Mandragora\nLCK +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Golem\nDEF +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Cockatrice\nWalking: +1 XP/min per equipped skill."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Manticore\nHeart MP x2."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Griffin\nINT +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Thunderbird\nATK +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Unicorn\nDEF x2, STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Black Dog\nSTR 141%, DEF half."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Salamander\nTwo orbiting flame shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Serpent\nFour fast orbiting ice shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Mandragora\nRecover HP while standing still."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Golem\nExtended post-hit invulnerability."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Cockatrice\nStone immunity; movement slowed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Manticore\nDamaging poison mist."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Griffin\nShields Nathan while moving."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Thunderbird\nIncoming damage is halved."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Unicorn\nHoly barrier blocks enemy shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Black Dog\nDark cloud; poisons Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Salamander\nFire sword; 110% attack power."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Serpent\nFast ice sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Mandragora\nLarge plant sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Golem\nHammer plus a ground quake."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Cockatrice\nStone blades."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Manticore\nPoison claws strike twice."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Griffin\nHold X to charge a long slash."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Thunderbird\nTap X repeatedly for a combo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Unicorn\nLong holy sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Black Dog\nSlow, powerful dark gun."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Salamander\nWhip launches a fireball."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Serpent\nShort-range ice shards pierce enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Mandragora\nThree drifting petal plumes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Golem\nPiercing earth wave follows the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Cockatrice\nThree arcing petrifying stones."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Manticore\nSticky poison blob hits repeatedly."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Griffin\nFast piercing wind shot."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Thunderbird\nLightning while spinning the whip."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Unicorn\nHoming holy orb; repeated hits."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Black Dog\nEight piercing dark shots burst outward."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Salamander\nThrow a fire bomb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Serpent\nIce orb bursts into eight shards."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Mandragora\nFlower leaves a damaging leaf trail."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Golem\nFive spears rise from the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Cockatrice\nSix falling stone meteors."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Manticore\nLingering poison cloud."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Griffin\nTornado fires wind projectiles."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Thunderbird\nLightning orb sticks to its target."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Unicorn\nRain of holy lances."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Black Dog\nLarge homing dark orb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Salamander\nFire damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Serpent\nIce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Mandragora\nSlash damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Golem\nStrike damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Cockatrice\nStone damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Manticore\nPoison damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Griffin\nPierce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Thunderbird\nLightning damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Unicorn\nHoly damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Black Dog\nDark damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Salamander\nBat familiar shoots when you attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Serpent\nGhost attacks nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Mandragora\nOwl shoots when Nathan attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Golem\nHawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Cockatrice\nMedusa fires petrifying shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Manticore\nMist attacks enemies behind Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Griffin\nFairy shoots while the whip spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Thunderbird\nElectric hawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Unicorn\nAngel throws knives during spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Black Dog\nDevil: spin longer for stronger shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Salamander\nSummon fire across nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Serpent\nSummon ice; freezes nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Mandragora\nSummon a burst of plant energy."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Golem\nSummon falling rocks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Cockatrice\nSummon petrifying stone attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Manticore\nSummon a cloud of poison."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Griffin\nSummon a sweeping wind attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Thunderbird\nSummon nearby lightning strikes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Unicorn\nHeals you and nearby allies for 16% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Black Dog\nSummon darkness; hits heal 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Salamander\nItem Crash from your B subweapon."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Mandragora\nSubweapon mastery XP +20%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Golem\nA shadow mirrors attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Cockatrice\nDEF +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Manticore\nSubweapon MP costs reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Griffin\nDouble movement speed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Thunderbird\nATK +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Unicorn\nInvincible; attacks deal no damage."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Black Dog\nSkeleton: any hit kills; rare big bone."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Scatta in avanti con una spallata\nche colpisce i nemici sul cammino."
+        }
+       ]
+      ]
+     }
+    },
+    "data/text/textres18_ja.txrc": {
+     "kind": "text-bank",
+     "params": {
+      "lang": "ja",
+      "groups": 17,
+      "strings": [
+       [
+        0,
+        {
+         "text": "Hunter Whip"
+        }
+       ],
+       [
+        1,
+        {
+         "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        6,
+        {
+         "text": "ネイサン・グレーブス"
+        }
+       ],
+       [
+        7,
+        {
+         "text": "モーリス・ボールドウィンの弟子。\nハンターウィップを操る\nヴァンパイアハンター。"
+        }
+       ],
+       [
+        8,
+        {
+         "text": "ネイサン"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "マーキュリー"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "サラマンダー"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "サーペント"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "マンドラゴラ"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ゴーレム"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "コカトリス"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "マンティコア"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "グリフォン"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "サンダーバード"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ユニコーン"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ブラックドッグ"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ヴィーナス"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ジュピター"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "マーズ"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ダイアナ"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "アポロ"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ネプチューン"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "サターン"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "ウラヌス"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "プルート"
+        }
+       ],
+       [
+        13,
+        {
+         "text": "タックル"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "アクションカード。属性カードと\n組み合わせ、RBでDSSを切替。\nムチ攻撃ごとにMPを消費。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "強化のアクションカード。\nRBで能力強化を切替。\n発動中はMPを消費し続ける。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "盾のアクションカード。\nRBで装備中の盾を切替。\n発動中はMPを消費し続ける。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "武器のアクションカード。\nRBで装備中の武器を切替。\n攻撃ごとにMPを消費。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "飛び道具のアクションカード。\nRBでムチの飛び道具を切替。\nムチ攻撃ごとにMPを消費。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "爆発のアクションカード。\nRBで魔法を直接発動。\n発動ごとにMPを消費。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "耐性のアクションカード。\nRBでダメージ耐性を切替。\n発動中はMPを消費し続ける。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "使い魔のアクションカード。\nRBで使い魔を切替。\n使い魔の攻撃ごとにMPを消費。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "召喚のアクションカード。\nRBで召喚を発動。\n発動ごとにMPを消費。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "特殊のアクションカード。\nサラマンダー：RBでアイテムクラッシュ。\n他の組み合わせ：RBで効果を切替。"
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Salamander\nFire Whip; STR 105%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Serpent\nIce Whip; STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Mandragora\nPlant Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Golem\nEarth Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Cockatrice\nStone Whip; STR 110%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Manticore\nPoison Whip; STR 89%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Griffin\nWind Whip; STR 87%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Thunderbird\nLightning Whip; STR 100%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Unicorn\nHoly Whip; STR 122%. Heals 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mercury + Black Dog\nDark Whip; STR 141%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Salamander\nSTR 112%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Serpent\nDEF +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Mandragora\nLCK +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Golem\nDEF +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Cockatrice\nWalking: +1 XP/min per equipped skill."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Manticore\nHeart MP x2."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Griffin\nINT +25%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Thunderbird\nATK +2% per owned card (max 40%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Unicorn\nDEF x2, STR 71%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Venus + Black Dog\nSTR 141%, DEF half."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Salamander\nTwo orbiting flame shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Serpent\nFour fast orbiting ice shields."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Mandragora\nRecover HP while standing still."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Golem\nExtended post-hit invulnerability."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Cockatrice\nStone immunity; movement slowed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Manticore\nDamaging poison mist."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Griffin\nShields Nathan while moving."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Thunderbird\nIncoming damage is halved."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Unicorn\nHoly barrier blocks enemy shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Jupiter + Black Dog\nDark cloud; poisons Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Salamander\nFire sword; 110% attack power."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Serpent\nFast ice sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Mandragora\nLarge plant sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Golem\nHammer plus a ground quake."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Cockatrice\nStone blades."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Manticore\nPoison claws strike twice."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Griffin\nHold X to charge a long slash."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Thunderbird\nTap X repeatedly for a combo."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Unicorn\nLong holy sword."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Mars + Black Dog\nSlow, powerful dark gun."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Salamander\nWhip launches a fireball."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Serpent\nShort-range ice shards pierce enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Mandragora\nThree drifting petal plumes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Golem\nPiercing earth wave follows the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Cockatrice\nThree arcing petrifying stones."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Manticore\nSticky poison blob hits repeatedly."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Griffin\nFast piercing wind shot."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Thunderbird\nLightning while spinning the whip."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Unicorn\nHoming holy orb; repeated hits."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Diana + Black Dog\nEight piercing dark shots burst outward."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Salamander\nThrow a fire bomb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Serpent\nIce orb bursts into eight shards."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Mandragora\nFlower leaves a damaging leaf trail."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Golem\nFive spears rise from the ground."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Cockatrice\nSix falling stone meteors."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Manticore\nLingering poison cloud."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Griffin\nTornado fires wind projectiles."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Thunderbird\nLightning orb sticks to its target."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Unicorn\nRain of holy lances."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Apollo + Black Dog\nLarge homing dark orb."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Salamander\nFire damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Serpent\nIce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Mandragora\nSlash damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Golem\nStrike damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Cockatrice\nStone damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Manticore\nPoison damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Griffin\nPierce damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Thunderbird\nLightning damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Unicorn\nHoly damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Neptune + Black Dog\nDark damage reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Salamander\nBat familiar shoots when you attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Serpent\nGhost attacks nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Mandragora\nOwl shoots when Nathan attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Golem\nHawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Cockatrice\nMedusa fires petrifying shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Manticore\nMist attacks enemies behind Nathan."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Griffin\nFairy shoots while the whip spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Thunderbird\nElectric hawk dives into enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Unicorn\nAngel throws knives during spins."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Saturn + Black Dog\nDevil: spin longer for stronger shots."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Salamander\nSummon fire across nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Serpent\nSummon ice; freezes nearby enemies."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Mandragora\nSummon a burst of plant energy."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Golem\nSummon falling rocks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Cockatrice\nSummon petrifying stone attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Manticore\nSummon a cloud of poison."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Griffin\nSummon a sweeping wind attack."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Thunderbird\nSummon nearby lightning strikes."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Unicorn\nHeals you and nearby allies for 16% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Uranus + Black Dog\nSummon darkness; hits heal 1% HP."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Salamander\nItem Crash from your B subweapon."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Mandragora\nSubweapon mastery XP +20%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Golem\nA shadow mirrors attacks."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Cockatrice\nDEF +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Manticore\nSubweapon MP costs reduced by 50%."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Griffin\nDouble movement speed."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Thunderbird\nATK +1%/6 min as Nathan (max 20%)."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Unicorn\nInvincible; attacks deal no damage."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "Pluto + Black Dog\nSkeleton: any hit kills; rare big bone."
+        }
+       ],
+       [
+        14,
+        {
+         "text": "肩から前方へ突進し、\n進路上の敵を攻撃する。"
+        }
+       ]
+      ]
+     }
+    },
+    "data/opd/weapon/wp/": {
+     "kind": "host-weapon-art",
+     "params": {
+      "host": "simon"
+     }
+    },
+    "data/opd/player/chost/p_body.opd": {
+     "kind": "cotm-nathan-art",
+     "params": {
+      "files": {
+       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+      },
+      "weapon": "game"
+     },
+     "take": "p_nathan.opd"
+    },
+    "data/sound/VX_CH.xsb": {
+     "kind": "cotm-nathan-bank",
+     "params": {},
+     "take": "VX_NATHN.xsb"
+    },
+    "data/sound/VX_CH.xwb": {
+     "kind": "cotm-nathan-bank",
+     "params": {},
+     "take": "VX_NATHN.xwb"
+    },
+    "data/sound/VXJ_CH.xsb": {
+     "kind": "cotm-nathan-bank",
+     "params": {},
+     "take": "VXJ_NATHN.xsb"
+    },
+    "data/sound/VXJ_CH.xwb": {
+     "kind": "cotm-nathan-bank",
+     "params": {},
+     "take": "VXJ_NATHN.xwb"
+    },
+    "data/opd/player/chost/": {
+     "kind": "cotm-nathan-art",
+     "params": {
+      "files": {
+       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+      },
+      "weapon": "game"
+     },
+     "take": "data/opd/player/nathan/"
+    }
+   },
+   "uuid": "5b47e02c-66c3-4e38-825f-7bb55a9f06bb"
+  }
+ ],
+ "characters": [
+  {
+   "name": "Nathan Graves",
+   "seat": 13,
+   "package": "nathan-host",
+   "def": "data/player/player_test13.def",
+   "uuid": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+  }
+ ],
+ "item_slots": [
+  {
+   "id": "mercury",
+   "kind": "soul",
+   "tested_index": 90,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Merkur",
+     "Aktionskarte. Mit einer Attribut-\nkarte kombinieren; RB schaltet DSS.\nMP-Verbrauch pro Peitschenhieb."
+    ],
+    "en": [
+     "Mercury",
+     "Action Card. Pair with an\nAttribute Card. RB toggles DSS.\nMP is consumed per whip swing."
+    ],
+    "es": [
+     "Mercurio",
+     "Carta de acción. Combínala con\nuna carta de atributo. RB: DSS.\nGasta PM con cada latigazo."
+    ],
+    "fr": [
+     "Mercure",
+     "Carte d'action. À combiner avec\nune carte d'attribut. RB : DSS.\nCoûte des PM à chaque coup."
+    ],
+    "it": [
+     "Mercurio",
+     "Carta azione. Da abbinare a una\ncarta attributo. RB: DSS.\nConsuma PM a ogni frustata."
+    ],
+    "ja": [
+     "マーキュリー",
+     "アクションカード。属性カードと\n組み合わせ、RBでDSSを切替。\nムチ攻撃ごとにMPを消費。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "bb886799-f44e-46c8-926d-65bae11f91a3"
+  },
+  {
+   "id": "salamander",
+   "kind": "soul",
+   "tested_index": 91,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Salamander",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Salamander",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Salamandra",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Salamandre",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Salamandra",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "サラマンダー",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "d893bbb7-479c-41da-ae26-a05a228ed18d"
+  },
+  {
+   "id": "serpent",
+   "kind": "soul",
+   "tested_index": 92,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Serpent",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Serpent",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Serpent",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Serpent",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Serpent",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "サーペント",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "b86930da-3329-4720-9002-92133f456e0e"
+  },
+  {
+   "id": "mandragora",
+   "kind": "soul",
+   "tested_index": 93,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Mandragora",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Mandragora",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Mandragora",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Mandragora",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Mandragora",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "マンドラゴラ",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "f9fdf6fb-0a20-43f9-a23c-7b08fd35187c"
+  },
+  {
+   "id": "golem",
+   "kind": "soul",
+   "tested_index": 94,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Golem",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Golem",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Golem",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Golem",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Golem",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "ゴーレム",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "52c47b79-54dc-4280-8412-be8af35e57bb"
+  },
+  {
+   "id": "cockatrice",
+   "kind": "soul",
+   "tested_index": 95,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Cockatrice",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Cockatrice",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Cockatrice",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Cockatrice",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Cockatrice",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "コカトリス",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "38eb1f79-27bf-409c-8805-7c097fb6c4ef"
+  },
+  {
+   "id": "manticore",
+   "kind": "soul",
+   "tested_index": 96,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Manticore",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Manticore",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Manticore",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Manticore",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Manticore",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "マンティコア",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "0241524f-1c3a-4b0d-a6e5-0610e803d6e1"
+  },
+  {
+   "id": "griffin",
+   "kind": "soul",
+   "tested_index": 97,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Griffin",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Griffin",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Griffin",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Griffin",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Griffin",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "グリフォン",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "eccd9649-d391-4d25-a08a-c4493473e091"
+  },
+  {
+   "id": "thunderbird",
+   "kind": "soul",
+   "tested_index": 98,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Thunderbird",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Thunderbird",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Thunderbird",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Thunderbird",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Thunderbird",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "サンダーバード",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "73a35617-62f7-4a8b-94f0-0c04a5784b92"
+  },
+  {
+   "id": "unicorn",
+   "kind": "soul",
+   "tested_index": 99,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Unicorn",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Unicorn",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Unicorn",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Unicorn",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Unicorn",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "ユニコーン",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "167694d1-a35a-4219-b650-6e4975f9ad04"
+  },
+  {
+   "id": "black-dog",
+   "kind": "soul",
+   "tested_index": 100,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     3
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     22
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Black Dog",
+     "Attributkarte. Mit einer Aktions-\nkarte für DSS kombinieren. Mehr\nKopien stärken die Kombination."
+    ],
+    "en": [
+     "Black Dog",
+     "Attribute Card. Pair with an\nAction Card to use DSS.\nMore copies make the pair stronger."
+    ],
+    "es": [
+     "Black Dog",
+     "Carta de atributo. Combínala con\nuna carta de acción para el DSS.\nMás copias, combinación más fuerte."
+    ],
+    "fr": [
+     "Black Dog",
+     "Carte d'attribut. À combiner avec\nune carte d'action pour le DSS.\nPlus d'exemplaires = plus fort."
+    ],
+    "it": [
+     "Black Dog",
+     "Carta attributo. Da abbinare a una\ncarta azione per il DSS. Più\ncopie rendono la coppia più forte."
+    ],
+    "ja": [
+     "ブラックドッグ",
+     "属性カード。アクションカードと\n組み合わせてDSSを使う。\n枚数が多いほど効果が強まる。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "e21afade-dad6-41d8-a779-bb34b59c784b"
+  },
+  {
+   "id": "venus",
+   "kind": "soul",
+   "tested_index": 102,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Venus",
+     "Verstärkungs-Aktionskarte.\nRB schaltet Statusboni um.\nVerbraucht MP, solange aktiv."
+    ],
+    "en": [
+     "Venus",
+     "Enhancement Action Card.\nRB toggles stat boosts.\nConsumes MP while active."
+    ],
+    "es": [
+     "Venus",
+     "Carta de acción de mejora.\nRB activa mejoras de atributos.\nGasta PM mientras está activa."
+    ],
+    "fr": [
+     "Venus",
+     "Carte d'action d'amélioration.\nRB active les bonus de stats.\nConsomme des PM tant qu'active."
+    ],
+    "it": [
+     "Venus",
+     "Carta azione di potenziamento.\nRB attiva i bonus alle statistiche.\nConsuma PM finché è attiva."
+    ],
+    "ja": [
+     "ヴィーナス",
+     "強化のアクションカード。\nRBで能力強化を切替。\n発動中はMPを消費し続ける。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "29c109bb-9c06-4ee0-86f9-093a62cac220"
+  },
+  {
+   "id": "jupiter",
+   "kind": "soul",
+   "tested_index": 103,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Jupiter",
+     "Schild-Aktionskarte.\nRB schaltet den Schild um.\nVerbraucht MP, solange aktiv."
+    ],
+    "en": [
+     "Jupiter",
+     "Shield Action Card.\nRB toggles the equipped shield.\nConsumes MP while active."
+    ],
+    "es": [
+     "Jupiter",
+     "Carta de acción de escudo.\nRB activa el escudo equipado.\nGasta PM mientras está activa."
+    ],
+    "fr": [
+     "Jupiter",
+     "Carte d'action de bouclier.\nRB active le bouclier équipé.\nConsomme des PM tant qu'active."
+    ],
+    "it": [
+     "Jupiter",
+     "Carta azione scudo.\nRB attiva lo scudo equipaggiato.\nConsuma PM finché è attiva."
+    ],
+    "ja": [
+     "ジュピター",
+     "盾のアクションカード。\nRBで装備中の盾を切替。\n発動中はMPを消費し続ける。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "50de85f7-af2b-4ca3-9057-a58a5bf857c1"
+  },
+  {
+   "id": "mars",
+   "kind": "soul",
+   "tested_index": 104,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Mars",
+     "Waffen-Aktionskarte.\nRB schaltet die Waffe um.\nVerbraucht MP pro Angriff."
+    ],
+    "en": [
+     "Mars",
+     "Weapon Action Card.\nRB toggles the equipped weapon.\nConsumes MP per attack."
+    ],
+    "es": [
+     "Mars",
+     "Carta de acción de arma.\nRB activa el arma equipada.\nGasta PM con cada ataque."
+    ],
+    "fr": [
+     "Mars",
+     "Carte d'action d'arme.\nRB active l'arme équipée.\nCoûte des PM à chaque attaque."
+    ],
+    "it": [
+     "Mars",
+     "Carta azione arma.\nRB attiva l'arma equipaggiata.\nConsuma PM a ogni attacco."
+    ],
+    "ja": [
+     "マーズ",
+     "武器のアクションカード。\nRBで装備中の武器を切替。\n攻撃ごとにMPを消費。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "af82013d-626c-4fea-9269-0b8469362d20"
+  },
+  {
+   "id": "diana",
+   "kind": "soul",
+   "tested_index": 105,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Diana",
+     "Geschoss-Aktionskarte.\nRB schaltet Peitschengeschosse um.\nVerbraucht MP pro Peitschenhieb."
+    ],
+    "en": [
+     "Diana",
+     "Projectile Action Card.\nRB toggles whip projectiles.\nConsumes MP per whip swing."
+    ],
+    "es": [
+     "Diana",
+     "Carta de acción de proyectil.\nRB activa los disparos del látigo.\nGasta PM con cada latigazo."
+    ],
+    "fr": [
+     "Diana",
+     "Carte d'action de projectile.\nRB active les tirs du fouet.\nCoûte des PM à chaque coup."
+    ],
+    "it": [
+     "Diana",
+     "Carta azione proiettile.\nRB attiva i colpi della frusta.\nConsuma PM a ogni frustata."
+    ],
+    "ja": [
+     "ダイアナ",
+     "飛び道具のアクションカード。\nRBでムチの飛び道具を切替。\nムチ攻撃ごとにMPを消費。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "67128cae-ae60-486d-9e38-8c48e8036547"
+  },
+  {
+   "id": "apollo",
+   "kind": "soul",
+   "tested_index": 106,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Apollo",
+     "Explosions-Aktionskarte.\nRB wirkt den Zauber direkt.\nMP-Verbrauch pro Zauber."
+    ],
+    "en": [
+     "Apollo",
+     "Explosive Action Card.\nRB casts the equipped spell directly.\nMP is consumed once per cast."
+    ],
+    "es": [
+     "Apollo",
+     "Carta de acción explosiva.\nRB lanza el hechizo directamente.\nGasta PM con cada hechizo."
+    ],
+    "fr": [
+     "Apollo",
+     "Carte d'action explosive.\nRB lance le sort directement.\nCoûte des PM à chaque sort."
+    ],
+    "it": [
+     "Apollo",
+     "Carta azione esplosiva.\nRB lancia l'incantesimo subito.\nConsuma PM a ogni lancio."
+    ],
+    "ja": [
+     "アポロ",
+     "爆発のアクションカード。\nRBで魔法を直接発動。\n発動ごとにMPを消費。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "0b52b63a-0656-4e4c-8de0-24af641bd487"
+  },
+  {
+   "id": "neptune",
+   "kind": "soul",
+   "tested_index": 107,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Neptune",
+     "Resistenz-Aktionskarte.\nRB schaltet eine Resistenz um.\nVerbraucht MP, solange aktiv."
+    ],
+    "en": [
+     "Neptune",
+     "Resistance Action Card.\nRB toggles a damage resistance.\nConsumes MP while active."
+    ],
+    "es": [
+     "Neptune",
+     "Carta de acción de resistencia.\nRB activa una resistencia.\nGasta PM mientras está activa."
+    ],
+    "fr": [
+     "Neptune",
+     "Carte d'action de résistance.\nRB active une résistance.\nConsomme des PM tant qu'active."
+    ],
+    "it": [
+     "Neptune",
+     "Carta azione resistenza.\nRB attiva una resistenza.\nConsuma PM finché è attiva."
+    ],
+    "ja": [
+     "ネプチューン",
+     "耐性のアクションカード。\nRBでダメージ耐性を切替。\n発動中はMPを消費し続ける。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "31ddf0d6-b9e2-4f39-8f69-c254884c5dfc"
+  },
+  {
+   "id": "saturn",
+   "kind": "soul",
+   "tested_index": 108,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Saturn",
+     "Vertrauten-Aktionskarte.\nRB schaltet den Vertrauten um.\nMP-Verbrauch pro Angriff."
+    ],
+    "en": [
+     "Saturn",
+     "Familiar Action Card.\nRB toggles the equipped familiar.\nConsumes MP per familiar attack."
+    ],
+    "es": [
+     "Saturn",
+     "Carta de acción de familiar.\nRB activa el familiar equipado.\nGasta PM con cada ataque."
+    ],
+    "fr": [
+     "Saturn",
+     "Carte d'action de familier.\nRB active le familier équipé.\nCoûte des PM à chaque attaque."
+    ],
+    "it": [
+     "Saturn",
+     "Carta azione famiglio.\nRB attiva il famiglio equipaggiato.\nConsuma PM a ogni attacco."
+    ],
+    "ja": [
+     "サターン",
+     "使い魔のアクションカード。\nRBで使い魔を切替。\n使い魔の攻撃ごとにMPを消費。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "1f8c5b31-c683-443c-be4b-0233c7254779"
+  },
+  {
+   "id": "uranus",
+   "kind": "soul",
+   "tested_index": 109,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ],
+    [
+     60,
+     "u32",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Uranus",
+     "Beschwörungs-Aktionskarte.\nRB wirkt die Beschwörung.\nMP-Verbrauch pro Beschwörung."
+    ],
+    "en": [
+     "Uranus",
+     "Summoning Action Card.\nRB casts the equipped summon.\nConsumes MP once per cast."
+    ],
+    "es": [
+     "Uranus",
+     "Carta de acción de invocación.\nRB lanza la invocación equipada.\nGasta PM con cada invocación."
+    ],
+    "fr": [
+     "Uranus",
+     "Carte d'action d'invocation.\nRB lance l'invocation équipée.\nCoûte des PM par invocation."
+    ],
+    "it": [
+     "Uranus",
+     "Carta azione evocazione.\nRB lancia l'evocazione.\nConsuma PM a ogni evocazione."
+    ],
+    "ja": [
+     "ウラヌス",
+     "召喚のアクションカード。\nRBで召喚を発動。\n発動ごとにMPを消費。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "a1253e4e-2097-446b-88d1-828042036f87"
+  },
+  {
+   "id": "pluto",
+   "kind": "soul",
+   "tested_index": 110,
+   "blank": true,
+   "set": [
+    [
+     12,
+     "u32",
+     0
+    ],
+    [
+     16,
+     "u16",
+     14
+    ],
+    [
+     48,
+     "u16",
+     1
+    ],
+    [
+     52,
+     "u16",
+     23
+    ],
+    [
+     56,
+     "u16",
+     1
+    ]
+   ],
+   "text": {
+    "de": [
+     "Pluto",
+     "Spezial-Aktionskarte.\nSalamander: RB wirkt Item Crash.\nSonst: RB schaltet den Effekt."
+    ],
+    "en": [
+     "Pluto",
+     "Special Action Card.\nSalamander: RB casts Item Crash.\nOther pairs: RB toggles the effect."
+    ],
+    "es": [
+     "Pluto",
+     "Carta de acción especial.\nSalamandra: RB lanza Item Crash.\nOtras: RB activa el efecto."
+    ],
+    "fr": [
+     "Pluto",
+     "Carte d'action spéciale.\nSalamandre : RB lance Item Crash.\nSinon : RB active l'effet."
+    ],
+    "it": [
+     "Pluto",
+     "Carta azione speciale.\nSalamandra: RB lancia Item Crash.\nAltre: RB attiva l'effetto."
+    ],
+    "ja": [
+     "プルート",
+     "特殊のアクションカード。\nサラマンダー：RBでアイテムクラッシュ。\n他の組み合わせ：RBで効果を切替。"
+    ]
+   },
+   "characters": [
+    {
+     "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676"
+    }
+   ],
+   "uuid": "54bb973f-4298-4abe-af05-5c2acf3e636a"
+  }
+ ],
+ "overlays": [
+  {
+   "id": "tackle",
+   "target": "data/player/martialartsset.dat",
+   "build": {
+    "kind": "table-row",
+    "params": {
+     "mode": "append",
+     "magic": "MART",
+     "version": 1,
+     "size": 60,
+     "first": 11,
+     "row": 1,
+     "check": [
+      [
+       4,
+       "u32",
+       154
+      ],
+      [
+       8,
+       "u32",
+       154
+      ],
+      [
+       44,
+       "u32",
+       16
+      ]
+     ],
+     "set": [
+      [
+       4,
+       "u32",
+       166
+      ],
+      [
+       8,
+       "u32",
+       166
+      ],
+      [
+       44,
+       "u32",
+       {
+        "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+        "as": "bit"
+       }
+      ],
+      [
+       38,
+       "u16",
+       15
+      ]
+     ],
+     "text_ids": [
+      4,
+      8
+     ]
+    }
+   },
+   "expect_sha256": "ec622c361c3012509c32e899be2dc273c39b9502103024ed3003f0c762fa4cf0",
+   "sha256": "50ca2f29d3f74137f8c25425636ea025c6ca8e34cd57652f255b32c0efb0a83f"
+  },
+  {
+   "id": "tackle-text-de",
+   "target": "data/text/textres_de.txrc",
+   "build": {
+    "kind": "text-add",
+    "params": {
+     "lang": "de",
+     "strings": [
+      [
+       13,
+       166,
+       "Rempler"
+      ],
+      [
+       14,
+       166,
+       "Schulterangriff nach vorn, der\nGegner auf dem Weg trifft."
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "910b8314b2db4fd48cda6bff27258020892834b1eaa4613960a4158ce60ad1db",
+   "sha256": "4e171d003ad1f777d51f136de42237d673469ce954ab4cf30d344ced99d9508e"
+  },
+  {
+   "id": "tackle-text-en",
+   "target": "data/text/textres_en.txrc",
+   "build": {
+    "kind": "text-add",
+    "params": {
+     "lang": "en",
+     "strings": [
+      [
+       13,
+       166,
+       "Tackle"
+      ],
+      [
+       14,
+       166,
+       "Dash forward with a shoulder\ncharge that strikes foes in your\npath."
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "472be5b07ba44245ccacc12c66d7ba77fda9267f0ca7717131dd5a0a5aa9f1c0",
+   "sha256": "6613105811d3edce03bdc05a839447bc69f24d125ab4f798521c7af15883c5f7"
+  },
+  {
+   "id": "tackle-text-es",
+   "target": "data/text/textres_es.txrc",
+   "build": {
+    "kind": "text-add",
+    "params": {
+     "lang": "es",
+     "strings": [
+      [
+       13,
+       166,
+       "Placaje"
+      ],
+      [
+       14,
+       166,
+       "Embiste hacia delante con el\nhombro y golpea a los enemigos."
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "4e37627c4113c4caf25a142bfd5045fcbefbca013a92d8332de5522746885f8e",
+   "sha256": "58f0f1c3077d0c604d1f7ac5f94d72cafd9838f40bd278930806ec69b364e10e"
+  },
+  {
+   "id": "tackle-text-fr",
+   "target": "data/text/textres_fr.txrc",
+   "build": {
+    "kind": "text-add",
+    "params": {
+     "lang": "fr",
+     "strings": [
+      [
+       13,
+       166,
+       "Charge"
+      ],
+      [
+       14,
+       166,
+       "Foncez en avant d'un coup\nd'épaule qui frappe les ennemis."
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "c7717348374fdb7a9e1c43d91e03f9a0bd0651f736c20926d90f40bcf17060a2",
+   "sha256": "6bc2e46e1074e0abeac4d3fc9f932785dcbab63808078e291e319896fd3f8fda"
+  },
+  {
+   "id": "tackle-text-it",
+   "target": "data/text/textres_it.txrc",
+   "build": {
+    "kind": "text-add",
+    "params": {
+     "lang": "it",
+     "strings": [
+      [
+       13,
+       166,
+       "Carica"
+      ],
+      [
+       14,
+       166,
+       "Scatta in avanti con una spallata\nche colpisce i nemici sul cammino."
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "860ba8ca28b1d70c5d649952815fc40a3fbec3de556f3b72cfdb3d64d533839a",
+   "sha256": "ed055c25d2138566fd730fb5a9a04db2974edc15c43c9630bc5caaf8690fe421"
+  },
+  {
+   "id": "tackle-text-ja",
+   "target": "data/text/textres_ja.txrc",
+   "build": {
+    "kind": "text-add",
+    "params": {
+     "lang": "ja",
+     "strings": [
+      [
+       13,
+       166,
+       "タックル"
+      ],
+      [
+       14,
+       166,
+       "肩から前方へ突進し、\n進路上の敵を攻撃する。"
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "4ebdeb1279eae7c35b7f09c1a34896f3f30a86ebc2fc67de0eebb7d422ae92fa",
+   "sha256": "8dd5b94a2144825249228861bd38a131370d57eb2d4ed250124da3db018dfc51"
+  },
+  {
+   "id": "drops",
+   "target": "data/enemy/enemyparam.dat",
+   "build": {
+    "kind": "enemy-drops",
+    "params": {
+     "drops": [
+      [
+       "ya_skl",
+       {
+        "item": "bb886799-f44e-46c8-926d-65bae11f91a3",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "sf_une",
+       {
+        "item": "29c109bb-9c06-4ee0-86f9-093a62cac220",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "disk00",
+       {
+        "item": "50de85f7-af2b-4ca3-9057-a58a5bf857c1",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "troop",
+       {
+        "item": "af82013d-626c-4fea-9269-0b8469362d20",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "fu_sg",
+       {
+        "item": "67128cae-ae60-486d-9e38-8c48e8036547",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "frdm",
+       {
+        "item": "0b52b63a-0656-4e4c-8de0-24af641bd487",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "sedm",
+       {
+        "item": "31ddf0d6-b9e2-4f39-8f69-c254884c5dfc",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "honeb",
+       {
+        "item": "d893bbb7-479c-41da-ae26-a05a228ed18d",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "oferia",
+       {
+        "item": "b86930da-3329-4720-9002-92133f456e0e",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "syoku",
+       {
+        "item": "f9fdf6fb-0a20-43f9-a23c-7b08fd35187c",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "ent",
+       {
+        "item": "52c47b79-54dc-4280-8412-be8af35e57bb",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "medusa",
+       {
+        "item": "38eb1f79-27bf-409c-8805-7c097fb6c4ef",
+        "as": "ref"
+       },
+       5
+      ],
+      [
+       "grasha",
+       {
+        "item": "0241524f-1c3a-4b0d-a6e5-0610e803d6e1",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "harpy",
+       {
+        "item": "eccd9649-d391-4d25-a08a-c4493473e091",
+        "as": "ref"
+       },
+       25
+      ],
+      [
+       "thdm",
+       {
+        "item": "73a35617-62f7-4a8b-94f0-0c04a5784b92",
+        "as": "ref"
+       },
+       25
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "24a8657f0f5e30aa34b3cac95ad3fa18f2134d575386e84271c7f57f7dd3c951",
+   "sha256": "c848b53032fbbe037308275e80cb01f91a9b34b50a4f18896314b9591c436ae6"
+  },
+  {
+   "id": "drops-dlc07",
+   "target": "dlc:07/data/enemy/enemyparam07.dat",
+   "build": {
+    "kind": "enemy-drops",
+    "params": {
+     "drops": [
+      [
+       "DLL_FuSimon",
+       {
+        "item": "bb886799-f44e-46c8-926d-65bae11f91a3",
+        "as": "ref"
+       },
+       25
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "3fd5a598c7a6cfe96ca1d76a1f36f39025ce6376613d182b86a905a9d42eb804",
+   "sha256": "c03ee6a784931e48815183603dadc1e63061583d38b3cfbeb6567932b624f45b",
+   "enabled_if": "dlc.07=installed"
+  },
+  {
+   "id": "chest-stage00-01",
+   "target": "data/stage/stage00_01_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      4,
+      5
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "1f8c5b31-c683-443c-be4b-0233c7254779"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "b8987574dea8f92d776df8cdad87bd578ae6b6382bc7508b6e2db56cf659b20a",
+   "sha256": "976d696b7f58f449fe7dfa74d66a29ecb2ee6d95dc8797956722aba315d86b5d"
+  },
+  {
+   "id": "chest-stage00-02",
+   "target": "data/stage/stage00_02_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      3,
+      4
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "167694d1-a35a-4219-b650-6e4975f9ad04"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "53464aa4fed6b7314efc4ac6accbe635d8e5b37fb84c68071d5a4f3be632af4b",
+   "sha256": "a1286cf869eb4b37f42553bd2284932056d2b363a80d45db332531357eabfdc3"
+  },
+  {
+   "id": "chest-stage00-05",
+   "target": "data/stage/stage00_05_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      2,
+      3
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "a1253e4e-2097-446b-88d1-828042036f87"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "cf44be32a970f77e79dad19aff9891ea85d8d76081a46e2be24e883bd2cfd233",
+   "sha256": "2d7f51970c171c1f05510c2fedd06f9680c9dcd32cade6403f2c00e5c38ebf41"
+  },
+  {
+   "id": "chest-stage00-07",
+   "target": "data/stage/stage00_07_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      1,
+      2
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "e21afade-dad6-41d8-a779-bb34b59c784b"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "d4dd9d82cd8b4ece2f1466e571b47f7731e32adc50efab03994fe7343889a882",
+   "sha256": "4c78f37752ecd8a9753c8c75f81e7afe7a21a8a00732642aeb9d16b66a922ad2"
+  },
+  {
+   "id": "chest-stage00-08",
+   "target": "data/stage/stage00_08_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      1
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "54bb973f-4298-4abe-af05-5c2acf3e636a"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "3bf4ff981a321c611b5c33c9bb1a41ff17a00c0d2418c5b834fcde6e9bfcb14a",
+   "sha256": "46bfe6c052f4bbe9c89608b3dd7982505431780d01722bf33289af98cd0b2e98"
+  },
+  {
+   "id": "chest-stage00-04",
+   "target": "dlc:01/data/stage/stage00_04_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      1
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "167694d1-a35a-4219-b650-6e4975f9ad04"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "33eea4cfde4a12fc610f8e8aafd297c2c81298b762a2042bad9efb3f4726f9c6",
+   "sha256": "25d720c9076cfcb61cb517ffaa20b93b8ea6a8204d852ff508b2576b5e8e0cf3",
+   "enabled_if": "dlc.01=installed"
+  },
+  {
+   "id": "chest-stage00-03",
+   "target": "dlc:02/data/stage/stage00_03_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      208
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "a1253e4e-2097-446b-88d1-828042036f87"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "1c84428256f8628d3d4c019980bc5252f72147de714bc5c241481d00d079c628",
+   "sha256": "69c8ba203a642c7f3b4795a51bc4f0edfc7e820d94c667e6ac9702816340f585",
+   "enabled_if": "dlc.02=installed"
+  },
+  {
+   "id": "chest-stage00-09",
+   "target": "dlc:03/data/stage/stage00_09_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      209
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "1f8c5b31-c683-443c-be4b-0233c7254779"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "5c387ae5d3410c7b39dd7b0dcaed0d10c34ef9d2eb938cb2b079c62392ff9aea",
+   "sha256": "1de16b2b3af9c42e44960c5c9f537dae20901cdf47ff3ab304e3cd89c532a6de",
+   "enabled_if": "dlc.03=installed"
+  },
+  {
+   "id": "chest-stage00-10",
+   "target": "dlc:04/data/stage/stage00_10_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      306
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "54bb973f-4298-4abe-af05-5c2acf3e636a"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "8c8720430a3acc2c8e0c900e522bb54cd354e3e3e32e1c5273e1c0c7513e80a6",
+   "sha256": "ad436db6cf029781590f715336a45c3a9db5f6394b89cd59ce13301e0662ad19",
+   "enabled_if": "dlc.04=installed"
+  },
+  {
+   "id": "chest-stage00-11",
+   "target": "dlc:07/data/stage/stage00_11_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "pools": [
+      0,
+      403
+     ],
+     "expect_chests": 1,
+     "add": [
+      [
+       6,
+       {
+        "item": "e21afade-dad6-41d8-a779-bb34b59c784b"
+       },
+       10
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "4abf0d5d74f9297e398a4ce8a27b60d3c46db87fc6cf0fa96de9e2943381c623",
+   "sha256": "8923f39be9bc9c8be4522b0e437c2a52c4eb6444b680fc40ce422b4d0bc618ac",
+   "enabled_if": "dlc.07=installed"
+  },
+  {
+   "id": "card-icon-f-ui-equip1a",
+   "target": "data/opd/menu/f_ui_equip1a.csr",
+   "build": {
+    "kind": "card-icon-art",
+    "params": {
+     "files": {
+      "card_slot_icon_source.png": "files/card/card_slot_icon_source.png"
+     }
+    },
+    "output": "f_ui_equip1a.csr"
+   },
+   "expect_sha256": "a8ea2ffab3ff0b3dff7c756f0aa174d6249203878b5f9b7de55975c2d931f695",
+   "sha256": "e203611d8f55c255d6397c8b33247d32107db89f0647ce6e36de2b00409a7acd"
+  },
+  {
+   "id": "card-icon-p-ui-equip0",
+   "target": "data/opd/menu/p_ui_equip0.opd",
+   "build": {
+    "kind": "card-icon-art",
+    "params": {
+     "files": {
+      "card_slot_icon_source.png": "files/card/card_slot_icon_source.png"
+     }
+    },
+    "output": "p_ui_equip0.opd"
+   },
+   "expect_sha256": "f9b12f1042daf064255b9421629000cabb231a639dc3011deec85fd4b5dec014",
+   "sha256": "acb7939cb82fdebe0cec79977a5fc55cefc5caa4246367392033669b41f9ff92"
+  },
+  {
+   "id": "host-weapon-p-wpf0-opd",
+   "target": "data/opd/weapon/wp/p_wpf0.opd",
+   "new": true,
+   "build": {
+    "kind": "cotm-nathan-art",
+    "params": {
+     "files": {
+      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+     },
+     "weapon": "game"
+    },
+    "output": "p_wpf0.opd"
+   },
+   "sha256": "d93146b3545daa22f281a7a0f864c7d6b082a1fb6c33ed4741ac17b6ac784961"
+  },
+  {
+   "id": "host-weapon-p-wpf1-opd",
+   "target": "data/opd/weapon/wp/p_wpf1.opd",
+   "new": true,
+   "build": {
+    "kind": "cotm-nathan-art",
+    "params": {
+     "files": {
+      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+     },
+     "weapon": "game"
+    },
+    "output": "p_wpf1.opd"
+   },
+   "sha256": "39067aefaab856aebeb7c684338cd925df4b7c06e0a2fb1171f94bef452e53cf"
+  },
+  {
+   "id": "host-weapon-p-wpf2-opd",
+   "target": "data/opd/weapon/wp/p_wpf2.opd",
+   "new": true,
+   "build": {
+    "kind": "cotm-nathan-art",
+    "params": {
+     "files": {
+      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+     },
+     "weapon": "game"
+    },
+    "output": "p_wpf2.opd"
+   },
+   "sha256": "74bd747b9862372df5796a43ef4cda53c6611270547cb15d957dcdfa98df6737"
+  },
+  {
+   "id": "host-weapon-c-wpf0-col",
+   "target": "data/opd/weapon/wp/c_wpf0.col",
+   "new": true,
+   "build": {
+    "kind": "cotm-nathan-art",
+    "params": {
+     "files": {
+      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+     },
+     "weapon": "game"
+    },
+    "output": "c_wpf0.col"
+   },
+   "sha256": "26bcd18c48a6d7f87f5c1d0bb4d18eadb10baa0d1fc546a9f4e47afee8e2a246"
+  },
+  {
+   "id": "host-weapon-f-wpf0-csr",
+   "target": "data/opd/weapon/wp/f_wpf0.csr",
+   "new": true,
+   "build": {
+    "kind": "cotm-nathan-art",
+    "params": {
+     "files": {
+      "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+      "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+     },
+     "weapon": "game"
+    },
+    "output": "f_wpf0.csr"
+   },
+   "sha256": "975a54a18fa77913caf7eb4ce3525b332302859f1d1a82cd39f8430365af2320"
+  },
+  {
+   "id": "host-equip-bits-guardset",
+   "target": "data/player/guardset.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "GURD",
+     "version": 1,
+     "size": 78,
+     "offset": 20,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 150
+    }
+   },
+   "expect_sha256": "e00ba6c3ec5caa1380858296be9e2baa33a43014d3d1d1a98611df8d6c6a9050",
+   "sha256": "0092cbfc0a8084c00d958f24623577063c83655e4a79b256326140cdfbc15de1"
+  },
+  {
+   "id": "host-equip-bits-guardset-dlc02",
+   "target": "dlc:02/data/item/guardset_dlc02.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "GURD",
+     "version": 1,
+     "size": 78,
+     "offset": 20,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 5
+    }
+   },
+   "expect_sha256": "ac17aea3fb0b7c494a7475994d0490d97b359ca18719bfc3f8ebb6077b495ce8",
+   "sha256": "3cccd65e3a47d572e08cc4746ddff8a5bcf47c6705ba4bde94922c4dc7498a9d",
+   "enabled_if": "dlc.02=installed"
+  },
+  {
+   "id": "host-equip-bits-guardset-dlc03",
+   "target": "dlc:03/data/item/guardset_dlc03.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "GURD",
+     "version": 1,
+     "size": 78,
+     "offset": 20,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 4
+    }
+   },
+   "expect_sha256": "8d2b336d302d6d8ca1dcd7771fbbeba56f417b5d16826523056690c6468b2f7c",
+   "sha256": "54bb59a584bfb9f1c189a6dd5a36e5254b26f6f08eb29138eacfba3d7c9316e4",
+   "enabled_if": "dlc.03=installed"
+  },
+  {
+   "id": "host-equip-bits-guardset-dlc04",
+   "target": "dlc:04/data/item/guardset_dlc04.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "GURD",
+     "version": 1,
+     "size": 78,
+     "offset": 20,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 5
+    }
+   },
+   "expect_sha256": "d5892061df4a6c842443b04ec9dd4a57780e6d1e30eb63070cb9c0b6540aec72",
+   "sha256": "18ee9e07dab3e0d8f9723d389343792afe055bbf7f9125295ce48f620e2d79c7",
+   "enabled_if": "dlc.04=installed"
+  },
+  {
+   "id": "host-equip-bits-guardset-dlc07",
+   "target": "dlc:07/data/item/guardset_dlc07.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "GURD",
+     "version": 1,
+     "size": 78,
+     "offset": 20,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 5
+    }
+   },
+   "expect_sha256": "f76b6f71a39c0ded5ae3ddf2f3c7092beda34b7ae69b5f77a61104fc4041cb02",
+   "sha256": "58a195b2fb8d8b8cf9b5a3c7fe4425f5ad1c282fd9674b4dea2dcdaf1ba10848",
+   "enabled_if": "dlc.07=installed"
+  },
+  {
+   "id": "host-equip-bits-subweaponset",
+   "target": "data/player/subweaponset.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "SWPN",
+     "version": 3,
+     "size": 70,
+     "offset": 34,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 5
+    }
+   },
+   "expect_sha256": "d48798a973eda3a9491e9e5d6f69c735ccaf88b952e7484b658460e6049c6e02",
+   "sha256": "b082fbe6e78653a4efd56e32efe48e2c48c0cf7ae28e224639b9254053e5416d"
+  },
+  {
+   "id": "host-equip-bits-subweaponset-dlc02",
+   "target": "dlc:02/data/item/subweaponset_dlc02.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "SWPN",
+     "version": 3,
+     "size": 70,
+     "offset": 34,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 1
+    }
+   },
+   "expect_sha256": "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020",
+   "sha256": "db2d7b94736e056bb31455fd971fbc49c3497bc50df3e227f3d98874421dcfda",
+   "enabled_if": "dlc.02=installed"
+  },
+  {
+   "id": "host-equip-bits-subweaponset-dlc04",
+   "target": "dlc:04/data/item/subweaponset_dlc04.dat",
+   "build": {
+    "kind": "table-bits",
+    "params": {
+     "magic": "SWPN",
+     "version": 3,
+     "size": 70,
+     "offset": 34,
+     "type": "u32",
+     "test": 512,
+     "set": {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "bit"
+     },
+     "expect_rows": 4
+    }
+   },
+   "expect_sha256": "555afb9ed65903cd5315c541a3bbb518f317a014629c9a30129b756f70a4083f",
+   "sha256": "55a86f0c3cd4238f68e613894d78c34283a72e8596661d91408c01ba77bf5029",
+   "enabled_if": "dlc.04=installed"
+  }
+ ],
+ "behaviour": {
+  "api": 1,
+  "families": [
+   "wrexxial"
+  ],
+  "scripts": [
+   {
+    "id": "nathan",
+    "lua": "files/behaviour/nathan_host/main.lua"
+   },
+   {
+    "id": "dss",
+    "lua": "files/behaviour/nathan_host/dss.lua"
+   }
+  ],
+  "data": {
+   "dss": "files/behaviour/nathan_host/dss.json",
+   "settings": "files/behaviour/nathan_host/settings.json",
+   "motions": "files/behaviour/nathan_host/motions.json",
+   "commands": "files/behaviour/nathan_host/commands.json",
+   "dss-text": {
+    "computed": "package-text"
+   },
+   "dss-art": {
+    "build": {
+     "kind": "cotm-nathan-art",
+     "params": {
+      "files": {
+       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+      },
+      "weapon": "game"
+     },
+     "output": "dss_art.json"
+    },
+    "sha256": "f1c428e132ed551f51b4853d83f5597563cebd6da5d05c1f9eecda0b4bb8a3b8"
+   }
+  },
+  "items": {
+   "mercury": {
+    "item": "bb886799-f44e-46c8-926d-65bae11f91a3"
+   },
+   "salamander": {
+    "item": "d893bbb7-479c-41da-ae26-a05a228ed18d"
+   },
+   "serpent": {
+    "item": "b86930da-3329-4720-9002-92133f456e0e"
+   },
+   "mandragora": {
+    "item": "f9fdf6fb-0a20-43f9-a23c-7b08fd35187c"
+   },
+   "golem": {
+    "item": "52c47b79-54dc-4280-8412-be8af35e57bb"
+   },
+   "cockatrice": {
+    "item": "38eb1f79-27bf-409c-8805-7c097fb6c4ef"
+   },
+   "manticore": {
+    "item": "0241524f-1c3a-4b0d-a6e5-0610e803d6e1"
+   },
+   "griffin": {
+    "item": "eccd9649-d391-4d25-a08a-c4493473e091"
+   },
+   "thunderbird": {
+    "item": "73a35617-62f7-4a8b-94f0-0c04a5784b92"
+   },
+   "unicorn": {
+    "item": "167694d1-a35a-4219-b650-6e4975f9ad04"
+   },
+   "black-dog": {
+    "item": "e21afade-dad6-41d8-a779-bb34b59c784b"
+   },
+   "venus": {
+    "item": "29c109bb-9c06-4ee0-86f9-093a62cac220"
+   },
+   "jupiter": {
+    "item": "50de85f7-af2b-4ca3-9057-a58a5bf857c1"
+   },
+   "mars": {
+    "item": "af82013d-626c-4fea-9269-0b8469362d20"
+   },
+   "diana": {
+    "item": "67128cae-ae60-486d-9e38-8c48e8036547"
+   },
+   "apollo": {
+    "item": "0b52b63a-0656-4e4c-8de0-24af641bd487"
+   },
+   "neptune": {
+    "item": "31ddf0d6-b9e2-4f39-8f69-c254884c5dfc"
+   },
+   "saturn": {
+    "item": "1f8c5b31-c683-443c-be4b-0233c7254779"
+   },
+   "uranus": {
+    "item": "a1253e4e-2097-446b-88d1-828042036f87"
+   },
+   "pluto": {
+    "item": "54bb973f-4298-4abe-af05-5c2acf3e636a"
+   }
+  },
+  "characters": {
+   "nathan": {
+    "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+    "host": "simon",
+    "scripts": [
+     "nathan",
+     "dss"
+    ],
+    "motions": "motions",
+    "commands": "commands",
+    "states": [
+     "tackle"
+    ],
+    "native_off": [
+     "weapon_y"
+    ],
+    "held": [
+     {
+      "state": 23,
+      "release": 1,
+      "swing": 187,
+      "motion": "whip_spin",
+      "button": "whip"
+     },
+     {
+      "state": 24,
+      "release": 8,
+      "swing": 188,
+      "motion": "whip_spin_crouch",
+      "button": "whip"
+     }
+    ]
+   }
+  },
+  "menu_icons": [
+   {
+    "slot": "enchanted",
+    "characters": [
+     {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "id"
+     }
+    ],
+    "frame": "card-icon/card_frame",
+    "dim_frame": "card-icon/card_dim_frame"
+   }
+  ]
+ },
+ "groups": [],
+ "uuid": "bdfa65ec-5776-56e0-aff3-5faf57048e5b"
+}
