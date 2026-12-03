@@ -29,24 +29,27 @@
     "mods": [
       {
         "id": "nathan",
-        "version": 9,
+        "version": 11,
         "path": "hodmods/nathan",
-        "note": "needs HoD Tools after 0.6.1; for 0.6.1 build v8 with hodmods/tools/nathan_v8.py"
+        "note": "needs HoD Tools 0.7.0 or later; for 0.6.1 build v8 with hodmods/tools/nathan_v8.py"
       },
       {
         "id": "glyphs",
-        "version": 8,
-        "path": "hodmods/glyphs"
+        "version": 11,
+        "path": "hodmods/glyphs",
+        "note": "needs HoD Tools 0.7.0 or later; for 0.6.1 build v8 with hodmods/tools/glyphs_v8.py"
       },
       {
         "id": "familiars",
-        "version": 9,
-        "path": "hodmods/familiars"
+        "version": 11,
+        "path": "hodmods/familiars",
+        "note": "Alucard: Shield Rod and Familiars (the Shield Rod merged in)"
       },
       {
-        "id": "shield-rod",
-        "version": 7,
-        "path": "hodmods/shield-rod"
+        "id": "rusty",
+        "version": 1,
+        "path": "hodmods/rusty",
+        "note": "work in progress; needs HoD Tools 0.7.0 or later and Julius's DLC"
       }
     ],
     "tools": "hodmods/tools (hodmod_dropin.py base/pack/check; <id>_v<N>.py builders)"

@@ -1,5 +1,5 @@
--- Four Order of Ecclesia glyphs for Shanoa on the behaviour API (glyphs mod version 8, drop-in): the weapons Arcus,
--- Ascia and Scutum and the spell Umbra. A port of Dana's test-build shot modules (CVHDmods, test rounds 1-7,
+-- Five Order of Ecclesia glyphs for Shanoa on the behaviour API (glyphs mod version 10): the weapons Arcus, Ascia and
+-- Scutum and the spells Umbra and Cubus. A port of Dana's test-build shot modules (CVHDmods, test rounds 1-8,
 -- docs/shanoa_glyphs_port/src/shanoa_glyph_*_module.cpp) to scripts: the movement, timings and terrain rules are
 -- the same, in 60 Hz ticks; the damage and blocking go through the engine (hod.strike, hod.clear_enemy_shots).
 --   * Each glyph's row is claimed ("handled": the game makes no object). Its cast starts it on every machine that
@@ -10,14 +10,17 @@
 --     stretched frames (the axe's spin, Umbra's ribbon) are drawn as one quad over the frame's rectangle.
 --   * Scutum: while its weapon slot's button is held (at least min_ticks), the shield is up over her head and enemy
 --     shots that reach it end (hod.clear_enemy_shots). It deals no damage. Other machines follow a "scutum" message.
+--   * Cubus: a block forms in front of her on the 16 px grid, falls until it lands on a floor or on another Cubus
+--     block (they stack), stays, then crumbles; falling, it hits enemies. A landed block's cell is solid terrain
+--     (hod.solid_box, HoD Tools after 0.6.1), so players and enemies stand on it. Nothing is sent online: every
+--     machine runs the cast and makes its own cells.
 local S = hod.data("ooe-glyphs")
 local IT = hod.data("items")
 local CU = S.centre_up or 24
-local A, X, SC, U = S.arcus, S.ascia, S.scutum, S.umbra
--- Each glyph is optional: the mod may ship without some (v8 ships without the three weapons until the Mod Loader can
--- patch Shanoa's weapon gate). A missing one gets no claim, no art and a filter index no item has.
+local A, X, SC, U, CB = S.arcus, S.ascia, S.scutum, S.umbra, S.cubus
+-- Each glyph is optional: a missing one gets no claim, no art and a filter index no item has.
 local HAVE, IDX = {}, {}
-for _, k in ipairs({"arcus", "ascia", "scutum", "umbra"}) do
+for _, k in ipairs({"arcus", "ascia", "scutum", "umbra", "cubus"}) do
   local it = IT[k]
   if it ~= nil then
     assert(math.type(it.index) == "integer" and math.type(it.cast) == "integer", "items: " .. k .. " (index, cast)")
@@ -33,6 +36,7 @@ local ART = {
   spark = HAVE.ascia and hod.sprite("data/opd/skill/asx/p_asx01.opd") or nil,
   scutum = HAVE.scutum and hod.sprite("data/opd/skill/scx/p_scx00.opd") or nil,
   umbra = HAVE.umbra and hod.sprite("data/opd/skill/umx/p_umx00.opd") or nil,
+  cubus = HAVE.cubus and hod.sprite("data/opd/skill/cbx/p_cbx00.opd") or nil,
 }
 -- OoE rap03 animation 0 (sparkle, draw, release): {frame, ticks}; 64 ticks, the string goes at 53 (frame 10)
 local BOW = {{12, 2}, {13, 3}, {14, 2}, {15, 2}, {16, 2}, {1, 2}, {2, 3}, {3, 3}, {4, 3}, {5, 3}, {6, 4}, {7, 4},
@@ -47,7 +51,7 @@ local BTN = {[0] = 0x20, [1] = 0x40}     -- weapon slots 0 / 1 in the held-butto
 local VALID_ELEMENT = {}
 if type(hod.elements) == "table" then for _, v in pairs(hod.elements) do VALID_ELEMENT[v] = true end end
 local function element(bits) return VALID_ELEMENT[bits] and bits or nil end
-local EL = {arcus = element(4), ascia = element(1), umbra = element(128)}
+local EL = {arcus = element(4), ascia = element(1), umbra = element(128), cubus = element(2)}
 
 local players = {}     -- [p] = {acc, shots = {}, scutum = shield or nil}
 local remote_up = {}   -- [p] = Scutum up on the owner's machine (the "scutum" message)
@@ -287,8 +291,103 @@ local function step_soul(p, s, q)
   return q.t < U.max_ticks and math.sqrt((q.x - cx) ^ 2 + (q.y - cy) ^ 2) <= U.leave_range
 end
 
+-- ---- Cubus: OoE ram10 (0 the block, 0-6 crumble, 14-20 the flash it forms from), as Dana's module --------------
+-- Phases: "form" (the flash, in front of her), "fall" (to a floor or a landed block; hits what it falls on),
+-- "stay" (solid; falls again, keeping its time, if what holds it goes), "crumble".
+local TILE, HALF = 16, 8
+local cubes = {}       -- every Cubus block on this machine, any owner (they stack on each other)
+
+local function cube_below(self, x, bottom)
+  for _, b in ipairs(cubes) do
+    if b ~= self and b.ph == "stay" and math.abs(b.x - x) < TILE then
+      local top = b.y - HALF
+      if bottom >= top and bottom <= top + TILE then return top end
+    end
+  end
+  return nil
+end
+-- (one 16 x 16 cell, [x - 8, x + 8) x [y - 8, y + 8): the block's centre is snapped to the grid on both axes, x at
+-- the cast and y on landing, as the behaviour API spec's Cubus note says)
+local function cube_box(b) return b.x - HALF, b.y - HALF, b.x + HALF, b.y + HALF end
+local function cube_solid_on(p, b)
+  if b.cell or not hod.solid_box then return end
+  local x0, y0, x1, y1 = cube_box(b)
+  local ticks = math.min(3600, math.max(1, CB.stay_ticks - b.stayed))
+  local ok, n = pcall(hod.solid_box, p, x0, y0, x1, y1, ticks)
+  b.cell = (ok and (n or 0) > 0) or nil
+end
+local function cube_solid_off(p, b)
+  if b.cell and hod.solid_clear then pcall(hod.solid_clear, p, cube_box(b)) end
+  b.cell = nil
+end
+local function cube_drop(b)
+  for i, c in ipairs(cubes) do if c == b then table.remove(cubes, i) return end end
+end
+
+hod.on("cast", function(p, kind, index, level)
+  if not p.alive or not finite(p.x) then return "handled" end
+  local s, n = state(p), 0
+  for _, q in ipairs(s.shots) do if q.k == "cube" then n = n + 1 end end
+  if n >= CB.max_blocks then return "handled" end   -- (the cells are shared: at most 64 for the whole mod)
+  local d = dir_of(p)
+  local x = p.x + d * CB.forward
+  local b = {k = "cube", ph = "form", t = 0, dir = d, x = math.floor(x / TILE) * TILE + HALF, y = p.y - CU - CB.up,
+             vy = 0, stayed = 0, power = power_of(p, "glyph", index, level, "cubus")}
+  cubes[#cubes + 1] = b
+  add(p, b)
+  return "handled"
+end, {filter = {kind = "glyph", index = IDX.cubus}})
+
+local function step_cube(p, s, b)
+  b.t = b.t + 1
+  if b.ph == "form" then
+    if b.t >= CB.form_ticks then b.ph, b.t, b.vy = "fall", 0, 0 end
+  elseif b.ph == "fall" then
+    b.vy = math.min(b.vy + CB.gravity, CB.max_fall)
+    local landed = false
+    for _ = 1, math.max(1, math.ceil(b.vy)) do
+      local top = cube_below(b, b.x, b.y + HALF + 1)
+      if top then b.y, landed = top - HALF, true break end
+      if solid(b.x, b.y + HALF + 1) then landed = true break end
+      b.y = b.y + 1
+    end
+    if p.is_local and b.power then   -- (falling onto an enemy hits it: each enemy once a fall)
+      hod.strike{owner = p, x = b.x, y = b.y, hw = HALF, hh = HALF, power = b.power, elements = EL.cubus,
+                 life = 1 / 30, key = 3, ["repeat"] = CB.max_fall_ticks / 60}
+    end
+    if landed or b.t >= CB.max_fall_ticks then
+      b.ph, b.t = "stay", 0
+      if landed then
+        b.y = math.floor((b.y + HALF + 1) / TILE) * TILE - HALF   -- (onto the grid: one cell, not two)
+        cube_solid_on(p, b)
+      end
+    end
+  elseif b.ph == "stay" then
+    b.stayed = b.stayed + 1
+    -- (the point tested is in the cell under the block, never in its own solid cell)
+    local held = cube_below(b, b.x, b.y + HALF + 1) ~= nil or solid(b.x, b.y + HALF + 1)
+    if not held then
+      cube_solid_off(p, b)
+      b.ph, b.t, b.vy = "fall", 0, 0     -- (falls again and keeps the time it has stayed)
+    elseif b.stayed >= CB.stay_ticks then
+      cube_solid_off(p, b)
+      b.ph, b.t = "crumble", 0
+    end
+  elseif b.t >= CB.crumble_ticks then
+    cube_drop(b)
+    return false
+  end
+  return true
+end
+local function cube_frame(b)
+  if b.ph == "form" then return 14 + math.min(6, b.t // CB.frame_ticks) end
+  if b.ph == "crumble" then return math.min(6, b.t // CB.frame_ticks) end
+  return 0
+end
+
 -- ---- every frame of a player: their glyphs step in 60 Hz ticks, then draw ----------------------------------------
-local STEP = {bow = step_bow, arrow = step_arrow, axe = step_axe, spark = step_spark, soul = step_soul}
+local STEP = {bow = step_bow, arrow = step_arrow, axe = step_axe, spark = step_spark, soul = step_soul,
+              cube = step_cube}
 
 local function draw(p, s)
   for _, q in ipairs(s.shots) do
@@ -313,6 +412,8 @@ local function draw(p, s)
         local stretch = hod.clamp(0.7 + 0.3 * len / U.art_trail, 0.6, 1.6)
         draw_turned(ART.umbra, UMBRA_FLY[(q.t // 4) % 6 + 1], q.x, q.y, along, false, stretch)
       end
+    elseif q.k == "cube" and hod.sprite_ready(ART.cubus) then
+      hod.draw(ART.cubus, cube_frame(q), q.x, q.y)
     end
   end
   local sh = s.scutum
@@ -326,6 +427,7 @@ hod.on("frame", function(p, dt)
   local s = players[p]
   if not s then return end
   if not p.alive then
+    for _, q in ipairs(s.shots) do if q.k == "cube" then cube_solid_off(p, q) cube_drop(q) end end
     players[p] = nil
     return
   end
@@ -345,4 +447,4 @@ hod.on("frame", function(p, dt)
   if #s.shots == 0 and not s.scutum then players[p] = nil end
 end, {filter = {player = true}})
 
-hod.on("stage_end", function() players, remote_up = {}, {} end)
+hod.on("stage_end", function() players, remote_up, cubes = {}, {}, {} end)   -- (the engine frees the cells)

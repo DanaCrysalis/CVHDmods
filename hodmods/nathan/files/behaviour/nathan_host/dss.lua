@@ -1562,6 +1562,16 @@ local function update_summon(p, s, dt)
   local tick = SUMMON_ART.ticks[a + 1][now + 1]
   local count = tick and tick[2] or 0
   local power, elem = magic(p, s, URANUS_POWER[a + 1]), S.mercury_elements[a + 1]
+  -- the whole view too (Dana's bug notes: the summon's area was too small): this machine's camera, else 640 x 360
+  -- round him; dss.json summon_view_power x the pair's power, each enemy once in 12 ticks (strike key 4)
+  local vp = tonumber(S.summon_view_power) or 0
+  if vp > 0 then
+    local x0, y0, x1, y1
+    if hod.camera then x0, y0, x1, y1 = hod.camera() end
+    if not (x0 and y1) then x0, y0, x1, y1 = (p.x or sm.x) - 320, (p.y or sm.y) - 180, (p.x or sm.x) + 320, (p.y or sm.y) + 180 end
+    local hw, hh = min(4096, (x1 - x0) * .5), min(4096, (y1 - y0) * .5)
+    summon_strike(p, (x0 + x1) * .5, (y0 + y1) * .5, hw, hh, power * vp, elem, 4)
+  end
   local live = {}
   for n = 0, count - 1 do
     local q = SUMMON_ART.particles[tick[1] + n + 1]

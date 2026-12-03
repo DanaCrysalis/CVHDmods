@@ -6,10 +6,11 @@ Since HoD Tools 0.6.1 an update is installed with the Mod Loader's **Add**, like
 
 | Folder | Mod | Version | Changes over the shipped version |
 | --- | --- | --- | --- |
-| [`nathan/`](nathan) | Nathan Graves (host character, DSS) | 9 | v9 (from HoD Tools, needs tools after 0.6.1): his own invisible whip `p_wpf0`-`2` instead of Simon's (one whip, his reach, the pairs' whip shapes), Pluto + Unicorn cancels his sub-weapons' hits too. v8: bug-note fixes: pierce once, Black Dog, spin damage scaling, Pluto + Unicorn, summons that Card Swap or an attack can no longer end, Mars + Griffin charge per slash, Mars + Thunderbird art per press, Mars hit boxes from the effect frame, Saturn targets need line of sight, Manticore attacks behind and lunges, lunges stop at terrain, air whip landing returns to idle |
-| [`glyphs/`](glyphs) | Shanoa's glyphs | 8 | Arma Custos halved; the OoE ROM is now required (Refectio's drawn stand-in art removed); adds the spell Umbra (OoE art 1:1 from the player's ROM, Chapter 5 gold chest). Arcus, Ascia and Scutum are written but left out (`WEAPONS = False`): Shanoa's weapon gate is a code patch, which only the tools' own glyphs can carry. Cubus needs terrain the behaviour API cannot make |
-| [`familiars/`](familiars) | Alucard's familiars | 9 | Ghost: −25 % damage; heal cap 1 → 2 HP |
-| [`shield-rod/`](shield-rod) | Alucard's Shield Rod | 7 | the shipped version, kept as the working copy for the next update |
+| [`nathan/`](nathan) | Nathan Graves (host character, DSS) | 11 | v11: Hard boss chest cards 1 % -> 3 % (`nathan_chests_v11.py`); eight enemy cards moved from drop slot A to B (an empty B ate the roll at high luck; `drops_slot_b.py`). v10 (needs tools 0.7.0): Card Swap back in his Y slot (a "utility" weapon row, as the tools' own v9 of 0.7.0 makes it; seats that already played him get it once at Start); each summon also strikes the whole view (`hod.camera`) at `summon_view_power` (0.5) x the pair's power. v9 (from HoD Tools, needs tools after 0.6.1): his own invisible whip `p_wpf0`-`2` instead of Simon's (one whip, his reach, the pairs' whip shapes), Pluto + Unicorn cancels his sub-weapons' hits too. v8: bug-note fixes: pierce once, Black Dog, spin damage scaling, Pluto + Unicorn, summons that Card Swap or an attack can no longer end, Mars + Griffin charge per slash, Mars + Thunderbird art per press, Mars hit boxes from the effect frame, Saturn targets need line of sight, Manticore attacks behind and lunges, lunges stop at terrain, air whip landing returns to idle |
+| [`glyphs/`](glyphs) | Shanoa: New Glyphs | 11 | v11: Refectio in the Chapter 7 Normal gold and Hard purple and gold chests only; Arma Custos in no official stage (a custom stage places it); new title, warning and description. v10 (needs tools 0.7.0): Arcus, Ascia and Scutum back (the tools' own weapon-gate group, items pinned at index 163 or below); Cubus (glyph 11, a block that lands, stacks and is solid terrain through `hod.solid_box`, Chapter 6 gold chest); Lapiste and Pneuma out of the Chapter 5 and 6 gold chests. v8: Arma Custos halved; the OoE ROM is now required (Refectio's drawn stand-in art removed); adds the spell Umbra (OoE art 1:1 from the player's ROM, Chapter 5 gold chest). Arcus, Ascia and Scutum are written but left out (`WEAPONS = False`): Shanoa's weapon gate is a code patch, which only the tools' own glyphs can carry. Cubus needs terrain the behaviour API cannot make |
+| [`familiars/`](familiars) | Alucard: Shield Rod and Familiars | 11 | v11: Bat, Ghost and Demon cards in drop slot B, as Nathan v11. v10: the Shield Rod (v7) merged in, as an update of Familiars; conflicts with the separate Shield Rod mod. v9: Ghost: −25 % damage; heal cap 1 → 2 HP |
+| [`shield-rod/`](shield-rod) | Alucard's Shield Rod | 7 | the separate Shield Rod: now only the source `alucard_v10.py` merges into `familiars/`; not released on its own |
+| [`rusty/`](rusty) | Rusty (PC-98), a new character on the Julius host | 1 | new (needs tools 0.7.0 and Julius's DLC): her body art, sub-weapon art and sounds made from the player's own Rusty hard-disk image (rom-sprite / rom-sound, pc98-hdi), Julius's whip kept native, her four sub-weapons (Chappy, Hourglass, Mind Slasher, Shadow Dance) as item slots run by `rusty.lua`. Work in progress: she loads in the game, with many known issues; Hourglass, Mind Slasher and Shadow Dance can't be found anywhere yet. The builder writes zero hashes: run `build-hashes` after it |
 
 Untested in game as `.hodmod` files: they pass this folder's checker (`tools/hodmod_dropin.py check`); the Mod Loader is the final judge. Still open for Nathan: online spin (needs a two-player test), summon area size, a DSS power-row rework, a Charm crash, the Defensive Gear card icon, and a Card Swap equipment item (that needs the tools developer).
 
@@ -27,8 +28,14 @@ python -I hodmods/tools/hodmod_dropin.py pack <id>     # check hodmods/<id>/ aga
 python -I hodmods/tools/hodmod_dropin.py check <file>  # check any .hodmod with the same rules
 python -I hodmods/tools/nathan_v8.py                   # rebuild the Nathan v8 working copy from the shipped v7 (for HoD Tools 0.6.1)
 python -I hodmods/tools/nathan_v9.py                   # rebuild the Nathan v9 working copy (v8, then the whip fix)
+python -I hodmods/tools/nathan_v10.py                  # v10 on the v9 working copy (summon over the view)
+python -I hodmods/tools/rusty_hodmod.py                # Rusty v1 from rusty_v1/ (a new mod: no shipped base)
 python -I hodmods/tools/glyphs_v8.py                   # the same for the glyphs (glyphs_v8/ holds Umbra's Lua)
+python -I hodmods/tools/glyphs_v10.py                  # v10 on the v8 working copy (glyphs_v10/: the script, the gate group)
+python -I hodmods/tools/glyphs_v11.py                  # v11 on the v10 working copy (title, texts, Chapter 7 chests)
 python -I hodmods/tools/familiars_v9.py                # the same for the familiars
+python -I hodmods/tools/alucard_v10.py                 # v10 on the familiars v9 working copy, plus shield-rod/
+python -I hodmods/tools/drops_slot_b.py                # Nathan v11 and Alucard v11 on their v10 working copies
 ```
 
 The `*_v*.py` builders edit the shipped text with exact, single replacements (`replace_once`), so they refuse to run if the shipped version changes, rather than guess. `_shipped/` and `out/` are not committed.
@@ -36,3 +43,9 @@ The `*_v*.py` builders edit the shipped text with exact, single replacements (`r
 `tools/familiar_save_remap.py <savedata.dat> <backup folder>` moves Alucard's familiar cards in a save from the numbers the native familiars used (souls 111-115) to the Mod Loader's (119-123), with a backup first. A save that came from the native builds needs it once.
 
 The checks in `hodmod_dropin.py` re-implement the tools' reference (HODMOD_REFERENCE_FOR_AI.md, 0.6.1): the tools ship no Python source, so the loader's own parser cannot run here.
+
+## Versions for HoD Tools 0.6.1 and later
+
+Nathan v9-v10 and glyphs v10 use calls and keys that only HoD Tools **0.7.0** and later know (the whip row's `sprites` and `utility`, `hod.camera`, `hod.solid_box`, `max_index`, chest `remove`, and the glyphs' code group); 0.6.1 refuses them. For 0.6.1 players keep Nathan v8 and glyphs v8: check out the commit before v9, or run `nathan_v8.py` / `glyphs_v8.py` with the tools' shipped mod as the base. HoD Tools 0.7.0 no longer ships Dana's mods: an added file with the mod's id and uuid keeps the tools' rules at any version, with no more built-in powers than the last version the tools shipped (`hodmod_dropin.py` checks this, code writes by digest; glyphs keeps exactly the five weapon-gate writes). The v9 and later builders start from the previous version's working copy instead.
+
+New built-file hashes are zeros until `hodtools build-hashes <file> --in-place` fills them (until then the Mod Loader lists the mod as "potential").

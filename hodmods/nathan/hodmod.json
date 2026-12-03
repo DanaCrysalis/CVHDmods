@@ -2,13 +2,13 @@
  "format": "hodmod",
  "format_version": 1,
  "id": "nathan",
- "version": 9,
+ "version": 11,
  "title": "Nathan Graves (Circle of the Moon)",
  "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Nathan Graves as a new character on the Simon character host: the Hunter Whip, Circle of the Moon's Dual Set-up System (10 Action and 10 Attribute cards, all 100 pairs) and the Tackle, run as Lua scripts in the HoD proxy's behaviour engine. Cards drop from enemies and Hard boss chests. His sprites and sounds are made on your machine from your own CotM USA ROM and Simon Belmont DLC. Needs the Simon Belmont DLC.",
  "author": "Dana (danacrysalis), ported by HoD Map Editor",
  "made_with": {
-  "tool": "nathan_v9.py (update)",
-  "version": "9"
+  "tool": "drops_slot_b.py (update)",
+  "version": "11"
  },
  "online": "safe",
  "backup": [
@@ -90,7 +90,8 @@
       "fields": {
        "weapon": 200,
        "equip_60": 1741,
-       "equip_64": 1742
+       "equip_64": 1742,
+       "equip_1": 201
       },
       "bits": [
        [
@@ -124,7 +125,8 @@
       },
       "seat": 13,
       "first": 149,
-      "sprites": 4294111728
+      "sprites": 4294111728,
+      "utility": 1
      }
     },
     "data/text/textres18_de.txrc": {
@@ -140,9 +142,21 @@
         }
        ],
        [
+        0,
+        {
+         "text": "Card Swap"
+        }
+       ],
+       [
         1,
         {
          "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        1,
+        {
+         "text": "Hold Y to show equipped cards.\nLeft/Right: Action Card.\nUp/Down: Attribute Card."
         }
        ],
        [
@@ -1031,9 +1045,21 @@
         }
        ],
        [
+        0,
+        {
+         "text": "Card Swap"
+        }
+       ],
+       [
         1,
         {
          "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        1,
+        {
+         "text": "Hold Y to show equipped cards.\nLeft/Right: Action Card.\nUp/Down: Attribute Card."
         }
        ],
        [
@@ -1922,9 +1948,21 @@
         }
        ],
        [
+        0,
+        {
+         "text": "Card Swap"
+        }
+       ],
+       [
         1,
         {
          "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        1,
+        {
+         "text": "Hold Y to show equipped cards.\nLeft/Right: Action Card.\nUp/Down: Attribute Card."
         }
        ],
        [
@@ -2813,9 +2851,21 @@
         }
        ],
        [
+        0,
+        {
+         "text": "Card Swap"
+        }
+       ],
+       [
         1,
         {
          "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        1,
+        {
+         "text": "Hold Y to show equipped cards.\nLeft/Right: Action Card.\nUp/Down: Attribute Card."
         }
        ],
        [
@@ -3704,9 +3754,21 @@
         }
        ],
        [
+        0,
+        {
+         "text": "Card Swap"
+        }
+       ],
+       [
         1,
         {
          "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        1,
+        {
+         "text": "Hold Y to show equipped cards.\nLeft/Right: Action Card.\nUp/Down: Attribute Card."
         }
        ],
        [
@@ -4595,9 +4657,21 @@
         }
        ],
        [
+        0,
+        {
+         "text": "Card Swap"
+        }
+       ],
+       [
         1,
         {
          "text": "The whip of the Hunter.\nHeld on the character host."
+        }
+       ],
+       [
+        1,
+        {
+         "text": "Hold Y to show equipped cards.\nLeft/Right: Action Card.\nUp/Down: Attribute Card."
         }
        ],
        [
@@ -7142,6 +7216,59 @@
    "sha256": "8dd5b94a2144825249228861bd38a131370d57eb2d4ed250124da3db018dfc51"
   },
   {
+   "id": "drops-slot-a-empty",
+   "target": "data/enemy/enemyparam.dat",
+   "build": {
+    "kind": "enemy-drops",
+    "params": {
+     "drops": [
+      [
+       "ya_skl",
+       1114112,
+       50
+      ],
+      [
+       "sf_une",
+       1114112,
+       50
+      ],
+      [
+       "fu_sg",
+       1114112,
+       50
+      ],
+      [
+       "honeb",
+       1114112,
+       50
+      ],
+      [
+       "syoku",
+       1114112,
+       50
+      ],
+      [
+       "ent",
+       1114112,
+       50
+      ],
+      [
+       "grasha",
+       1114112,
+       50
+      ],
+      [
+       "harpy",
+       1114112,
+       50
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "24a8657f0f5e30aa34b3cac95ad3fa18f2134d575386e84271c7f57f7dd3c951",
+   "sha256": "fac0f60063467f751aa0150557157f0a7bcd44cc7b1aeaf704079aa86ed16b0f"
+  },
+  {
    "id": "drops",
    "target": "data/enemy/enemyparam.dat",
    "build": {
@@ -7271,8 +7398,8 @@
      ]
     }
    },
-   "expect_sha256": "24a8657f0f5e30aa34b3cac95ad3fa18f2134d575386e84271c7f57f7dd3c951",
-   "sha256": "c848b53032fbbe037308275e80cb01f91a9b34b50a4f18896314b9591c436ae6"
+   "expect_sha256": "fac0f60063467f751aa0150557157f0a7bcd44cc7b1aeaf704079aa86ed16b0f",
+   "sha256": "9b88ae47354d50a81bfa5b13f478da1fd035b2e73a2ba0220c023d96e6336903"
   },
   {
    "id": "drops-dlc07",
@@ -7314,13 +7441,13 @@
        {
         "item": "1f8c5b31-c683-443c-be4b-0233c7254779"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "b8987574dea8f92d776df8cdad87bd578ae6b6382bc7508b6e2db56cf659b20a",
-   "sha256": "976d696b7f58f449fe7dfa74d66a29ecb2ee6d95dc8797956722aba315d86b5d"
+   "sha256": "e85d01f9bc13da49ce2186b5aa85c9c81494957de469a4c5817afed1ab43d2cb"
   },
   {
    "id": "chest-stage00-02",
@@ -7340,13 +7467,13 @@
        {
         "item": "167694d1-a35a-4219-b650-6e4975f9ad04"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "53464aa4fed6b7314efc4ac6accbe635d8e5b37fb84c68071d5a4f3be632af4b",
-   "sha256": "a1286cf869eb4b37f42553bd2284932056d2b363a80d45db332531357eabfdc3"
+   "sha256": "4ef2ce3687d8c062202d025f50e0e2fa5c946466c5ba266cad6ee2c762ed66d0"
   },
   {
    "id": "chest-stage00-05",
@@ -7366,13 +7493,13 @@
        {
         "item": "a1253e4e-2097-446b-88d1-828042036f87"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "cf44be32a970f77e79dad19aff9891ea85d8d76081a46e2be24e883bd2cfd233",
-   "sha256": "2d7f51970c171c1f05510c2fedd06f9680c9dcd32cade6403f2c00e5c38ebf41"
+   "sha256": "77c805d8c31dd7b5ff0480f320b517fc7186a57390e7589fbd130b5382099720"
   },
   {
    "id": "chest-stage00-07",
@@ -7392,13 +7519,13 @@
        {
         "item": "e21afade-dad6-41d8-a779-bb34b59c784b"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "d4dd9d82cd8b4ece2f1466e571b47f7731e32adc50efab03994fe7343889a882",
-   "sha256": "4c78f37752ecd8a9753c8c75f81e7afe7a21a8a00732642aeb9d16b66a922ad2"
+   "sha256": "e80027f3987f47be8301f1d2e3e6558677dd5b22973103d77cc358e9c9cd060a"
   },
   {
    "id": "chest-stage00-08",
@@ -7418,13 +7545,13 @@
        {
         "item": "54bb973f-4298-4abe-af05-5c2acf3e636a"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "3bf4ff981a321c611b5c33c9bb1a41ff17a00c0d2418c5b834fcde6e9bfcb14a",
-   "sha256": "46bfe6c052f4bbe9c89608b3dd7982505431780d01722bf33289af98cd0b2e98"
+   "sha256": "e8c396e211431eccf8f040c4c5262981f1fb7ebf831284a4c602f59ec1a553c5"
   },
   {
    "id": "chest-stage00-04",
@@ -7444,13 +7571,13 @@
        {
         "item": "167694d1-a35a-4219-b650-6e4975f9ad04"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "33eea4cfde4a12fc610f8e8aafd297c2c81298b762a2042bad9efb3f4726f9c6",
-   "sha256": "25d720c9076cfcb61cb517ffaa20b93b8ea6a8204d852ff508b2576b5e8e0cf3",
+   "sha256": "17cd05fea5c9a017a6f8e3080a064cdcfd3d42d81f24b8fba2415816d38fd316",
    "enabled_if": "dlc.01=installed"
   },
   {
@@ -7471,13 +7598,13 @@
        {
         "item": "a1253e4e-2097-446b-88d1-828042036f87"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "1c84428256f8628d3d4c019980bc5252f72147de714bc5c241481d00d079c628",
-   "sha256": "69c8ba203a642c7f3b4795a51bc4f0edfc7e820d94c667e6ac9702816340f585",
+   "sha256": "cd170b3a6f2ffdfcd01fa3043fecbd9415c46c365a8eca9b053e729e4a20e7d4",
    "enabled_if": "dlc.02=installed"
   },
   {
@@ -7498,13 +7625,13 @@
        {
         "item": "1f8c5b31-c683-443c-be4b-0233c7254779"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "5c387ae5d3410c7b39dd7b0dcaed0d10c34ef9d2eb938cb2b079c62392ff9aea",
-   "sha256": "1de16b2b3af9c42e44960c5c9f537dae20901cdf47ff3ab304e3cd89c532a6de",
+   "sha256": "67bc08835b8d52819f8d12650b56108116b570ed83bfddc86744f8a57e43f47c",
    "enabled_if": "dlc.03=installed"
   },
   {
@@ -7525,13 +7652,13 @@
        {
         "item": "54bb973f-4298-4abe-af05-5c2acf3e636a"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "8c8720430a3acc2c8e0c900e522bb54cd354e3e3e32e1c5273e1c0c7513e80a6",
-   "sha256": "ad436db6cf029781590f715336a45c3a9db5f6394b89cd59ce13301e0662ad19",
+   "sha256": "15dbbfdf490fc3e7689b8e214c6cd6e8bb58e4b41f5fabaf362c8d73c08c849b",
    "enabled_if": "dlc.04=installed"
   },
   {
@@ -7552,13 +7679,13 @@
        {
         "item": "e21afade-dad6-41d8-a779-bb34b59c784b"
        },
-       10
+       30
       ]
      ]
     }
    },
    "expect_sha256": "4abf0d5d74f9297e398a4ce8a27b60d3c46db87fc6cf0fa96de9e2943381c623",
-   "sha256": "8923f39be9bc9c8be4522b0e437c2a52c4eb6444b680fc40ce422b4d0bc618ac",
+   "sha256": "c91c9a4e8f5c63f2bcdd639056d4c5745b6f986c5865b09f8e13668cd3935b68",
    "enabled_if": "dlc.07=installed"
   },
   {

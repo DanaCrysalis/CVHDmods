@@ -1,0 +1,69 @@
+{
+ "art-c_arx00.col": {
+  "sha256": "203eb1601b00d7fb320e8b70099a06f1b028ee5520ee780f5ca1e73432846d17"
+ },
+ "art-c_asx00.col": {
+  "sha256": "b473029c457a69d34621e4b91821fffbd0963fce28dc73ccd306f445254822fd"
+ },
+ "art-c_asx01.col": {
+  "sha256": "25bb8090d399bdcb0f730fb62859a1493152a97172369a9356acdb0ab2eda12d"
+ },
+ "art-c_cbx00.col": {
+  "sha256": "87d222534e549d32051ad088053f5a10591ac9815140f56a7bb18fc1aa036d24"
+ },
+ "art-c_scx00.col": {
+  "sha256": "c0c19d0ef278d941a1010563ca33f4316581f6c1b94a15a0010bb21ccb36ffdd"
+ },
+ "art-f_arx00.csr": {
+  "sha256": "8ecf181092a883a3025fd8ea2986547239a8b9ec010ddc1816800e17e5e383f5"
+ },
+ "art-f_asx00.csr": {
+  "sha256": "d693d23bc43c5c59036f06d5a9c695e45f62d27e1dabb38a8ad71f7f502e173a"
+ },
+ "art-f_asx01.csr": {
+  "sha256": "0c377a46d6b4aa43ea883dd6b524b088a97ecb4e1d5294ced670e0c63af3d618"
+ },
+ "art-f_cbx00.csr": {
+  "sha256": "e65c98c84ce5b71f04ec0bc50072e678a49e8c91615c22a2275866c35521a599"
+ },
+ "art-f_scx00.csr": {
+  "sha256": "7659e0330dcc99800f01762c651b937865a0102583705c0512ff7c79cca9be8c"
+ },
+ "art-f_scx00_1.csr": {
+  "sha256": "283739acbb57122c4cc95739ffc40211b0dfd7d6363b9f561732a6c690044733"
+ },
+ "art-p_arx00.opd": {
+  "sha256": "93347de60577df37f89e4f1f95c9abe1d3953e37d71aea04e87eadc3abb8f5f3"
+ },
+ "art-p_asx00.opd": {
+  "sha256": "e8c868bceb79f3324f375b44c843737308a45f6d98dabc7560a80786603b12d6"
+ },
+ "art-p_asx01.opd": {
+  "sha256": "2b4ddd16dc4e5da6cf0d2ce302b0a9cf693b25eb5c22342c0277c574755880a2"
+ },
+ "art-p_cbx00.opd": {
+  "sha256": "8e56e7fbb8b4389cfc4629cebfe8dfd8a60cea0946ff08edb928e828d86a7301"
+ },
+ "art-p_scx00.opd": {
+  "sha256": "272565efcd26e120a3d9dabbc7956d9c26258edb622062f62f2b5dc879335b5c"
+ },
+ "chest-arcus-ch1-gold": {
+  "sha256": "1d3c4c1b66dd28856f33b28dcbc0c34eb47e1f56a7090544e47e8dbd000e09f0"
+ },
+ "chest-ascia-ch2-gold": {
+  "sha256": "041d7221b6b33d677924fc6b6145b2220acbe638b5a174b9a02c3f03fbc3bde0"
+ },
+ "chest-cubus-ch6-gold": {
+  "sha256": "c397f1dfe0c62a85f97b482178dc0bc234de580195dff8986e77cedcb6719a50"
+ },
+ "chest-scutum-ch1-hard-green": {
+  "sha256": "2b92b6ac995dd181d6f869cff957ce35ec60d24e3a0c37b35410c2f53a8210ac"
+ },
+ "chest-scutum-ch1-purple": {
+  "expect_sha256": "1d3c4c1b66dd28856f33b28dcbc0c34eb47e1f56a7090544e47e8dbd000e09f0",
+  "sha256": "1318de7de1c88a9dec0762479c5dcdf775d49ac8003ce0c9040af75cd42639db"
+ },
+ "chest-umbra-ch5-gold": {
+  "sha256": "f833949ea7dbd4e5b1d3785b3a6ea0c589b2b9ec72126dcdaecb31bab30e53a1"
+ }
+}

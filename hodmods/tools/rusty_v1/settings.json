@@ -1,0 +1,15 @@
+{
+ "_note": "Rusty's sub-weapon tuning (rusty.lua). frames is written by rusty_hodmod.py from the art recipe's order.",
+ "sprite": "data/rusty/p_rsw.opd",
+ "death_state": 31,
+ "sounds": {"hourglass": "RUSTY_HOURGLASS", "mind_slasher": "RUSTY_MIND_SLASHER", "shadow_dance": "RUSTY_SHADOW",
+            "death": "RUSTY_DEATH"},
+ "chappy": {"seconds": 2.5, "speed": 220, "rise": -8, "seek_after": 0.15, "seek_range": 320, "turn": 6,
+            "half": 12, "power": 20, "repeat_seconds": 0.4, "ticks": 4, "scale": 1, "max_live": 2},
+ "mind_slasher": {"discs": 8, "steps": 64, "step_ticks": 2, "r0": 0, "dr": 6, "spin": 0.05, "half": 14,
+                  "scale": 0.6, "power": 30, "max_live": 2},
+ "hourglass": {"seconds": 8, "per_level": 0.5, "speed_scale": 1.6, "attack_scale": 1.6, "blink_seconds": 2,
+               "icon_up": 48, "icon_scale": 1},
+ "shadow_dance": {"seconds": 4, "per_level": 0.3, "echo_updates": [6, 12, 18], "echo_opacity": [0.5, 0.35, 0.2],
+                  "echo_tint": 8417535}
+}

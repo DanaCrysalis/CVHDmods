@@ -48,18 +48,64 @@ MODS = os.path.join(GAME, "HoD Editor Files", "tools", "modloader", "mods")
 SHIPPED = os.path.join(WORK, "_shipped")
 OUT = os.path.join(WORK, "out")
 
-MAX_ZIP, MAX_UNPACKED, MAX_ENTRIES = 64 << 20, 128 << 20, 64
+MAX_ZIP, MAX_UNPACKED, MAX_ENTRIES = 64 << 20, 128 << 20, 256   # (256 files since HoD Tools 0.7.0)
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 HEX64 = re.compile(r"^[0-9a-fA-F]{64}$")
 TARGET_RE = re.compile(r"^(dlc:\d\d/)?data/[A-Za-z0-9_\-./]{1,200}$")
 CAPS = {"memory-patch", "file-overlay", "sprite-edit", "table-edit", "resources", "sotn-convert", "ooe-convert",
-        "cotm-convert", "packages", "code-patch", "stage-time", "survival-arena", "collision-shapes", "nathan-dss",
+        "cotm-convert", "pc98-convert", "packages", "code-patch", "stage-time", "survival-arena", "collision-shapes", "nathan-dss",
         "card-icon", "item-slots", "behaviour"}
 # needs only a built-in may have; an update may name one only when shipped.json lists it as "needs:<name>"
 # (the tools' hodlib/shippedmods.py CODE: code-patch, stage-time, survival-arena and every proxy feature but behaviour)
 BUILTIN_NEEDS = {"code-patch", "stage-time", "survival-arena", "collision-shapes", "nathan-dss", "card-icon",
                  "hidden-warp", "kinds", "gimmick-tags", "menu-icons"}
+# HoD Tools 0.7.0 stopped shipping Dana's five mods. Its fixed record (hodlib/shippedmods.py FORMER, read from the tools'
+# GitHub on 2026-12-03): a file with one of these ids AND its uuid keeps the tools' own rules, at any version, but never
+# more built-in-only powers than listed (reference 11.2). A code write counts by its digest (_write_digest below).
+FORMER = {
+    "cotm-enemies": ("df6aba9f-4ba9-5eed-968b-bc070f0fe895", 4,
+                     {"enemy-kit", "kit-recipe:cotm-bomber-art", "kit-recipe:cotm-cerberus-art",
+                      "kit-recipe:cotm-voice-banks", "kit-recipe:cotm-worm-art"}),
+    "familiars": ("8c2f6b14-9eed-5c18-b1d1-76cce0d910d0", 8, set()),
+    "glyphs": ("9e10c84c-f890-58aa-b863-e1243c9c6b46", 9,
+               {"code-write:1188f33c05b53772", "code-write:32b1507c65cd6d67", "code-write:6cd24529ba2fccb6",
+                "code-write:6d3b5e634671805e", "code-write:e45a4b3fb7b9f507", "needs:code-patch"}),
+    "nathan": ("bdfa65ec-5776-56e0-aff3-5faf57048e5b", 9, set()),
+    "shield-rod": ("f1e44835-7d51-5ac2-8150-fc467dbe4b53", 7, set()),
+}
+
+
+def _write_digest(w):
+    """The tools' code-write digest: sha256 of the parsed write's target, expect and values (hodmod.py parse_manifest
+    + shippedmods.py _plain), first 16 hex digits. Only host-module-func targets are rebuilt here."""
+    import hashlib
+
+    def num(v):
+        return int(v, 0) if isinstance(v, str) else v
+    t = w["target"]
+    if t.get("kind") != "host-module-func":
+        raise Bad("%s: only host-module-func code writes are checked here" % w.get("id"))
+    out = {"kind": t["kind"], "rva": {b: num(r) for b, r in (t.get("rva") or {}).items()}}
+    a = t["aob"].replace(" ", "")
+    out["aob"] = [None if a[i:i + 2] == "??" else int(a[i:i + 2], 16) for i in range(0, len(a), 2)]
+    out["of"], out["occurrence"] = num(t.get("of", 1)), num(t.get("occurrence", 1))
+    out["offset"], out["module"], out["guest_func"] = num(t.get("offset", 0)), t["module"].lower(), num(t["guest_func"])
+    if isinstance(w.get("write"), dict):
+        raise Bad("%s: conditional code writes are not checked here" % w.get("id"))
+    key = {"target": out, "expect": bytes.fromhex(w["expect"].replace(" ", "")).hex(),
+           "values": [[[], bytes.fromhex(w["write"].replace(" ", "")).hex()]]}
+    return hashlib.sha256(json.dumps(key, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def former_powers(man):
+    """The built-in-only powers this checker can see: needs and code writes (not kits, characters or pins)."""
+    out = {"needs:" + n for n in man.get("needs") or [] if n in BUILTIN_NEEDS}
+    for g in man.get("groups") or []:
+        for w in g.get("writes") or []:
+            if str(w.get("target", {}).get("kind", "")).startswith("host-"):
+                out.add("code-write:" + _write_digest(w))
+    return out
 TOP_TEXT = {"title": 80, "summary": 600, "author": 80, "warning": 600}
 CTRL = re.compile(r"[\x00-\x1f\x7f]")
 
@@ -333,7 +379,16 @@ def shipped_record(mid):
 
 
 def update_rules(mid, man):
-    """Reference 11.1: what Add takes as an update of the built-in `mid`."""
+    """Reference 11.1 / 11.2: what Add takes as an update of the built-in `mid`, or as Dana's own copy of a former one."""
+    if mid in FORMER and shipped_record(mid) is None:
+        uuid, last, allowed = FORMER[mid]
+        if man.get("uuid") != uuid:
+            raise Bad("uuid %s is not %s's %s: the tools would take it as another mod" % (man.get("uuid"), mid, uuid))
+        extra = sorted(former_powers(man) - allowed)
+        if extra:
+            raise Bad("%s does what the version the tools last shipped (%d) didn't: %s" % (mid, last, ", ".join(extra)))
+        print("note: %s keeps the tools' rules as Dana's mod (HoD Tools 0.7.0 record, last shipped v%d)" % (mid, last))
+        return
     rec = shipped_record(mid)
     if rec is None:
         print("note: no shipped.json record for %s (tools older than 0.6.1?): update rules not checked" % mid)

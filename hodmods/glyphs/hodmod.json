@@ -2,26 +2,27 @@
  "format": "hodmod",
  "format_version": 1,
  "id": "glyphs",
- "version": 8,
- "title": "Glyphs: Refectio and Arma Custos (Shanoa)",
- "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Three Order of Ecclesia glyphs for Shanoa: Refectio heals over 20 s; Arma Custos raises STR for 60 s; Umbra sends a dark soul after enemies. Found in chests of Chapters 5 and 7. All art comes from your own OoE (USA) ROM; scripts in the HoD proxy's behaviour engine run them. Needs the Pyramid Map Pack and Legend of Fuma DLC.",
+ "version": 11,
+ "title": "Shanoa: New Glyphs",
+ "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Seven Order of Ecclesia glyphs for Shanoa: Refectio heals over 20 s; Arma Custos raises STR for 60 s; Umbra sends a dark soul after enemies; Cubus drops blocks to stand on; the weapons Arcus (bow), Ascia (thrown axe) and Scutum (a shield that stops enemy shots). Found in chests of Chapters 1, 2, 5, 6 and 7, but Arma Custos only where a custom stage puts it. All art comes from your own OoE (USA) ROM. Needs HoD Tools 0.7.0 or later, the Pyramid Map Pack, Legend of Fuma and DLC package 04.",
  "author": "Dana (danacrysalis), ported by HoD Map Editor",
  "made_with": {
-  "tool": "glyphs_v8.py (update)",
-  "version": "8"
+  "tool": "glyphs_v11.py (update)",
+  "version": "11"
  },
  "online": "safe",
  "backup": [
   "saves"
  ],
- "warning": "Saves that hold Refectio or Arma Custos may not load right once this mod is off. Your saves are backed up each time you turn it on.",
+ "warning": "Saves that hold any of these glyphs may not load right once this mod is off. Your saves are backed up each time you turn it on.",
  "needs": [
   "file-overlay",
   "table-edit",
   "resources",
   "ooe-convert",
   "item-slots",
-  "behaviour"
+  "behaviour",
+  "code-patch"
  ],
  "item_slots": [
   {
@@ -290,6 +291,410 @@
     ]
    },
    "uuid": "b2f37301-3306-4e2a-b51e-333585b78046"
+  },
+  {
+   "id": "arcus",
+   "kind": "weapon",
+   "tested_index": 161,
+   "from": "dlc:04/data/item/weaponset_dlc04.dat",
+   "from_sha256": "5ca2539174e59afd94f5a171d3ffb7fec0416c38486c051858d003120ab3f91b",
+   "row": 0,
+   "check": [
+    [
+     56,
+     "u32",
+     32
+    ],
+    [
+     6,
+     "u16",
+     1
+    ],
+    [
+     4,
+     "u16",
+     110
+    ],
+    [
+     32,
+     "u16",
+     9
+    ],
+    [
+     34,
+     "u16",
+     54
+    ]
+   ],
+   "set": [
+    [
+     4,
+     "u16",
+     110
+    ],
+    [
+     14,
+     "u16",
+     4
+    ],
+    [
+     32,
+     "u16",
+     6
+    ],
+    [
+     34,
+     "u16",
+     48
+    ],
+    [
+     48,
+     "u16",
+     137
+    ],
+    [
+     52,
+     "u32",
+     0
+    ],
+    [
+     56,
+     "u32",
+     32
+    ],
+    [
+     148,
+     "u16",
+     2
+    ]
+   ],
+   "text": {
+    "en": [
+     "Arcus",
+     "Draws a bow and looses an arrow\nstraight ahead."
+    ],
+    "de": [
+     "Arcus",
+     "Spannt einen Bogen und schießt\neinen Pfeil geradeaus."
+    ],
+    "es": [
+     "Arcus",
+     "Tensa un arco y dispara una\nflecha hacia delante."
+    ],
+    "fr": [
+     "Arcus",
+     "Bande un arc et décoche une\nflèche droit devant."
+    ],
+    "it": [
+     "Arcus",
+     "Tende un arco e scocca una\nfreccia in avanti."
+    ],
+    "ja": [
+     "アルクス",
+     "ゆみを ひき まえに\nやを はなつ"
+    ]
+   },
+   "uuid": "c7840d2d-89ac-4b42-89fa-7197bf3989d8",
+   "max_index": 163
+  },
+  {
+   "id": "ascia",
+   "kind": "weapon",
+   "tested_index": 162,
+   "from": "dlc:04/data/item/weaponset_dlc04.dat",
+   "from_sha256": "5ca2539174e59afd94f5a171d3ffb7fec0416c38486c051858d003120ab3f91b",
+   "row": 0,
+   "check": [
+    [
+     56,
+     "u32",
+     32
+    ],
+    [
+     6,
+     "u16",
+     1
+    ],
+    [
+     4,
+     "u16",
+     110
+    ],
+    [
+     32,
+     "u16",
+     9
+    ],
+    [
+     34,
+     "u16",
+     54
+    ]
+   ],
+   "set": [
+    [
+     4,
+     "u16",
+     110
+    ],
+    [
+     14,
+     "u16",
+     1
+    ],
+    [
+     32,
+     "u16",
+     10
+    ],
+    [
+     34,
+     "u16",
+     64
+    ],
+    [
+     48,
+     "u16",
+     137
+    ],
+    [
+     52,
+     "u32",
+     0
+    ],
+    [
+     56,
+     "u32",
+     32
+    ],
+    [
+     148,
+     "u16",
+     2
+    ]
+   ],
+   "text": {
+    "en": [
+     "Ascia",
+     "Tosses a spinning axe\nin an arc."
+    ],
+    "de": [
+     "Ascia",
+     "Wirft eine wirbelnde Axt\nim Bogen."
+    ],
+    "es": [
+     "Ascia",
+     "Lanza un hacha giratoria\nen arco."
+    ],
+    "fr": [
+     "Ascia",
+     "Lance une hache tournoyante\nen arc de cercle."
+    ],
+    "it": [
+     "Ascia",
+     "Lancia un'ascia rotante\nad arco."
+    ],
+    "ja": [
+     "アスキア",
+     "かいてんする おのを\nほうぶつせんに なげる"
+    ]
+   },
+   "uuid": "319993d1-82b8-4114-90ff-65c449f0be0a",
+   "max_index": 163
+  },
+  {
+   "id": "scutum",
+   "kind": "weapon",
+   "tested_index": 163,
+   "from": "dlc:04/data/item/weaponset_dlc04.dat",
+   "from_sha256": "5ca2539174e59afd94f5a171d3ffb7fec0416c38486c051858d003120ab3f91b",
+   "row": 0,
+   "check": [
+    [
+     56,
+     "u32",
+     32
+    ],
+    [
+     6,
+     "u16",
+     1
+    ],
+    [
+     4,
+     "u16",
+     110
+    ],
+    [
+     32,
+     "u16",
+     9
+    ],
+    [
+     34,
+     "u16",
+     54
+    ]
+   ],
+   "set": [
+    [
+     4,
+     "u16",
+     110
+    ],
+    [
+     14,
+     "u16",
+     2
+    ],
+    [
+     32,
+     "u16",
+     0
+    ],
+    [
+     34,
+     "u16",
+     0
+    ],
+    [
+     48,
+     "u16",
+     137
+    ],
+    [
+     52,
+     "u32",
+     0
+    ],
+    [
+     56,
+     "u32",
+     32
+    ],
+    [
+     148,
+     "u16",
+     2
+    ]
+   ],
+   "text": {
+    "en": [
+     "Scutum",
+     "Raises a shield overhead."
+    ],
+    "de": [
+     "Scutum",
+     "Hebt einen Schild über\nden Kopf."
+    ],
+    "es": [
+     "Scutum",
+     "Alza un escudo sobre\nla cabeza."
+    ],
+    "fr": [
+     "Scutum",
+     "Lève un bouclier au-dessus\nde la tête."
+    ],
+    "it": [
+     "Scutum",
+     "Alza uno scudo sopra\nla testa."
+    ],
+    "ja": [
+     "スクトゥム",
+     "たてを ずじょうに\nかかげる"
+    ]
+   },
+   "uuid": "b77aca21-878b-46b5-8593-488a6c77c681",
+   "max_index": 163
+  },
+  {
+   "id": "cubus",
+   "kind": "glyph",
+   "tested_index": 11,
+   "from": "dlc:07/data/item/glyphset_dlc07.dat",
+   "from_sha256": "87b2afc710b7d977493ed16b2fbe682ac1391fbfe22c87441f622d910eb7a1e9",
+   "row": 0,
+   "check": [
+    [
+     4,
+     "u32",
+     0
+    ],
+    [
+     8,
+     "u32",
+     0
+    ],
+    [
+     46,
+     "u32",
+     32
+    ],
+    [
+     50,
+     "u16",
+     26
+    ],
+    [
+     56,
+     "u16",
+     111
+    ]
+   ],
+   "set": [
+    [
+     16,
+     "u16",
+     2
+    ],
+    [
+     32,
+     "u16",
+     4
+    ],
+    [
+     34,
+     "u16",
+     32
+    ],
+    [
+     40,
+     "u16",
+     10
+    ],
+    [
+     60,
+     "u16",
+     2
+    ]
+   ],
+   "text": {
+    "en": [
+     "Cubus",
+     "Drops a block that can be\nstood upon. Blocks stack."
+    ],
+    "de": [
+     "Cubus",
+     "Lässt einen Block fallen, auf\ndem man stehen kann. Stapelbar."
+    ],
+    "es": [
+     "Cubus",
+     "Suelta un bloque sobre el que\nse puede estar. Se apilan."
+    ],
+    "fr": [
+     "Cubus",
+     "Lâche un bloc sur lequel on\npeut se tenir. Ils s'empilent."
+    ],
+    "it": [
+     "Cubus",
+     "Fa cadere un blocco su cui\nsalire. Si impilano."
+    ],
+    "ja": [
+     "クブス",
+     "のることのできる ブロックを\nおとす つみかさねられる"
+    ]
+   },
+   "uuid": "6ac77b74-279c-4c9d-96bc-002f8482296b"
   }
  ],
  "builds": [
@@ -405,32 +810,140 @@
     },
     "size": 68,
     "sha256": "6f00bb23ff2b05d8ac490d0c1ccd6020aa6c385aebc853fdb0b220aa671da3d3"
+   },
+   {
+    "name": "raw/ooe/so/p_rap03.dat",
+    "from": "ooe",
+    "get": {
+     "path": "so/p_rap03.dat"
+    },
+    "sha256": "e52f82e6af15453e0200fa1c0a1876cafe6ffbcb801eeee34f4e15b6716ea962"
+   },
+   {
+    "name": "raw/ooe/sc2/f_rap03.dat",
+    "from": "ooe",
+    "get": {
+     "path": "sc2/f_rap03.dat"
+    },
+    "sha256": "0a946078eea4b5adf4b5e2ce9453ac6d494529ee35f9d2ab343387838e1b0834"
+   },
+   {
+    "name": "raw/ooe/palette_D944C.bin",
+    "from": "ooe",
+    "get": {
+     "offset": "0xD944C",
+     "size": 36
+    },
+    "size": 36,
+    "sha256": "0f2f454015d93645e9ad1eb8ea4fb6a900888e567950e3647137e80dbdf67e9f"
+   },
+   {
+    "name": "raw/ooe/so/p_rap04.dat",
+    "from": "ooe",
+    "get": {
+     "path": "so/p_rap04.dat"
+    },
+    "sha256": "a8f04ab3f36ec19c676b624204c028a7b2b79e7c306cddef07081a89c4ad68bd"
+   },
+   {
+    "name": "raw/ooe/sc2/f_rap04.dat",
+    "from": "ooe",
+    "get": {
+     "path": "sc2/f_rap04.dat"
+    },
+    "sha256": "29f1d0b5c2fdd080aef8e3ae70e77ca8b2db3a3006ce46e7dbc20bd72aec8ace"
+   },
+   {
+    "name": "raw/ooe/palette_D9470.bin",
+    "from": "ooe",
+    "get": {
+     "offset": "0xD9470",
+     "size": 36
+    },
+    "size": 36,
+    "sha256": "426da5f93cd65f823aa2a89341c6c628a8aa913ee1f141cc03724e866e7e494d"
+   },
+   {
+    "name": "raw/ooe/so/p_raw16.dat",
+    "from": "ooe",
+    "get": {
+     "path": "so/p_raw16.dat"
+    },
+    "sha256": "ee1b63d7973b64fee55b358a40ab79d0cee69c4c908444fe41b9db68bc7d9d0e"
+   },
+   {
+    "name": "raw/ooe/sc2/f_raw16.dat",
+    "from": "ooe",
+    "get": {
+     "path": "sc2/f_raw16.dat"
+    },
+    "sha256": "ad357c95d3d1ecaee0d19dca1d848012c7920c73094c31b092745acf8c579845"
+   },
+   {
+    "name": "raw/ooe/palette_DA8A0.bin",
+    "from": "ooe",
+    "get": {
+     "offset": "0xDA8A0",
+     "size": 36
+    },
+    "size": 36,
+    "sha256": "479d292ccc3dde85a583a30d101c4d17b67ee4cd477382d5e836eb3681e561a7"
+   },
+   {
+    "name": "raw/ooe/so/p_rap09.dat",
+    "from": "ooe",
+    "get": {
+     "path": "so/p_rap09.dat"
+    },
+    "sha256": "31b1db305d499c2a5524233f533a2e64c86e6e7a84434682d59afb21fe0397be"
+   },
+   {
+    "name": "raw/ooe/sc2/f_rap09.dat",
+    "from": "ooe",
+    "get": {
+     "path": "sc2/f_rap09.dat"
+    },
+    "sha256": "c5256c808e0cb53160c10412e0a561a684578ee8aaef793796cbc5435524eda6"
+   },
+   {
+    "name": "raw/ooe/palette_D9524.bin",
+    "from": "ooe",
+    "get": {
+     "offset": "0xD9524",
+     "size": 36
+    },
+    "size": 36,
+    "sha256": "442bc8f8434464202ccfad5d3e10aee55f5dfae76983b3f60b36252e3cbfbe66"
+   },
+   {
+    "name": "raw/ooe/so/p_ram10.dat",
+    "from": "ooe",
+    "get": {
+     "path": "so/p_ram10.dat"
+    },
+    "sha256": "5206bd7e80cec70f0912b6fb397c63bb16ea9c65bbeb648c868d39fa879d4a79"
+   },
+   {
+    "name": "raw/ooe/sc2/f_ram10.dat",
+    "from": "ooe",
+    "get": {
+     "path": "sc2/f_ram10.dat"
+    },
+    "sha256": "88fb3a9ce9e463b9c7569d34a1e40e90f5b239bc24f72572394b61c3f17e1604"
+   },
+   {
+    "name": "raw/ooe/palette_D9C18.bin",
+    "from": "ooe",
+    "get": {
+     "offset": "0xD9C18",
+     "size": 68
+    },
+    "size": 68,
+    "sha256": "b7a62c320da9d7610f6747eb3748fa928585af0da8567f8145ddb7f7a15c4d44"
    }
   ]
  },
  "overlays": [
-  {
-   "id": "chests-normal-purple",
-   "target": "dlc:01/data/stage/stage00_04_set.dat",
-   "build": {
-    "kind": "chest-items",
-    "params": {
-     "style": 5,
-     "expect_chests": 5,
-     "add": [
-      [
-       9,
-       {
-        "item": "b13f8b09-daa8-535d-96e0-7649388a674e"
-       },
-       30
-      ]
-     ]
-    }
-   },
-   "expect_sha256": "449012134dfa4c9c35663fa6e34b6aecfefe1235fe748c234afbcee310e72ef6",
-   "sha256": "f512497ce636853da9772d1fa5222eccebf0754387266c984e7eb8715aacbb17"
-  },
   {
    "id": "chests-normal-boss",
    "target": "dlc:01/data/stage/stage00_04_set.dat",
@@ -446,19 +959,12 @@
         "item": "b13f8b09-daa8-535d-96e0-7649388a674e"
        },
        100
-      ],
-      [
-       9,
-       {
-        "item": "c58f9173-ee07-5a2e-a167-3384b99ca4fb"
-       },
-       50
       ]
      ]
     }
    },
-   "expect_sha256": "f512497ce636853da9772d1fa5222eccebf0754387266c984e7eb8715aacbb17",
-   "sha256": "28eee10fdc07c12ca84a96774f04c24507b975b7daec66d29d694a3d2b4983a6"
+   "expect_sha256": "449012134dfa4c9c35663fa6e34b6aecfefe1235fe748c234afbcee310e72ef6",
+   "sha256": "e4cd025db194d7fe861c2b419eb4f2284b94ad205d7a505cac25c2e52d7964c4"
   },
   {
    "id": "chests-hard-purple",
@@ -497,19 +1003,12 @@
         "item": "b13f8b09-daa8-535d-96e0-7649388a674e"
        },
        100
-      ],
-      [
-       9,
-       {
-        "item": "c58f9173-ee07-5a2e-a167-3384b99ca4fb"
-       },
-       50
       ]
      ]
     }
    },
    "expect_sha256": "66cf7e80701795513a2ccc2529fad909f0a81bfd532727d5471f416e52f0c565",
-   "sha256": "d9c017d0a0e0b8bac18d220865e6860c4aba2acb8b631c3cd864a91f2a91a3b3"
+   "sha256": "ad46c3cb665481e98cffbcfd2c33069d35d8c0c864bbd14f10ed995722eecc52"
   },
   {
    "id": "art-ooe-c_rfx00.col",
@@ -4390,11 +4889,21 @@
        },
        50
       ]
+     ],
+     "remove": [
+      [
+       3,
+       133
+      ],
+      [
+       3,
+       134
+      ]
      ]
     }
    },
    "expect_sha256": "44fada47bcb60d973620cfcebe3c3d05cbc4f657d8fce5254edb03065e3346bd",
-   "sha256": "adec5e32ecec790107fb321a3f16c12ee8fbc2d62c9773579b832565eb965731"
+   "sha256": "f833949ea7dbd4e5b1d3785b3a6ea0c589b2b9ec72126dcdaecb31bab30e53a1"
   },
   {
    "id": "art-c_umx00.col",
@@ -4734,10 +5243,2056 @@
     "output": "p_umx00.opd"
    },
    "sha256": "f3c10819b55273a575cd2a52c2190b61bc3779cbe62d72b4233301cf9977a1bf"
+  },
+  {
+   "id": "chest-arcus-ch1-gold",
+   "target": "data/stage/stage00_00_set.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "expect_chests": 1,
+     "add": [
+      [
+       3,
+       {
+        "item": "c7840d2d-89ac-4b42-89fa-7197bf3989d8"
+       },
+       50
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "ff6220cc3661f786d21bc621656e360326246d188f1a502e2372cb21f626d93b",
+   "sha256": "1d3c4c1b66dd28856f33b28dcbc0c34eb47e1f56a7090544e47e8dbd000e09f0"
+  },
+  {
+   "id": "chest-scutum-ch1-purple",
+   "target": "data/stage/stage00_00_set.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 5,
+     "expect_chests": 2,
+     "add": [
+      [
+       3,
+       {
+        "item": "b77aca21-878b-46b5-8593-488a6c77c681"
+       },
+       50
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "1d3c4c1b66dd28856f33b28dcbc0c34eb47e1f56a7090544e47e8dbd000e09f0",
+   "sha256": "1318de7de1c88a9dec0762479c5dcdf775d49ac8003ce0c9040af75cd42639db"
+  },
+  {
+   "id": "chest-scutum-ch1-hard-green",
+   "target": "data/stage/stage00_00_set_hard.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 1,
+     "expect_chests": 2,
+     "add": [
+      [
+       3,
+       {
+        "item": "b77aca21-878b-46b5-8593-488a6c77c681"
+       },
+       50
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "9b88fd7f68dd96edf226808b02cd7c389696ebee313e31df0d64ba0045578104",
+   "sha256": "2b92b6ac995dd181d6f869cff957ce35ec60d24e3a0c37b35410c2f53a8210ac"
+  },
+  {
+   "id": "chest-ascia-ch2-gold",
+   "target": "data/stage/stage00_01_set.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "expect_chests": 1,
+     "add": [
+      [
+       3,
+       {
+        "item": "319993d1-82b8-4114-90ff-65c449f0be0a"
+       },
+       50
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "f9a47233db275d1c79c0aa992cfdbe40d8191f0dc5f610f190baae2d98ed55d9",
+   "sha256": "041d7221b6b33d677924fc6b6145b2220acbe638b5a174b9a02c3f03fbc3bde0"
+  },
+  {
+   "id": "chest-cubus-ch6-gold",
+   "target": "data/stage/stage00_08_set.dat",
+   "build": {
+    "kind": "chest-items",
+    "params": {
+     "style": 4,
+     "expect_chests": 1,
+     "add": [
+      [
+       9,
+       {
+        "item": "6ac77b74-279c-4c9d-96bc-002f8482296b"
+       },
+       50
+      ]
+     ],
+     "remove": [
+      [
+       3,
+       133
+      ],
+      [
+       3,
+       134
+      ]
+     ]
+    }
+   },
+   "expect_sha256": "ffa88602758203c62fcc2e0b955ec8675d02da4c34357e3f0aa3fd973e1af705",
+   "sha256": "c397f1dfe0c62a85f97b482178dc0bc234de580195dff8986e77cedcb6719a50"
+  },
+  {
+   "id": "art-c_arx00.col",
+   "target": "data/opd/skill/arx/c_arx00.col",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap03": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap03.dat",
+       "texture": "sc2/f_rap03.dat",
+       "palettes": {
+        "at": "0xD944C",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_arx00.opd",
+       "pages": "f_arx00",
+       "col": "c_arx00.col",
+       "to": "file:data/opd/skill/arx/",
+       "pack": "rows",
+       "palettes": [
+        {
+         "src": "rap03",
+         "index": 0,
+         "clear0": true
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap03",
+         "frame": 0,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 1,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 2,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 3,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 4,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 5,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 6,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 7,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 8,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 9,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 10,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 11,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 12,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 13,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 14,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 15,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 16,
+         "flips": false,
+         "trim": true
+        }
+       ]
+      }
+     ]
+    },
+    "output": "c_arx00.col"
+   },
+   "sha256": "203eb1601b00d7fb320e8b70099a06f1b028ee5520ee780f5ca1e73432846d17"
+  },
+  {
+   "id": "art-f_arx00.csr",
+   "target": "data/opd/skill/arx/f_arx00.csr",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap03": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap03.dat",
+       "texture": "sc2/f_rap03.dat",
+       "palettes": {
+        "at": "0xD944C",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_arx00.opd",
+       "pages": "f_arx00",
+       "col": "c_arx00.col",
+       "to": "file:data/opd/skill/arx/",
+       "pack": "rows",
+       "palettes": [
+        {
+         "src": "rap03",
+         "index": 0,
+         "clear0": true
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap03",
+         "frame": 0,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 1,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 2,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 3,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 4,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 5,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 6,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 7,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 8,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 9,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 10,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 11,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 12,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 13,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 14,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 15,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 16,
+         "flips": false,
+         "trim": true
+        }
+       ]
+      }
+     ]
+    },
+    "output": "f_arx00.csr"
+   },
+   "sha256": "8ecf181092a883a3025fd8ea2986547239a8b9ec010ddc1816800e17e5e383f5"
+  },
+  {
+   "id": "art-p_arx00.opd",
+   "target": "data/opd/skill/arx/p_arx00.opd",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap03": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap03.dat",
+       "texture": "sc2/f_rap03.dat",
+       "palettes": {
+        "at": "0xD944C",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_arx00.opd",
+       "pages": "f_arx00",
+       "col": "c_arx00.col",
+       "to": "file:data/opd/skill/arx/",
+       "pack": "rows",
+       "palettes": [
+        {
+         "src": "rap03",
+         "index": 0,
+         "clear0": true
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap03",
+         "frame": 0,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 1,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 2,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 3,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 4,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 5,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 6,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 7,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 8,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 9,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 10,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 11,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 12,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 13,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 14,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 15,
+         "flips": false,
+         "trim": true
+        },
+        {
+         "src": "rap03",
+         "frame": 16,
+         "flips": false,
+         "trim": true
+        }
+       ]
+      }
+     ]
+    },
+    "output": "p_arx00.opd"
+   },
+   "sha256": "93347de60577df37f89e4f1f95c9abe1d3953e37d71aea04e87eadc3abb8f5f3"
+  },
+  {
+   "id": "art-c_asx00.col",
+   "target": "data/opd/skill/asx/c_asx00.col",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap04": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap04.dat",
+       "texture": "sc2/f_rap04.dat",
+       "palettes": {
+        "at": "0xD9470",
+        "size": 36,
+        "skip": 4
+       }
+      },
+      "raw16": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_raw16.dat",
+       "texture": "sc2/f_raw16.dat",
+       "palettes": {
+        "at": "0xDA8A0",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_asx00.opd",
+       "pages": "f_asx00",
+       "col": "c_asx00.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap04"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap04",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap04",
+         "frame": 0
+        },
+        {
+         "src": "rap04",
+         "frame": 1
+        },
+        {
+         "src": "rap04",
+         "frame": 2
+        }
+       ]
+      },
+      {
+       "opd": "p_asx01.opd",
+       "pages": "f_asx01",
+       "col": "c_asx01.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "raw16"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "raw16",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "raw16",
+         "frame": 0
+        },
+        {
+         "src": "raw16",
+         "frame": 1
+        },
+        {
+         "src": "raw16",
+         "frame": 2
+        },
+        {
+         "src": "raw16",
+         "frame": 3
+        }
+       ]
+      }
+     ]
+    },
+    "output": "c_asx00.col"
+   },
+   "sha256": "b473029c457a69d34621e4b91821fffbd0963fce28dc73ccd306f445254822fd"
+  },
+  {
+   "id": "art-f_asx00.csr",
+   "target": "data/opd/skill/asx/f_asx00.csr",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap04": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap04.dat",
+       "texture": "sc2/f_rap04.dat",
+       "palettes": {
+        "at": "0xD9470",
+        "size": 36,
+        "skip": 4
+       }
+      },
+      "raw16": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_raw16.dat",
+       "texture": "sc2/f_raw16.dat",
+       "palettes": {
+        "at": "0xDA8A0",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_asx00.opd",
+       "pages": "f_asx00",
+       "col": "c_asx00.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap04"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap04",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap04",
+         "frame": 0
+        },
+        {
+         "src": "rap04",
+         "frame": 1
+        },
+        {
+         "src": "rap04",
+         "frame": 2
+        }
+       ]
+      },
+      {
+       "opd": "p_asx01.opd",
+       "pages": "f_asx01",
+       "col": "c_asx01.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "raw16"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "raw16",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "raw16",
+         "frame": 0
+        },
+        {
+         "src": "raw16",
+         "frame": 1
+        },
+        {
+         "src": "raw16",
+         "frame": 2
+        },
+        {
+         "src": "raw16",
+         "frame": 3
+        }
+       ]
+      }
+     ]
+    },
+    "output": "f_asx00.csr"
+   },
+   "sha256": "d693d23bc43c5c59036f06d5a9c695e45f62d27e1dabb38a8ad71f7f502e173a"
+  },
+  {
+   "id": "art-p_asx00.opd",
+   "target": "data/opd/skill/asx/p_asx00.opd",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap04": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap04.dat",
+       "texture": "sc2/f_rap04.dat",
+       "palettes": {
+        "at": "0xD9470",
+        "size": 36,
+        "skip": 4
+       }
+      },
+      "raw16": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_raw16.dat",
+       "texture": "sc2/f_raw16.dat",
+       "palettes": {
+        "at": "0xDA8A0",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_asx00.opd",
+       "pages": "f_asx00",
+       "col": "c_asx00.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap04"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap04",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap04",
+         "frame": 0
+        },
+        {
+         "src": "rap04",
+         "frame": 1
+        },
+        {
+         "src": "rap04",
+         "frame": 2
+        }
+       ]
+      },
+      {
+       "opd": "p_asx01.opd",
+       "pages": "f_asx01",
+       "col": "c_asx01.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "raw16"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "raw16",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "raw16",
+         "frame": 0
+        },
+        {
+         "src": "raw16",
+         "frame": 1
+        },
+        {
+         "src": "raw16",
+         "frame": 2
+        },
+        {
+         "src": "raw16",
+         "frame": 3
+        }
+       ]
+      }
+     ]
+    },
+    "output": "p_asx00.opd"
+   },
+   "sha256": "e8c868bceb79f3324f375b44c843737308a45f6d98dabc7560a80786603b12d6"
+  },
+  {
+   "id": "art-c_asx01.col",
+   "target": "data/opd/skill/asx/c_asx01.col",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap04": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap04.dat",
+       "texture": "sc2/f_rap04.dat",
+       "palettes": {
+        "at": "0xD9470",
+        "size": 36,
+        "skip": 4
+       }
+      },
+      "raw16": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_raw16.dat",
+       "texture": "sc2/f_raw16.dat",
+       "palettes": {
+        "at": "0xDA8A0",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_asx00.opd",
+       "pages": "f_asx00",
+       "col": "c_asx00.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap04"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap04",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap04",
+         "frame": 0
+        },
+        {
+         "src": "rap04",
+         "frame": 1
+        },
+        {
+         "src": "rap04",
+         "frame": 2
+        }
+       ]
+      },
+      {
+       "opd": "p_asx01.opd",
+       "pages": "f_asx01",
+       "col": "c_asx01.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "raw16"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "raw16",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "raw16",
+         "frame": 0
+        },
+        {
+         "src": "raw16",
+         "frame": 1
+        },
+        {
+         "src": "raw16",
+         "frame": 2
+        },
+        {
+         "src": "raw16",
+         "frame": 3
+        }
+       ]
+      }
+     ]
+    },
+    "output": "c_asx01.col"
+   },
+   "sha256": "25bb8090d399bdcb0f730fb62859a1493152a97172369a9356acdb0ab2eda12d"
+  },
+  {
+   "id": "art-f_asx01.csr",
+   "target": "data/opd/skill/asx/f_asx01.csr",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap04": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap04.dat",
+       "texture": "sc2/f_rap04.dat",
+       "palettes": {
+        "at": "0xD9470",
+        "size": 36,
+        "skip": 4
+       }
+      },
+      "raw16": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_raw16.dat",
+       "texture": "sc2/f_raw16.dat",
+       "palettes": {
+        "at": "0xDA8A0",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_asx00.opd",
+       "pages": "f_asx00",
+       "col": "c_asx00.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap04"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap04",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap04",
+         "frame": 0
+        },
+        {
+         "src": "rap04",
+         "frame": 1
+        },
+        {
+         "src": "rap04",
+         "frame": 2
+        }
+       ]
+      },
+      {
+       "opd": "p_asx01.opd",
+       "pages": "f_asx01",
+       "col": "c_asx01.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "raw16"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "raw16",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "raw16",
+         "frame": 0
+        },
+        {
+         "src": "raw16",
+         "frame": 1
+        },
+        {
+         "src": "raw16",
+         "frame": 2
+        },
+        {
+         "src": "raw16",
+         "frame": 3
+        }
+       ]
+      }
+     ]
+    },
+    "output": "f_asx01.csr"
+   },
+   "sha256": "0c377a46d6b4aa43ea883dd6b524b088a97ecb4e1d5294ced670e0c63af3d618"
+  },
+  {
+   "id": "art-p_asx01.opd",
+   "target": "data/opd/skill/asx/p_asx01.opd",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap04": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap04.dat",
+       "texture": "sc2/f_rap04.dat",
+       "palettes": {
+        "at": "0xD9470",
+        "size": 36,
+        "skip": 4
+       }
+      },
+      "raw16": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_raw16.dat",
+       "texture": "sc2/f_raw16.dat",
+       "palettes": {
+        "at": "0xDA8A0",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_asx00.opd",
+       "pages": "f_asx00",
+       "col": "c_asx00.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap04"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap04",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap04",
+         "frame": 0
+        },
+        {
+         "src": "rap04",
+         "frame": 1
+        },
+        {
+         "src": "rap04",
+         "frame": 2
+        }
+       ]
+      },
+      {
+       "opd": "p_asx01.opd",
+       "pages": "f_asx01",
+       "col": "c_asx01.col",
+       "to": "file:data/opd/skill/asx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "raw16"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "raw16",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "raw16",
+         "frame": 0
+        },
+        {
+         "src": "raw16",
+         "frame": 1
+        },
+        {
+         "src": "raw16",
+         "frame": 2
+        },
+        {
+         "src": "raw16",
+         "frame": 3
+        }
+       ]
+      }
+     ]
+    },
+    "output": "p_asx01.opd"
+   },
+   "sha256": "2b4ddd16dc4e5da6cf0d2ce302b0a9cf693b25eb5c22342c0277c574755880a2"
+  },
+  {
+   "id": "art-c_scx00.col",
+   "target": "data/opd/skill/scx/c_scx00.col",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap09": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap09.dat",
+       "texture": "sc2/f_rap09.dat",
+       "palettes": {
+        "at": "0xD9524",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_scx00.opd",
+       "pages": "f_scx00",
+       "col": "c_scx00.col",
+       "to": "file:data/opd/skill/scx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap09"
+         },
+         {
+          "src": "rap09",
+          "mirror": true
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap09",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap09",
+         "frame": 0
+        },
+        {
+         "src": "rap09",
+         "frame": 1
+        },
+        {
+         "src": "rap09",
+         "frame": 2
+        }
+       ]
+      }
+     ]
+    },
+    "output": "c_scx00.col"
+   },
+   "sha256": "c0c19d0ef278d941a1010563ca33f4316581f6c1b94a15a0010bb21ccb36ffdd"
+  },
+  {
+   "id": "art-f_scx00.csr",
+   "target": "data/opd/skill/scx/f_scx00.csr",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap09": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap09.dat",
+       "texture": "sc2/f_rap09.dat",
+       "palettes": {
+        "at": "0xD9524",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_scx00.opd",
+       "pages": "f_scx00",
+       "col": "c_scx00.col",
+       "to": "file:data/opd/skill/scx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap09"
+         },
+         {
+          "src": "rap09",
+          "mirror": true
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap09",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap09",
+         "frame": 0
+        },
+        {
+         "src": "rap09",
+         "frame": 1
+        },
+        {
+         "src": "rap09",
+         "frame": 2
+        }
+       ]
+      }
+     ]
+    },
+    "output": "f_scx00.csr"
+   },
+   "sha256": "7659e0330dcc99800f01762c651b937865a0102583705c0512ff7c79cca9be8c"
+  },
+  {
+   "id": "art-f_scx00_1.csr",
+   "target": "data/opd/skill/scx/f_scx00_1.csr",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap09": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap09.dat",
+       "texture": "sc2/f_rap09.dat",
+       "palettes": {
+        "at": "0xD9524",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_scx00.opd",
+       "pages": "f_scx00",
+       "col": "c_scx00.col",
+       "to": "file:data/opd/skill/scx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap09"
+         },
+         {
+          "src": "rap09",
+          "mirror": true
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap09",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap09",
+         "frame": 0
+        },
+        {
+         "src": "rap09",
+         "frame": 1
+        },
+        {
+         "src": "rap09",
+         "frame": 2
+        }
+       ]
+      }
+     ]
+    },
+    "output": "f_scx00_1.csr"
+   },
+   "sha256": "283739acbb57122c4cc95739ffc40211b0dfd7d6363b9f561732a6c690044733"
+  },
+  {
+   "id": "art-p_scx00.opd",
+   "target": "data/opd/skill/scx/p_scx00.opd",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "rap09": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_rap09.dat",
+       "texture": "sc2/f_rap09.dat",
+       "palettes": {
+        "at": "0xD9524",
+        "size": 36,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_scx00.opd",
+       "pages": "f_scx00",
+       "col": "c_scx00.col",
+       "to": "file:data/opd/skill/scx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "rap09"
+         },
+         {
+          "src": "rap09",
+          "mirror": true
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "rap09",
+         "index": 0
+        }
+       ],
+       "frames": [
+        {
+         "src": "rap09",
+         "frame": 0
+        },
+        {
+         "src": "rap09",
+         "frame": 1
+        },
+        {
+         "src": "rap09",
+         "frame": 2
+        }
+       ]
+      }
+     ]
+    },
+    "output": "p_scx00.opd"
+   },
+   "sha256": "272565efcd26e120a3d9dabbc7956d9c26258edb622062f62f2b5dc879335b5c"
+  },
+  {
+   "id": "art-c_cbx00.col",
+   "target": "data/opd/skill/cbx/c_cbx00.col",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "ram10": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_ram10.dat",
+       "texture": "sc2/f_ram10.dat",
+       "palettes": {
+        "at": "0xD9C18",
+        "size": 68,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_cbx00.opd",
+       "pages": "f_cbx00",
+       "col": "c_cbx00.col",
+       "to": "file:data/opd/skill/cbx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "ram10"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "ram10",
+         "index": 0
+        },
+        {
+         "src": "ram10",
+         "index": 1
+        }
+       ],
+       "frames": [
+        {
+         "src": "ram10",
+         "frame": 0
+        },
+        {
+         "src": "ram10",
+         "frame": 1
+        },
+        {
+         "src": "ram10",
+         "frame": 2
+        },
+        {
+         "src": "ram10",
+         "frame": 3
+        },
+        {
+         "src": "ram10",
+         "frame": 4
+        },
+        {
+         "src": "ram10",
+         "frame": 5
+        },
+        {
+         "src": "ram10",
+         "frame": 6
+        },
+        {
+         "src": "ram10",
+         "frame": 7
+        },
+        {
+         "src": "ram10",
+         "frame": 8
+        },
+        {
+         "src": "ram10",
+         "frame": 9
+        },
+        {
+         "src": "ram10",
+         "frame": 10
+        },
+        {
+         "src": "ram10",
+         "frame": 11
+        },
+        {
+         "src": "ram10",
+         "frame": 12
+        },
+        {
+         "src": "ram10",
+         "frame": 13
+        },
+        {
+         "src": "ram10",
+         "frame": 14
+        },
+        {
+         "src": "ram10",
+         "frame": 15
+        },
+        {
+         "src": "ram10",
+         "frame": 16
+        },
+        {
+         "src": "ram10",
+         "frame": 17
+        },
+        {
+         "src": "ram10",
+         "frame": 18
+        },
+        {
+         "src": "ram10",
+         "frame": 19
+        },
+        {
+         "src": "ram10",
+         "frame": 20
+        }
+       ]
+      }
+     ]
+    },
+    "output": "c_cbx00.col"
+   },
+   "sha256": "87d222534e549d32051ad088053f5a10591ac9815140f56a7bb18fc1aa036d24"
+  },
+  {
+   "id": "art-f_cbx00.csr",
+   "target": "data/opd/skill/cbx/f_cbx00.csr",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "ram10": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_ram10.dat",
+       "texture": "sc2/f_ram10.dat",
+       "palettes": {
+        "at": "0xD9C18",
+        "size": 68,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_cbx00.opd",
+       "pages": "f_cbx00",
+       "col": "c_cbx00.col",
+       "to": "file:data/opd/skill/cbx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "ram10"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "ram10",
+         "index": 0
+        },
+        {
+         "src": "ram10",
+         "index": 1
+        }
+       ],
+       "frames": [
+        {
+         "src": "ram10",
+         "frame": 0
+        },
+        {
+         "src": "ram10",
+         "frame": 1
+        },
+        {
+         "src": "ram10",
+         "frame": 2
+        },
+        {
+         "src": "ram10",
+         "frame": 3
+        },
+        {
+         "src": "ram10",
+         "frame": 4
+        },
+        {
+         "src": "ram10",
+         "frame": 5
+        },
+        {
+         "src": "ram10",
+         "frame": 6
+        },
+        {
+         "src": "ram10",
+         "frame": 7
+        },
+        {
+         "src": "ram10",
+         "frame": 8
+        },
+        {
+         "src": "ram10",
+         "frame": 9
+        },
+        {
+         "src": "ram10",
+         "frame": 10
+        },
+        {
+         "src": "ram10",
+         "frame": 11
+        },
+        {
+         "src": "ram10",
+         "frame": 12
+        },
+        {
+         "src": "ram10",
+         "frame": 13
+        },
+        {
+         "src": "ram10",
+         "frame": 14
+        },
+        {
+         "src": "ram10",
+         "frame": 15
+        },
+        {
+         "src": "ram10",
+         "frame": 16
+        },
+        {
+         "src": "ram10",
+         "frame": 17
+        },
+        {
+         "src": "ram10",
+         "frame": 18
+        },
+        {
+         "src": "ram10",
+         "frame": 19
+        },
+        {
+         "src": "ram10",
+         "frame": 20
+        }
+       ]
+      }
+     ]
+    },
+    "output": "f_cbx00.csr"
+   },
+   "sha256": "e65c98c84ce5b71f04ec0bc50072e678a49e8c91615c22a2275866c35521a599"
+  },
+  {
+   "id": "art-p_cbx00.opd",
+   "target": "data/opd/skill/cbx/p_cbx00.opd",
+   "new": true,
+   "build": {
+    "kind": "rom-sprite",
+    "params": {
+     "rom": "YR9E",
+     "sources": {
+      "ram10": {
+       "format": "ooe-sprite",
+       "sprite": "so/p_ram10.dat",
+       "texture": "sc2/f_ram10.dat",
+       "palettes": {
+        "at": "0xD9C18",
+        "size": 68,
+        "skip": 4
+       }
+      }
+     },
+     "template": {
+      "opd": "opd/skill/ram/p_ram0a.opd",
+      "csr": "opd/skill/ram/f_ram0a.csr",
+      "col": "opd/skill/ram/c_ram0a.col"
+     },
+     "sprites": [
+      {
+       "opd": "p_cbx00.opd",
+       "pages": "f_cbx00",
+       "col": "c_cbx00.col",
+       "to": "file:data/opd/skill/cbx/",
+       "pack": {
+        "pages": [
+         {
+          "src": "ram10"
+         }
+        ]
+       },
+       "palettes": [
+        {
+         "src": "ram10",
+         "index": 0
+        },
+        {
+         "src": "ram10",
+         "index": 1
+        }
+       ],
+       "frames": [
+        {
+         "src": "ram10",
+         "frame": 0
+        },
+        {
+         "src": "ram10",
+         "frame": 1
+        },
+        {
+         "src": "ram10",
+         "frame": 2
+        },
+        {
+         "src": "ram10",
+         "frame": 3
+        },
+        {
+         "src": "ram10",
+         "frame": 4
+        },
+        {
+         "src": "ram10",
+         "frame": 5
+        },
+        {
+         "src": "ram10",
+         "frame": 6
+        },
+        {
+         "src": "ram10",
+         "frame": 7
+        },
+        {
+         "src": "ram10",
+         "frame": 8
+        },
+        {
+         "src": "ram10",
+         "frame": 9
+        },
+        {
+         "src": "ram10",
+         "frame": 10
+        },
+        {
+         "src": "ram10",
+         "frame": 11
+        },
+        {
+         "src": "ram10",
+         "frame": 12
+        },
+        {
+         "src": "ram10",
+         "frame": 13
+        },
+        {
+         "src": "ram10",
+         "frame": 14
+        },
+        {
+         "src": "ram10",
+         "frame": 15
+        },
+        {
+         "src": "ram10",
+         "frame": 16
+        },
+        {
+         "src": "ram10",
+         "frame": 17
+        },
+        {
+         "src": "ram10",
+         "frame": 18
+        },
+        {
+         "src": "ram10",
+         "frame": 19
+        },
+        {
+         "src": "ram10",
+         "frame": 20
+        }
+       ]
+      }
+     ]
+    },
+    "output": "p_cbx00.opd"
+   },
+   "sha256": "8e56e7fbb8b4389cfc4629cebfe8dfd8a60cea0946ff08edb928e828d86a7301"
   }
  ],
  "features": [],
- "groups": [],
+ "groups": [
+  {
+   "id": "shanoa-weapon-glyphs",
+   "when": "early",
+   "families": [
+    "wrexxial"
+   ],
+   "writes": [
+    {
+     "id": "w83251310",
+     "what": "Shanoa: weapons up to 163 are glyph-shot weapons (was 138)",
+     "expect": "8A",
+     "write": "A3",
+     "target": {
+      "kind": "host-module-func",
+      "module": "dllShanoa.dll",
+      "guest_func": "0x83251310",
+      "aob": "3D8A0000000F94813E0100000F86",
+      "occurrence": 1,
+      "of": 1,
+      "offset": 1,
+      "rva": {
+       "wrexxial-v0.6.0-2d977c2": "0xAF0F",
+       "wrexxial-v0.6.0": "0xAF0F"
+      }
+     }
+    },
+    {
+     "id": "w832513a8",
+     "what": "Shanoa: motion 30/31 for weapons up to 163 (was 138)",
+     "expect": "8A",
+     "write": "A3",
+     "target": {
+      "kind": "host-module-func",
+      "module": "dllShanoa.dll",
+      "guest_func": "0x832513A8",
+      "aob": "81FA8A0000000F94813E0100000F97",
+      "occurrence": 1,
+      "of": 1,
+      "offset": 2,
+      "rva": {
+       "wrexxial-v0.6.0-2d977c2": "0xB0C3",
+       "wrexxial-v0.6.0": "0xB0C3"
+      }
+     }
+    },
+    {
+     "id": "w83251680",
+     "what": "Shanoa: attack state 1, weapons up to 163 (was 138)",
+     "expect": "8A",
+     "write": "A3",
+     "target": {
+      "kind": "host-module-func",
+      "module": "dllShanoa.dll",
+      "guest_func": "0x83251680",
+      "aob": "3D8A0000000F87F0010000",
+      "occurrence": 1,
+      "of": 1,
+      "offset": 1,
+      "rva": {
+       "wrexxial-v0.6.0-2d977c2": "0xC977",
+       "wrexxial-v0.6.0": "0xC977"
+      }
+     }
+    },
+    {
+     "id": "w832518d8",
+     "what": "Shanoa: attack state 2, weapons up to 163 (was 138)",
+     "expect": "8A",
+     "write": "A3",
+     "target": {
+      "kind": "host-module-func",
+      "module": "dllShanoa.dll",
+      "guest_func": "0x832518D8",
+      "aob": "3D8A0000000F87F0010000",
+      "occurrence": 1,
+      "of": 1,
+      "offset": 1,
+      "rva": {
+       "wrexxial-v0.6.0-2d977c2": "0xDA43",
+       "wrexxial-v0.6.0": "0xDA43"
+      }
+     }
+    },
+    {
+     "id": "w83251ba0",
+     "what": "Shanoa: attack state 3, weapons up to 163 (was 138)",
+     "expect": "8A",
+     "write": "A3",
+     "target": {
+      "kind": "host-module-func",
+      "module": "dllShanoa.dll",
+      "guest_func": "0x83251BA0",
+      "aob": "3D8A0000000F87F0010000",
+      "occurrence": 1,
+      "of": 1,
+      "offset": 1,
+      "rva": {
+       "wrexxial-v0.6.0-2d977c2": "0xE76C",
+       "wrexxial-v0.6.0": "0xE76C"
+      }
+     }
+    }
+   ]
+  }
+ ],
  "behaviour": {
   "api": 1,
   "families": [
@@ -4770,6 +7325,18 @@
    },
    "umbra": {
     "item": "b2f37301-3306-4e2a-b51e-333585b78046"
+   },
+   "arcus": {
+    "item": "c7840d2d-89ac-4b42-89fa-7197bf3989d8"
+   },
+   "ascia": {
+    "item": "319993d1-82b8-4114-90ff-65c449f0be0a"
+   },
+   "scutum": {
+    "item": "b77aca21-878b-46b5-8593-488a6c77c681"
+   },
+   "cubus": {
+    "item": "6ac77b74-279c-4c9d-96bc-002f8482296b"
    }
   }
  },
