@@ -1,0 +1,1015 @@
+{
+ "format": "hodmod",
+ "format_version": 1,
+ "id": "cotm-enemies",
+ "version": 5,
+ "title": "CotM enemies (Circle of the Moon)",
+ "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Circle of the Moon's Poison Worm, Cerberus (a boss) and Skeleton Bomber as enemies a level can place, their Soma souls and Charlotte's Lightning Orb. Their sprites and sounds are made on your machine from your own CotM USA ROM and the official DLC 02 and 04; they run as behaviour scripts in the HoD proxy (no compiled code). Needs the official DLC 02 and 04.",
+ "author": "Dana (danacrysalis), ported by HoD Map Editor",
+ "made_with": {
+  "tool": "cotm_enemies_v5.py (update)",
+  "version": "5"
+ },
+ "online": "safe",
+ "backup": [
+  "saves"
+ ],
+ "warning": "Saves that hold its souls or the Lightning Orb may not load right once this mod is off. Your saves are backed up each time you turn it on.",
+ "needs": [
+  "packages",
+  "resources",
+  "cotm-convert",
+  "behaviour",
+  "item-slots"
+ ],
+ "touches": [
+  "soul-index-116-118",
+  "spell-index-26",
+  "shot-id-0x4050",
+  "shot-id-0x4068",
+  "shot-id-0x4007"
+ ],
+ "builds": [
+  {
+   "name": "wrexxial-v0.6.0-2d977c2",
+   "family": "wrexxial",
+   "tested": false
+  },
+  {
+   "name": "wrexxial-v0.6.0",
+   "family": "wrexxial",
+   "tested": false
+  }
+ ],
+ "resources": {
+  "sources": [
+   {
+    "id": "cotm",
+    "label": "Castlevania: Circle of the Moon (USA) ROM",
+    "kind": "gba-rom",
+    "required": true,
+    "hint": "Your own USA ROM (.gba, or a .zip holding it). Other regions are not supported.",
+    "accept": [
+     {
+      "id": "usa",
+      "label": "USA (AAME)",
+      "game_code": "AAME",
+      "sha256": "ad9fabaf4398e0f4a2a095bacddc6c0dc7e139903b41e088ca3590c44b684da0"
+     }
+    ]
+   }
+  ],
+  "files": [
+   {
+    "name": "raw/cotm/rom.gba",
+    "from": "cotm",
+    "get": {
+     "offset": 0,
+     "size": 8388608
+    },
+    "sha256": "ad9fabaf4398e0f4a2a095bacddc6c0dc7e139903b41e088ca3590c44b684da0",
+    "size": 8388608
+   }
+  ]
+ },
+ "packages": [
+  {
+   "id": "cotm-kit",
+   "title": "CotM enemies",
+   "built_package": 10,
+   "max_package": 63,
+   "make": {
+    "data/enemy/DLL_PWorm/": {
+     "kind": "cotm-worm-art",
+     "params": {}
+    },
+    "data/enemy/DLL_Cerbs/": {
+     "kind": "cotm-cerberus-art",
+     "params": {}
+    },
+    "data/enemy/DLL_SBomb/": {
+     "kind": "cotm-bomber-art",
+     "params": {}
+    },
+    "dll/shot/dllshotPWorm.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotRegionHuman",
+      "name": "dllshotPWorm",
+      "slot": "0x87700000",
+      "what": "small worms (M2)",
+      "strings": {
+       "sprite": "data/enemy/DLL_PWorm/p_PWormw.opd"
+      },
+      "set": {
+       "shot_id": 16464,
+       "attack": 16458
+      }
+     }
+    },
+    "dll/shot/dllshotSoulPWorm.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotSoulFCzombi",
+      "name": "dllshotSoulPWorm",
+      "slot": "0x87800000",
+      "what": "Poison Worm soul (M3)",
+      "strings": {
+       "common_sprite": "data/enemy/DLL_PWorm/p_PWormc.opd",
+       "sprite": "data/enemy/DLL_PWorm/p_PWorms.opd"
+      },
+      "set": {
+       "soul_id": 116,
+       "attack": 8258
+      }
+     }
+    },
+    "dll/shot/dllshotCerbs.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotRegionHuman",
+      "name": "dllshotCerbs",
+      "slot": "0x87A00000",
+      "what": "Cerberus's beam, orbs and bolts (M5)",
+      "strings": {
+       "sprite": "data/enemy/DLL_Cerbs/p_Cerbss.opd"
+      },
+      "set": {
+       "shot_id": 16488
+      }
+     }
+    },
+    "dll/shot/dllshotSoulCerbs.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotSoulFCzombi",
+      "name": "dllshotSoulCerbs",
+      "slot": "0x87B00000",
+      "what": "Cerberus soul (M6)",
+      "strings": {
+       "common_sprite": "data/enemy/DLL_Cerbs/p_Cerbsc.opd",
+       "sprite": "data/enemy/DLL_Cerbs/p_Cerbss.opd"
+      },
+      "set": {
+       "soul_id": 117,
+       "attack": 1026
+      }
+     }
+    },
+    "dll/shot/dllshotLearnCerbs.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotSoulFCzombi",
+      "name": "dllshotLearnCerbs",
+      "slot": "0x87C00000",
+      "what": "Lightning Orb spell (M7)",
+      "strings": {
+       "common_sprite": "data/enemy/DLL_Cerbs/p_Cerbsc.opd",
+       "sprite": "data/enemy/DLL_Cerbs/p_Cerbss.opd"
+      },
+      "set": {
+       "category": 8,
+       "soul_id": 26,
+       "attack": 1026
+      }
+     }
+    },
+    "dll/shot/dllshotSBomb.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotRegionHuman",
+      "name": "dllshotSBomb",
+      "slot": "0x87E00000",
+      "what": "Skeleton Bomber's bombs (M9)",
+      "strings": {
+       "sprite": "data/enemy/DLL_SBomb/p_SBombs.opd"
+      },
+      "set": {
+       "shot_id": 16391
+      }
+     }
+    },
+    "dll/shot/dllshotSoulSBomb.dll": {
+     "kind": "module-clone",
+     "params": {
+      "template": "dllshotSoulFCzombi",
+      "name": "dllshotSoulSBomb",
+      "slot": "0x87F00000",
+      "what": "Skeleton Bomber soul (M10)",
+      "strings": {
+       "common_sprite": "data/enemy/DLL_SBomb/p_SBombc.opd",
+       "sprite": "data/enemy/DLL_SBomb/p_SBombs.opd"
+      },
+      "set": {
+       "soul_id": 118,
+       "attack": 258
+      }
+     }
+    }
+   },
+   "uuid": "1c891267-210f-52c5-9936-4ab1a41ba2f3"
+  }
+ ],
+ "items": [
+  {
+   "type": 6,
+   "index": 116,
+   "name": {
+    "de": "Poison Worm",
+    "en": "Poison Worm",
+    "es": "Poison Worm",
+    "fr": "Poison Worm",
+    "it": "Poison Worm",
+    "ja": "Poison Worm"
+   }
+  },
+  {
+   "type": 6,
+   "index": 117,
+   "name": {
+    "de": "Zerberus",
+    "en": "Cerberus",
+    "es": "Cerbero",
+    "fr": "Cerbère",
+    "it": "Cerbero",
+    "ja": "ケルベロス"
+   }
+  },
+  {
+   "type": 6,
+   "index": 118,
+   "name": {
+    "de": "Skelettbomber",
+    "en": "Skeleton Bomber",
+    "es": "Esqueleto bombardero",
+    "fr": "Squelette bombardier",
+    "it": "Scheletro bombarolo",
+    "ja": "スケルトンボマー"
+   }
+  },
+  {
+   "type": 8,
+   "index": 26,
+   "name": {
+    "de": "Blitzkugel",
+    "en": "Lightning Orb",
+    "es": "Orbe de rayos",
+    "fr": "Orbe de foudre",
+    "it": "Sfera fulminante",
+    "ja": "ライトニングオーブ"
+   }
+  }
+ ],
+ "enemy_kit": {
+  "package": "cotm-kit",
+  "recipes": [
+   {
+    "kind": "cotm-worm-art",
+    "params": {}
+   },
+   {
+    "kind": "cotm-cerberus-art",
+    "params": {}
+   },
+   {
+    "kind": "cotm-bomber-art",
+    "params": {}
+   },
+   {
+    "kind": "cotm-voice-banks",
+    "params": {}
+   },
+   {
+    "kind": "module-clone",
+    "params": {
+     "template": "DLL_FCbat",
+     "name": "DLL_PWorm",
+     "slot": "0x87600000",
+     "what": "Poison Worm (M1)",
+     "strings": {
+      "common_sprite": "data/enemy/{name}/p_PWormc.opd",
+      "sprite": "data/enemy/{name}/p_PWorm.opd",
+      "module_name": "{name}"
+     }
+    }
+   },
+   {
+    "kind": "module-clone",
+    "params": {
+     "template": "DLL_Region",
+     "name": "DLL_Cerbs",
+     "slot": "0x87900000",
+     "what": "Cerberus (M4)",
+     "strings": {
+      "pdb_path": "VX_ENEMY_CERBERUS",
+      "sprite": "data/enemy/{name}/p_Cerbs.opd",
+      "module_name": "{name}"
+     }
+    }
+   },
+   {
+    "kind": "module-clone",
+    "params": {
+     "template": "DLL_FCbat",
+     "name": "DLL_SBomb",
+     "slot": "0x87D00000",
+     "what": "Skeleton Bomber (M8)",
+     "strings": {
+      "common_sprite": "data/enemy/{name}/p_SBombc.opd",
+      "sprite": "data/enemy/{name}/p_SBomb.opd",
+      "module_name": "{name}"
+     }
+    }
+   }
+  ],
+  "enemies": {
+   "DLL_PWorm": {
+    "title": "Poison Worm",
+    "boss": false,
+    "template": "DLL_FCbat",
+    "voice": null,
+    "desc": "A writhing mass of worms that\ndrops poisonous young below.",
+    "stats": {
+     "hp": 22,
+     "attack": 4,
+     "defense": 0,
+     "points": 100,
+     "common": 0,
+     "rare": 0,
+     "common_chance": 0,
+     "rare_chance": 0,
+     "soul": 393332,
+     "soul_chance": 40,
+     "resist": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0,
+      0
+     ]
+    },
+    "kit_shots": [
+     "dllshotPWorm"
+    ],
+    "slot": "0x87600000"
+   },
+   "DLL_Cerbs": {
+    "title": "Cerberus",
+    "boss": true,
+    "template": "DLL_Region",
+    "voice": "ENEMY_CERBERUS",
+    "desc": "The hound of the underworld.\nIts laser sweeps the room.",
+    "stats": {
+     "hp": 1200,
+     "attack": 20,
+     "defense": 0,
+     "points": 3000,
+     "common": 0,
+     "rare": 0,
+     "common_chance": 0,
+     "rare_chance": 0,
+     "soul": 393333,
+     "soul_chance": 0,
+     "resist": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "kit_shots": [
+     "dllshotCerbs",
+     "dllshotLearnCerbs"
+    ],
+    "slot": "0x87900000"
+   },
+   "DLL_SBomb": {
+    "title": "Skeleton Bomber",
+    "boss": false,
+    "template": "DLL_FCbat",
+    "voice": "ENEMY_SBOMBER",
+    "desc": "A skeleton that throws bombs\nthat burst on impact.",
+    "stats": {
+     "hp": 4,
+     "attack": 5,
+     "defense": 0,
+     "points": 50,
+     "common": 0,
+     "rare": 0,
+     "common_chance": 0,
+     "rare_chance": 0,
+     "soul": 393334,
+     "soul_chance": 40,
+     "resist": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "kit_shots": [
+     "dllshotSBomb"
+    ],
+    "slot": "0x87D00000"
+   }
+  },
+  "shots": {
+   "dllshotPWorm": "0x87700000",
+   "dllshotSoulPWorm": "0x87800000",
+   "dllshotCerbs": "0x87A00000",
+   "dllshotSoulCerbs": "0x87B00000",
+   "dllshotLearnCerbs": "0x87C00000",
+   "dllshotSBomb": "0x87E00000",
+   "dllshotSoulSBomb": "0x87F00000"
+  },
+  "items": [
+   {
+    "type": 6,
+    "index": 116,
+    "name": {
+     "de": "Poison Worm",
+     "en": "Poison Worm",
+     "es": "Poison Worm",
+     "fr": "Poison Worm",
+     "it": "Poison Worm",
+     "ja": "Poison Worm"
+    }
+   },
+   {
+    "type": 6,
+    "index": 117,
+    "name": {
+     "de": "Zerberus",
+     "en": "Cerberus",
+     "es": "Cerbero",
+     "fr": "Cerbère",
+     "it": "Cerbero",
+     "ja": "ケルベロス"
+    }
+   },
+   {
+    "type": 6,
+    "index": 118,
+    "name": {
+     "de": "Skelettbomber",
+     "en": "Skeleton Bomber",
+     "es": "Esqueleto bombardero",
+     "fr": "Squelette bombardier",
+     "it": "Scheletro bombarolo",
+     "ja": "スケルトンボマー"
+    }
+   },
+   {
+    "type": 8,
+    "index": 26,
+    "name": {
+     "de": "Blitzkugel",
+     "en": "Lightning Orb",
+     "es": "Orbe de rayos",
+     "fr": "Orbe de foudre",
+     "it": "Sfera fulminante",
+     "ja": "ライトニングオーブ"
+    }
+   }
+  ],
+  "templates": [
+   2,
+   4
+  ]
+ },
+ "groups": [],
+ "item_slots": [
+  {
+   "id": "poison-worm",
+   "kind": "soul",
+   "tested_index": 116,
+   "from": "dlc:04/data/item/soulset_dlc04.dat",
+   "from_sha256": "c51ef05a264bc4544d230cfe6c6b3a2d4174758691e4d4ff6c6d664aa56bd740",
+   "row": 13,
+   "check": [
+    [
+     4,
+     "u32",
+     13
+    ],
+    [
+     8,
+     "u32",
+     13
+    ],
+    [
+     16,
+     "u16",
+     1
+    ],
+    [
+     18,
+     "u16",
+     26
+    ],
+    [
+     20,
+     "u16",
+     100
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     1
+    ],
+    [
+     16,
+     "u16",
+     1
+    ],
+    [
+     18,
+     "u16",
+     26
+    ],
+    [
+     20,
+     "u16",
+     100
+    ],
+    [
+     46,
+     "u16",
+     8
+    ],
+    [
+     52,
+     "u16",
+     21
+    ],
+    [
+     58,
+     "u16",
+     0
+    ]
+   ],
+   "text": {
+    "de": [
+     "Poison Worm",
+     "Throws small poison worms that\ncrawl along the floor."
+    ],
+    "en": [
+     "Poison Worm",
+     "Throws small poison worms that\ncrawl along the floor."
+    ],
+    "es": [
+     "Poison Worm",
+     "Throws small poison worms that\ncrawl along the floor."
+    ],
+    "fr": [
+     "Poison Worm",
+     "Throws small poison worms that\ncrawl along the floor."
+    ],
+    "it": [
+     "Poison Worm",
+     "Throws small poison worms that\ncrawl along the floor."
+    ],
+    "ja": [
+     "Poison Worm",
+     "Throws small poison worms that\ncrawl along the floor."
+    ]
+   },
+   "uuid": "56e4d462-09ea-464a-9569-eab72e96087d"
+  },
+  {
+   "id": "cerberus",
+   "kind": "soul",
+   "tested_index": 117,
+   "from": "dlc:04/data/item/soulset_dlc04.dat",
+   "from_sha256": "c51ef05a264bc4544d230cfe6c6b3a2d4174758691e4d4ff6c6d664aa56bd740",
+   "row": 13,
+   "check": [
+    [
+     4,
+     "u32",
+     13
+    ],
+    [
+     8,
+     "u32",
+     13
+    ],
+    [
+     16,
+     "u16",
+     1
+    ],
+    [
+     18,
+     "u16",
+     26
+    ],
+    [
+     20,
+     "u16",
+     100
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     1
+    ],
+    [
+     16,
+     "u16",
+     1
+    ],
+    [
+     18,
+     "u16",
+     26
+    ],
+    [
+     20,
+     "u16",
+     40
+    ],
+    [
+     46,
+     "u16",
+     24
+    ],
+    [
+     52,
+     "u16",
+     21
+    ],
+    [
+     22,
+     "u16",
+     32
+    ]
+   ],
+   "text": {
+    "de": [
+     "Zerberus",
+     "Ruft eine Blitzkugel, die von oben\ndurchdringende Blitze regnen lässt."
+    ],
+    "en": [
+     "Cerberus",
+     "Calls a lightning orb that rains\npiercing bolts from above."
+    ],
+    "es": [
+     "Cerbero",
+     "Invoca un orbe que hace llover\nrayos perforantes desde arriba."
+    ],
+    "fr": [
+     "Cerbère",
+     "Invoque un orbe qui fait pleuvoir\ndes éclairs perçants."
+    ],
+    "it": [
+     "Cerbero",
+     "Evoca una sfera che fa piovere\nfulmini perforanti dall'alto."
+    ],
+    "ja": [
+     "ケルベロス",
+     "カミナリのたまを よびだし\nうえから いなずまを ふらせる"
+    ]
+   },
+   "uuid": "571608db-43c0-4d94-b799-21541ca4db15"
+  },
+  {
+   "id": "skeleton-bomber",
+   "kind": "soul",
+   "tested_index": 118,
+   "from": "dlc:04/data/item/soulset_dlc04.dat",
+   "from_sha256": "c51ef05a264bc4544d230cfe6c6b3a2d4174758691e4d4ff6c6d664aa56bd740",
+   "row": 13,
+   "check": [
+    [
+     4,
+     "u32",
+     13
+    ],
+    [
+     8,
+     "u32",
+     13
+    ],
+    [
+     16,
+     "u16",
+     1
+    ],
+    [
+     18,
+     "u16",
+     26
+    ],
+    [
+     20,
+     "u16",
+     100
+    ]
+   ],
+   "set": [
+    [
+     12,
+     "u32",
+     1
+    ],
+    [
+     16,
+     "u16",
+     1
+    ],
+    [
+     18,
+     "u16",
+     26
+    ],
+    [
+     20,
+     "u16",
+     90
+    ],
+    [
+     46,
+     "u16",
+     12
+    ],
+    [
+     52,
+     "u16",
+     21
+    ],
+    [
+     22,
+     "u16",
+     8
+    ]
+   ],
+   "text": {
+    "de": [
+     "Skelettbomber",
+     "Wirft eine Bombe, die beim\nAufprall explodiert."
+    ],
+    "en": [
+     "Skeleton Bomber",
+     "Throws a bomb that explodes\non impact."
+    ],
+    "es": [
+     "Esqueleto bombardero",
+     "Lanza una bomba que estalla\nal impactar."
+    ],
+    "fr": [
+     "Squelette bombardier",
+     "Lance une bombe qui explose\nà l'impact."
+    ],
+    "it": [
+     "Scheletro bombarolo",
+     "Lancia una bomba che esplode\nall'impatto."
+    ],
+    "ja": [
+     "スケルトンボマー",
+     "ぶつかると ばくはつする\nばくだんを なげる"
+    ]
+   },
+   "uuid": "f0c03f20-7a3c-4b2c-bc9c-7dedd4c5df1c"
+  },
+  {
+   "id": "lightning-orb",
+   "kind": "spell",
+   "tested_index": 26,
+   "from": "dlc:04/data/item/learningset_dlc04.dat",
+   "from_sha256": "85299b338553a1b3991d649787b235aa66ce223d408a04d922aa5b57087e4441",
+   "row": 2,
+   "check": [
+    [
+     46,
+     "u32",
+     64
+    ],
+    [
+     4,
+     "u32",
+     26
+    ]
+   ],
+   "set": [
+    [
+     16,
+     "u16",
+     32
+    ],
+    [
+     32,
+     "u16",
+     8
+    ],
+    [
+     34,
+     "u16",
+     40
+    ],
+    [
+     40,
+     "u16",
+     24
+    ]
+   ],
+   "text": {
+    "de": [
+     "Blitzkugel",
+     "Ruft eine Blitzkugel, die von oben\ndurchdringende Blitze regnen lässt."
+    ],
+    "en": [
+     "Lightning Orb",
+     "Calls a lightning orb that rains\npiercing bolts from above."
+    ],
+    "es": [
+     "Orbe de rayos",
+     "Invoca un orbe que hace llover\nrayos perforantes desde arriba."
+    ],
+    "fr": [
+     "Orbe de foudre",
+     "Invoque un orbe qui fait pleuvoir\ndes éclairs perçants."
+    ],
+    "it": [
+     "Sfera fulminante",
+     "Evoca una sfera che fa piovere\nfulmini perforanti dall'alto."
+    ],
+    "ja": [
+     "ライトニングオーブ",
+     "カミナリのたまを よびだし\nうえから いなずまを ふらせる"
+    ]
+   },
+   "uuid": "c96cf5e0-125a-448b-8a27-727098bb2a60"
+  }
+ ],
+ "behaviour": {
+  "api": 1,
+  "families": [
+   "wrexxial"
+  ],
+  "scripts": [
+   {
+    "id": "common",
+    "lua": "files/behaviour/cotm/common.lua"
+   },
+   {
+    "id": "pworm",
+    "lua": "files/behaviour/cotm/pworm.lua"
+   },
+   {
+    "id": "sbomb",
+    "lua": "files/behaviour/cotm/sbomb.lua"
+   },
+   {
+    "id": "cerbs",
+    "lua": "files/behaviour/cotm/cerbs.lua"
+   },
+   {
+    "id": "souls",
+    "lua": "files/behaviour/cotm/souls.lua"
+   }
+  ],
+  "enemies": [
+   {
+    "id": "pworm",
+    "slot": "0x87600000",
+    "think": "instead",
+    "base": "bat",
+    "preload_shots": [
+     {
+      "category": 11,
+      "id": 16464
+     }
+    ],
+    "fields": [
+     "setup attributes or 0x4000",
+     "death_start collision_on set 0"
+    ]
+   },
+   {
+    "id": "sbomb",
+    "slot": "0x87D00000",
+    "think": "instead",
+    "base": "bat",
+    "preload_shots": [
+     {
+      "category": 11,
+      "id": 16391
+     }
+    ],
+    "fields": [
+     "setup collision_on set 1",
+     "setup floor_probe set [1,1,1,1]",
+     "setup sensor_x set 12",
+     "setup sensor_y set 0",
+     "setup body_top set -34",
+     "setup body_left set -8",
+     "setup body_right set -14",
+     "setup floor_sensor set 8",
+     "setup collision_mask set 0x24012",
+     "setup collision_mask2 set 0",
+     "setup body_bottom set -14",
+     "setup sprite.ground set 1",
+     "death_start collision_on set 0"
+    ]
+   },
+   {
+    "id": "cerbs",
+    "slot": "0x87900000",
+    "think": "instead",
+    "base": "legion",
+    "preload_shots": [
+     {
+      "category": 11,
+      "id": 16488
+     },
+     {
+      "category": 8,
+      "id": 26
+     }
+    ],
+    "fields": [
+     "died corpse_mask or 0x1FF",
+     "death_beside corpse_mask or 0x1FF",
+     "activate layer[0].shown set 1",
+     "activate layer[1..30].shown set 0",
+     "death_beside:after layer[0].shown set 1",
+     "death_beside:after layer[1..30].shown set 0"
+    ],
+    "options": {
+     "own_shots_only": true,
+     "bank": "VX_ENEMY_CERBERUS"
+    }
+   }
+  ],
+  "shots": [
+   {
+    "id": "pworm-small",
+    "slot": "0x87700000",
+    "think": "beside",
+    "base": "legion_body"
+   },
+   {
+    "id": "sbomb-bomb",
+    "slot": "0x87E00000",
+    "think": "instead",
+    "base": "legion_body"
+   },
+   {
+    "id": "cerbs-shot",
+    "slot": "0x87A00000",
+    "think": "instead",
+    "base": "legion_body"
+   },
+   {
+    "id": "pworm-soul",
+    "slot": "0x87800000",
+    "think": "beside",
+    "base": "zombie_soul"
+   },
+   {
+    "id": "cerbs-soul",
+    "slot": "0x87B00000",
+    "think": "instead",
+    "base": "zombie_soul"
+   },
+   {
+    "id": "cerbs-orb",
+    "slot": "0x87C00000",
+    "think": "instead",
+    "base": "zombie_soul"
+   },
+   {
+    "id": "sbomb-soul",
+    "slot": "0x87F00000",
+    "think": "instead",
+    "base": "zombie_soul"
+   }
+  ]
+ },
+ "uuid": "df6aba9f-4ba9-5eed-968b-bc070f0fe895"
+}
