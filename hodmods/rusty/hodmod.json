@@ -233,7 +233,7 @@
       ]
      }
     },
-    "data/opd/player/chost/p_body.opd": {
+    "data/opd/player/chost/p_rusty_made.opd": {
      "kind": "rom-sprite",
      "params": {
       "rom": "PC98-RUSTY",
@@ -346,7 +346,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -440,8 +441,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -616,7 +617,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -710,8 +712,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -886,7 +888,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -980,8 +983,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -1156,7 +1159,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -1250,8 +1254,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -1426,7 +1430,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -1520,8 +1525,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -1696,7 +1701,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -1790,8 +1796,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -1966,7 +1972,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -2060,8 +2067,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -2236,7 +2243,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -2330,8 +2338,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -2506,7 +2514,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -2600,8 +2609,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -2776,7 +2785,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -2870,8 +2880,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -3046,7 +3056,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -3140,8 +3151,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -3316,7 +3327,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -3410,8 +3422,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -3586,7 +3598,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -3680,8 +3693,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -3856,7 +3869,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -3950,8 +3964,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -4126,7 +4140,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -4220,8 +4235,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -4396,7 +4411,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -4490,8 +4506,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -4666,7 +4682,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -4760,8 +4777,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -4936,7 +4953,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -5030,8 +5048,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -5206,7 +5224,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -5300,8 +5319,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},
@@ -5476,7 +5495,8 @@
           "ops": [["move", 3, 0], ["crop", 6, -38, 34, 7], ["move", -6, 35], ["rotate", 45], ["move", 7, -35]],
           "box": false
          },
-         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false}
+         {"src": "disc", "frame": 51, "trim": true, "ops": [], "box": false},
+         {"src": "disc", "frame": 51, "trim": true, "ops": [["crop", -2, -2, 4, 4]], "box": false}
         ],
         "palettes": [{"src": "p0"}],
         "rest": 0,
@@ -5570,8 +5590,8 @@
         "to": "package:data/opd/weapon/wp/",
         "pack": "rows",
         "frames": [
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
-         {"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
+         {"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": false},
          {"empty": true},
          {"src": "whip", "frame": 4, "trim": true, "ops": [["move", -33, -44]], "box": false},
          {"src": "whip", "frame": 5, "trim": true, "ops": [["move", -50, -61]], "box": false},

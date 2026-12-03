@@ -69,30 +69,6 @@
    49
   ]
  },
- "kicks": {
-  "scale": 0.5,
-  "repeat_seconds": 0.4,
-  "boxes": {
-   "26": [
-    15.5,
-    -5.5,
-    14.0,
-    14.5
-   ],
-   "24": [
-    13.0,
-    18.0,
-    7.0,
-    11.0
-   ],
-   "31": [
-    27.0,
-    0.0,
-    14.0,
-    11.5
-   ]
-  }
- },
  "sounds": {
   "hourglass": "RUSTY_HOURGLASS",
   "mind_slasher": "RUSTY_MIND_SLASHER",
@@ -136,6 +112,15 @@
   "blink_seconds": 2,
   "icon_up": 62,
   "icon_scale": 1
+ },
+ "swing": {
+  "row": 243,
+  "width": 4,
+  "length": 30,
+  "hand_up": 20.5,
+  "samples": 8,
+  "max_length": 400,
+  "frame": 63
  },
  "shadow_dance": {
   "seconds": 4,
@@ -203,11 +188,11 @@
   ],
   "24": [
    0.0,
-   -31.0
+   -35.0
   ],
   "26": [
-   4.5,
-   -4.0
+   -4.5,
+   -31.0
   ],
   "31": [
    -2.0,

@@ -1,7 +1,7 @@
 -- Rusty (Rustea Sprincul, C-Lab's Rusty for the PC-98) on the Julius character host. By Dana (danacrysalis),
 -- CVHDmods. Her whip swings as Julius's (host:julius keeps it native: the up and diagonal whips and the Magnes swing) with
 -- her own art and without his whip hold (below); her body art and sounds are made on the player's PC from their own Rusty disk image. This script is her
--- whip rule, her hold-Up pose and twirl, her kicks' boots and her
+-- whip rule, her hold-Up pose and twirl, and her
 -- four sub-weapons (the mod's own SWPN rows, item slots), written after HoD Tools' contrib example
 -- contrib/hod-tools/rusty-subweapons/main.lua and her compiled CVHDmods modules (mods/rusty):
 --   Chappy        an owl that flies out, seeks the nearest enemy and strikes it (PAGE1's owl frames)
@@ -288,29 +288,34 @@ local function update_buffs(p, dt, mine)
   end
 end
 
--- ---- no whip hold, the hold-Up twirl, her kicks (mods/rusty/src/rusty_voice.cpp) ----------------------------------
+-- ---- no whip hold, the hold-Up twirl (mods/rusty/src/rusty_voice.cpp) ----------------------------------
 -- Julius keeps his whip out (state 39) while an attack button stays held through a swing (his ctrl+840, dropped by the
 -- first swing update without the button; on the ground and in the air alike). So a held attack button is hidden from
--- him always, but for a new press and the Magnes swing (40 / 41), as the native build does; state 39 is left at once
+-- him always, but for a new press, RB and the Magnes swing (40 / 41), as the native build does; state 39 is left at once
 -- if it still starts: to the stand, or in the air to the fall.
-local ATTACK, UP, HOLD, IDLE, FALL, HOLD_UP = 0x20 | 0x40 | 0x100, 4, 39, 1, 15, 33   -- (33: his hold-Up state, log 2026-12-03)
+local ATTACK, RB, UP, HOLD, IDLE, FALL, HOLD_UP = 0x20 | 0x40, 0x100, 4, 39, 1, 15, 33   -- (33: his hold-Up state, log 2026-12-03)
 local me = {}
 local function body_of(p) local b = me[p] if not b then b = {state = 0, held = 0, up = 0} me[p] = b end return b end
 local function state_of(p, b)
   local s = hod.get(p, "state")
   return type(s) == "number" and s or b.state
 end
+-- Hanging from a Magnes point, or about to: the swing that reaches one asks for state 40 (next_state), and state 40 lets
+-- go in its first update without the button, so the button has to be there before the state shows as 40.
+local function on_magnes(p, b)
+  local st, nx, m = state_of(p, b), hod.get(p, "next_state"), hod.get(p, "motion")
+  return st == 40 or st == 41 or nx == 40 or nx == 41 or m == 232 or (m and m >= 258 and m <= 260) or false
+end
 hod.on("input", guarded("input", function(p, held, pressed, released)
   local b = body_of(p)
   b.held = held
+  if held & RB ~= 0 then return end                                -- (RB is the whip swing: never touched)
   if held & ATTACK == 0 or pressed & ATTACK ~= 0 then return end   -- (a new press always swings)
-  local st = state_of(p, b)
-  if st ~= 40 and st ~= 41 then return {buttons = held & ~ATTACK} end
+  if not on_magnes(p, b) then return {buttons = held & ~ATTACK} end
 end), BY_CHARACTER)
-
 -- Her hold-Up pose and, after 5 s, her level-clear twirl with "Yatta!" as the spin ends: pictures drawn over her
 -- standing ones (hod.body_override hides her, as Nathan's summons do his), so no motion of Julius's is touched.
-local T, KICK = S.twirl, S.kicks
+local T = S.twirl
 local function show(p, b, target)   -- (her body hidden, the picture drawn in its place: a frame_map never showed while she stood)
   if (target ~= nil) ~= (b.shown ~= nil) then
     local ok
@@ -323,6 +328,77 @@ local function show(p, b, target)   -- (her body hidden, the picture drawn in it
   if sprite and p.x and p.y then
     draw_pose(p, sprite, target, p.x, p.y, p.facing == -1 and -1 or 1, {relative = "after_body"})
   end
+end
+-- The whip to a Magnes point: Julius's code draws his chain there (p_wpa9, a fixed path the host doesn't change), so
+-- her own line is drawn over it. Nothing tells a script where the point is, but her hand moves on a circle round it, so
+-- the circle through the places her hand has been gives it (least squares).
+-- A point once found is kept for the stage, so the next latch on it has her line from its first frame; before that two
+-- places are enough (her line has always been SW.length long), and the circle corrects it as soon as it has a few.
+local SW = S.swing
+local points = {}
+local function hang(p, b)
+  if state_of(p, b) ~= 40 or not p.x or not p.y then
+    local w = b.swing
+    if w and w.found and #points < 64 then
+      local px, py = w.ox + w.cx, w.oy + w.cy - SW.hand_up
+      local known = false
+      for _, q in ipairs(points) do if abs(q[1] - px) + abs(q[2] - py) < 4 then known = true break end end
+      if not known then points[#points + 1] = {px, py} end
+    end
+    b.swing = nil
+    return
+  end
+  local w = b.swing
+  local hx, hy = p.x, p.y - SW.hand_up   -- (her raised hand: above the body box's centre while she hangs; screenshot 2026-12-03)
+  if not w then
+    w = {ox = p.x, oy = p.y, n = 0, xx = 0, xy = 0, yy = 0, x = 0, y = 0, xz = 0, yz = 0, z = 0}
+    b.swing = w
+    local best = SW.length + 15
+    for _, q in ipairs(points) do
+      local d = math.sqrt((q[1] - hx) ^ 2 + (q[2] - hy) ^ 2)
+      if d < best then best, w.cx, w.cy = d, q[1] - hx, q[2] - hy end
+    end
+    w.entry = true   -- (the first place may still be the jump's: not part of the circle)
+  end
+  local x, y = p.x - w.ox, p.y - w.oy
+  if w.entry then w.entry = nil
+  elseif w.lx == nil or abs(x - w.lx) + abs(y - w.ly) > 0.05 then
+    local z = x * x + y * y
+    w.n, w.xx, w.xy, w.yy, w.x, w.y = w.n + 1, w.xx + x * x, w.xy + x * y, w.yy + y * y, w.x + x, w.y + y
+    w.xz, w.yz, w.z = w.xz + x * z, w.yz + y * z, w.z + z
+    local n = w.n
+    if n >= SW.samples then
+      local a, c, d = w.xx - w.x * w.x / n, w.xy - w.x * w.y / n, w.yy - w.y * w.y / n
+      local e, g = w.xz - w.x * w.z / n, w.yz - w.y * w.z / n
+      local det = a * d - c * c
+      if det > 1e-3 then
+        local cx, cy = (e * d - g * c) / det / 2, (a * g - c * e) / det / 2
+        if math.sqrt((x - cx) ^ 2 + (y - cy) ^ 2) < SW.max_length and cy < y then w.cx, w.cy, w.found = cx, cy, true end
+      end
+    end
+    if not w.cx and w.lx then
+      local dx, dy = x - w.lx, y - w.ly
+      local d = math.sqrt(dx * dx + dy * dy)
+      if d > 0.1 and d < SW.length then
+        local h = math.sqrt(SW.length ^ 2 - d * d / 4)
+        local nx, ny = -dy / d, dx / d
+        if ny > 0 then nx, ny = -nx, -ny end   -- (the point is above her)
+        w.cx, w.cy = (x + w.lx) / 2 + nx * h, (y + w.ly) / 2 + ny * h
+      end
+    end
+    w.lx, w.ly = x, y
+  end
+  if not w.cx then return end
+  local dx, dy = w.cx - x, w.cy - y
+  local l = math.sqrt(dx * dx + dy * dy)
+  local sprite = hod.body_sprite(p)
+  if l < 4 or not sprite then return end
+  if w.n <= 2 or w.n == SW.samples or w.n == 60 then
+    note("swing" .. w.n, "swing line: places " .. w.n .. ", known points " .. #points .. ", centre %.2f %.2f, hand %.1f %.1f, point %.1f %.1f, length %.1f", p.x, p.y, hx, hy, hx + dx, hy + dy, l)
+  end
+  hod.draw(sprite, SW.frame, hx + dx / 2, hy + dy / 2, {scale_x = l / 4, scale_y = SW.width / 4, angle = -math.atan(dy, dx),   -- (the draw turns the other way)
+          
+           depth = 40000, list = 5, palette = SW.row})
 end
 local function update_taunt(p, b, dt, mine)
   if not mine then return end
@@ -352,21 +428,12 @@ local function update_body(p, dt, mine)
   if not mine then return end
   local b = body_of(p)
   local st = state_of(p, b)
-  if st == HOLD then
+  if st == HOLD and b.held & RB == 0 then
     local air = hod.get(p, "air_mode")
     note("hold", "whip hold left, air_mode %s", tostring(air))
     hod.set_state(p, air == 2 and FALL or IDLE)
   end
   if st == IDLE or st == 7 then note("at" .. st, "state %d at %s %s", st, tostring(p.x), tostring(p.y)) end
-  -- her boot hits while a kick's picture shows
-  local f = hod.get(p, "body.frame")
-  local k = f and KICK.boxes[tostring(f)]
-  if k and p.x and p.y and p.alive then
-    local power = max(1, floor((p.atk or 0) * KICK.scale))
-    local dir = p.facing == -1 and -1 or 1
-    hod.strike{owner = p, x = p.x + dir * k[1], y = p.y + k[2], hw = k[3], hh = k[4], power = power, life = .05,
-               key = 0, ["repeat"] = KICK.repeat_seconds}
-  end
 end
 
 -- her death cry (the template's death state)
@@ -387,9 +454,11 @@ hod.on("after_update", function(p, dt)
   safe("arm", update_arm, p)
   safe("body", update_body, p, dt, mine)
   safe("taunt", update_taunt, p, body_of(p), dt, mine)
+  safe("swing", hang, p, body_of(p))
 end, BY_CHARACTER)
 
 local function reset()
+  for i = #points, 1, -1 do points[i] = nil end
   for _, b in pairs(buffs) do end_haste(b) end
   owls, discs, buffs, me, pending = {}, {}, {}, {}, {}
 end

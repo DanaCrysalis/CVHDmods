@@ -11,7 +11,6 @@ The native CVHDmods Rusty (mods/rusty, a compiled module of her own) is where ev
 picks per Julius body slot (rusty.py SLOTS), her text, her sub-weapon rows and art (rusty_subweapons.py) and her sound
 picks (config/rusty_audio.json). What v1 does not have, against the native build:
   * a diagonal strand's hit is one box that walks along it (rom-sprite gives a frame one box) instead of five at once;
-  * her kicks: the same one-box limit, so rusty.lua hits with her boot instead (settings "kicks");
   * the shake and the grey palette of slots 41 / 42 (turned to stone);
   * her four sub-weapon icons (they show Javelin's);
   * Time Slow's own faster whip slots: the engine's attack_speed modifier scales her body and the whip together.
@@ -132,7 +131,7 @@ COSTUMES = [  # (outfit dark to light, hair light, hair dark)
     ("701848 b84080 e880b0 f8c0d8", "5880d8", "283888"),     # pink, blue hair
     ("505868 8890a0 b8c0d0 e8f0f8", "e04840", "801820"),     # white, red hair
     ("101018 282830 484858 8888a0", "e8e0b0", "908050")]     # black, platinum hair
-FLAT_ROWS = {240: "f8f8f8", 241: "90a8f0", 242: "4860c8"}    # white disc, Shadow Dance light and dark
+FLAT_ROWS = {240: "f8f8f8", 241: "90a8f0", 242: "4860c8", 243: "98b820"}    # white disc, Shadow Dance light and dark, her whip
 
 
 def colour_file():
@@ -191,7 +190,7 @@ def body_order():
                 used.append(f)
     order = sorted(f for f in used if isinstance(f, int) and f < KIME) + [SLIDE, HANG] + \
         sorted(f for f in used if isinstance(f, int) and f >= KIME)
-    return order + [a + ("" if k == "left" else " " + k) for a in ARMS for k in ARM_PIECES] + ["disc"]
+    return order + [a + ("" if k == "left" else " " + k) for a in ARMS for k in ARM_PIECES] + ["disc", "line"]
 
 
 def arm_ops(name):
@@ -220,6 +219,8 @@ def body_sprite():
     for f in order:
         if f == "disc":
             src, n, ops = "disc", 51, []
+        elif f == "line":                  # a solid 4 x 4 square (flat row 243): the line to a Magnes point
+            src, n, ops = "disc", 51, [["crop", -2, -2, 4, 4]]
         elif str(f).startswith("arm"):
             src, (n, ops) = "p0", arm_ops(f)
         elif f == SLIDE:
@@ -293,8 +294,8 @@ def whip_frame(strand, hand, nth):
 
 
 def whip_sprite():
-    # frames 0 and 1: the chain link Julius's code lines up along a Magnes swing, a 4 px piece of her straight strand
-    frames = [{"src": "whip", "frame": 3, "ops": [["crop", 20, 3, 4, 2], ["move", -22, -4]], "box": False}] * 2
+    # frames 0 and 1: the chain link Julius's code lines up along a Magnes swing, one pixel of her straight strand made a 4 x 4 square (they merge to a line)
+    frames = [{"src": "whip", "frame": 3, "ops": [["crop", 20, 4, 1, 1], ["scale", 4], ["move", -82, -18]], "box": False}] * 2
     frames.append({"empty": True})
     anims = {}
     for clip, (slot, seq) in WHIP_CLIPS.items():
@@ -318,10 +319,36 @@ def whip_sprite():
             "anims": {"count": len(WHIP_CLIPS), "default": [[2, 8]], "set": anims, "head": "own", "tail": 0}}
 
 
-# ---- her kicks' boots (rusty.py foot_box: x, y from her feet, w, h) and her body's box centre in the same frames:
-# a script's player position is the body box's centre, so the boot box is stated from there (rusty.lua)
-KICK_BOOTS = {77: (6, -20, 28, 21), 74: (6, -20, 14, 14), SLIDE: (11, -14, 28, 15)}
-KICK_SLACK = 4      # (the game's body point differs between her poses: a little slack covers it)
+# ---- her kicks' boots (x, y from her feet, w, h). A kick frame holds two boxes, her body's and then
+# her boot's: the game's own kick hits and bounces with the second. The rom-sprite recipe gives a frame one, so the
+# package carries its own p_body.opd: the one the recipe makes, plus these boxes (no pictures are in it). It is read
+# from the loader's conversion on this PC, and must be the one this recipe makes (both hashes below).
+# The dive kicks' boxes lie as Soma's: her body's up on her chest, her boots' over both legs and a little below them
+# (Julius's own body boxes, at his feet, let the enemy she kicks touch her).
+KICK_BOOTS = {77: (0, -24, 34, 30), 74: (-10, -26, 30, 34), SLIDE: (11, -14, 28, 15)}
+KICK_BODY = {77: (-10, -42, 11, 16), 74: (-4, -46, 8, 16)}
+LAYOUT_PATH = "files/packages/rusty/data/opd/player/chost/p_body.opd"
+LAYOUT_RECIPE, LAYOUT_SHA = "130ed5be87ae44055b8fa8cfd83656a6f9f03405f562ecaebf378e48bb25dd3c", "ca978f3a92d1ffaa8ae6cd80e6230bf5a935ffa4b7e7c77adf8e3f985d5e09a0"
+GAME = os.environ.get("HOD_GAME", "D:/Games/Emulators/Recomps/Castlevania - Harmony of Despair (World) (XBLA)")
+LAYOUTS = "/HoD Editor Files/tools/modloader/loader_data/hodmods/rusty-RESOURCES-*/out/*/files/p_rusty.opd"
+
+
+def layout_file():
+    import glob
+    recipe = dropin.sha(json.dumps(body_sprite(), sort_keys=True).encode())
+    found = {dropin.sha(open(f, "rb").read()): f for f in glob.glob(glob.escape(GAME) + LAYOUTS)}
+    if recipe != LAYOUT_RECIPE or LAYOUT_SHA not in found:
+        sys.exit("her body recipe (%s) or its p_rusty.opd is not the one this builder knows; converted here: %s"
+                 % (recipe, found))
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "core", "tools"))
+    import hodsprite
+    sp = hodsprite.read_opd(found[LAYOUT_SHA])
+    order = body_order()
+    for f, box in KICK_BOOTS.items():
+        frame = sp.frames[order.index(f)]
+        assert len(frame.hitboxes) == 1
+        frame.hitboxes = [KICK_BODY.get(f, frame.hitboxes[0]), box]
+    return hodsprite.write_opd(None, sp)
 
 
 MIDDLE_SHIFT = 3       # (a script's p.y is the body box's centre; drawn 3 px low without it: stand 2331.5 on the floor 2352)
@@ -329,17 +356,8 @@ STAND_MIDDLE = -23.5 + MIDDLE_SHIFT   # (12 px above the crouch's, log 2026-12-0
 
 
 def middle(f):
-    b = BODY_BOXES.get(f)
+    b = KICK_BODY.get(f) or BODY_BOXES.get(f)
     return (b[0] + b[2] / 2, b[1] + b[3] / 2 + MIDDLE_SHIFT) if b else (0, STAND_MIDDLE)
-
-
-def kick_boxes():
-    order = body_order()
-    out = {}
-    for f, (x, y, w, h) in KICK_BOOTS.items():
-        cx, cy = middle(f)
-        out[str(order.index(f))] = [x + w / 2 - cx, y + h / 2 - cy, w / 2, h / 2 + KICK_SLACK]
-    return out
 
 
 # ---- her sub-weapon art: PAGE2 (star, hourglass, small burst) and PAGE1 (Chappy the owl) ----------------------------
@@ -515,13 +533,13 @@ def package():
                 [7, {"text": BIO[lang]}], [8, {"text": NAME}]]}}
     art = {"kind": "rom-sprite", "params": body_recipe()}
     body = "data/opd/player/chost/"
-    make[body + "p_body.opd"] = dict(art, take="p_rusty.opd")
+    make[body + "p_rusty_made.opd"] = dict(art, take="p_rusty.opd")
     for k in range(BODY_PAGES):
         name = "f_rusty.csr" if k == 0 else "f_rusty_%d.csr" % k
         make[body + name] = dict(art, take=name)
     for name in ["p_wpe0.opd", "c_wpe0.col"] + ["f_wpe0.csr" if k == 0 else "f_wpe0_%d.csr" % k for k in range(WHIP_PAGES)]:
         make["data/" + WP + name] = dict(art, take=name)
-    # (every file the recipe makes has to be taken; the palette read in game is the carried one, COLOUR_PATH)
+    # (every file the recipe makes has to be taken; the palette and the layout read in game are the carried ones, COLOUR_PATH and LAYOUT_PATH)
     make[body + "c_rusty_made.col"] = dict(art, take="c_rusty.col")
     make["data/menu/"] = {"kind": "character-menu-art", "params": {
         "files": {"portrait.png": PORTRAIT}, "reference": "dlc:11", "slot": 3, "seat": SEAT, "crops": MENU_CROPS}}
@@ -568,10 +586,10 @@ def overlays():
 def settings():
     s = json.load(open(os.path.join(SRC, "settings.json"), encoding="utf-8"))
     s["frames"] = art_frames()
-    s["kicks"]["boxes"] = kick_boxes()
     at = body_order().index
     s["twirl"].update(standing=[i for i, f in enumerate(body_order()) if isinstance(f, int) and f < KIME][:32], pose=at(KIME), frames=[at(KIME + k) for k in range(17)])
     s["disc_frame"] = at("disc")
+    s["swing"]["frame"] = at("line")
     s["middles"] = {str(at(f)): middle(f) for f in BODY_BOXES}
     s["stand_middle"] = STAND_MIDDLE
     s["arms"] = {str(at(a)): [at(a + " " + k) for k in ARM_PIECES[1:]] for a in ARMS}
@@ -615,7 +633,7 @@ def build(argv):
         print(__doc__)
         return 2
     man = manifest()
-    files = {COLOUR_PATH: colour_file(),
+    files = {COLOUR_PATH: colour_file(), LAYOUT_PATH: layout_file(),
              "files/behaviour/rusty/rusty.lua": open(os.path.join(SRC, "rusty.lua"), "rb").read(),
              PORTRAIT: open(os.path.join(SRC, "rusty_menu_art.png"), "rb").read(),
              "files/behaviour/rusty/motions.json": open(os.path.join(SRC, "motions.json"), "rb").read(),
