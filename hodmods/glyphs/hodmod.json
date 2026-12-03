@@ -5407,103 +5407,103 @@
         {
          "src": "rap03",
          "frame": 0,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 1,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 2,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 3,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 4,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 5,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 6,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 7,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 8,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 9,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 10,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 11,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 12,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 13,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 14,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 15,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 16,
-         "flips": false,
+         "flips": true,
          "trim": true
         }
        ]
@@ -5557,103 +5557,103 @@
         {
          "src": "rap03",
          "frame": 0,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 1,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 2,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 3,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 4,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 5,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 6,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 7,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 8,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 9,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 10,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 11,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 12,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 13,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 14,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 15,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 16,
-         "flips": false,
+         "flips": true,
          "trim": true
         }
        ]
@@ -5662,7 +5662,7 @@
     },
     "output": "f_arx00.csr"
    },
-   "sha256": "8ecf181092a883a3025fd8ea2986547239a8b9ec010ddc1816800e17e5e383f5"
+   "sha256": "afc954cad718dba9aa270e773eb59d7fbd88133777aed615a2eca0e123d3c40b"
   },
   {
    "id": "art-p_arx00.opd",
@@ -5707,103 +5707,103 @@
         {
          "src": "rap03",
          "frame": 0,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 1,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 2,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 3,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 4,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 5,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 6,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 7,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 8,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 9,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 10,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 11,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 12,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 13,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 14,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 15,
-         "flips": false,
+         "flips": true,
          "trim": true
         },
         {
          "src": "rap03",
          "frame": 16,
-         "flips": false,
+         "flips": true,
          "trim": true
         }
        ]
@@ -5812,7 +5812,7 @@
     },
     "output": "p_arx00.opd"
    },
-   "sha256": "93347de60577df37f89e4f1f95c9abe1d3953e37d71aea04e87eadc3abb8f5f3"
+   "sha256": "32992bb4ae26fa385ed39c7a42a8c68551bb20c6479e8b471b8d3d5230b85536"
   },
   {
    "id": "art-c_asx00.col",

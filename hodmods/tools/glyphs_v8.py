@@ -148,7 +148,7 @@ def art_recipe(glyph_key):
             sprites.append({"opd": "p_%s.opd" % name, "pages": "f_%s" % name, "col": "c_%s.col" % name,
                             "to": "file:data/opd/skill/%s/" % folder, "pack": "rows",
                             "palettes": [{"src": stem, "index": k, "clear0": True} for k in range(count)],
-                            "frames": [{"src": stem, "frame": k, "flips": False, "trim": True}
+                            "frames": [{"src": stem, "frame": k, "flips": True, "trim": True}
                                        for k in range(frames)]})
             continue
         sprites.append({"opd": "p_%s.opd" % name, "pages": "f_%s" % name, "col": "c_%s.col" % name,

@@ -16,7 +16,7 @@
 --     machine runs the cast and makes its own cells.
 local S = hod.data("ooe-glyphs")
 local IT = hod.data("items")
-local CU = S.centre_up or 24
+local CU = S.centre_up or 0   -- (p.x, p.y is the body's centre already)
 local A, X, SC, U, CB = S.arcus, S.ascia, S.scutum, S.umbra, S.cubus
 -- Each glyph is optional: a missing one gets no claim, no art and a filter index no item has.
 local HAVE, IDX = {}, {}
@@ -78,6 +78,11 @@ local function add(p, shot)
 end
 
 local warned = {}
+local noted = {}   -- (the first few of each, so a test run's log shows how far a glyph got)
+local function note(key, fmt, ...)
+  noted[key] = (noted[key] or 0) + 1
+  if noted[key] <= 3 then hod.log("info", "ooe-glyphs: " .. string.format(fmt, ...)) end
+end
 local function power_of(p, kind, index, level, key)
   if not p.is_local then return nil end
   local v = hod.skill_power(p, kind, index, level)
@@ -113,6 +118,7 @@ end
 
 -- ---- Arcus: the bow plays where she attacked; at the release it looses the arrow ----------------------------------
 hod.on("cast", function(p, kind, index, level)
+  note("arcus cast", "arcus cast: alive %s, at %s %s, centre_up %s", tostring(p.alive), tostring(p.x), tostring(p.y), tostring(CU))
   if not p.alive or not finite(p.x) then return "handled" end
   local d = dir_of(p)
   add(p, {k = "bow", t = 0, dir = d, x = p.x + d * A.hand_forward, y = p.y - CU + A.hand_down,
@@ -141,17 +147,23 @@ local function step_arrow(p, s, q)
   local boxes = hod.enemy_boxes{x = q.x, y = q.y, hw = A.hit_hw, hh = A.hit_hh}
   local box = boxes and boxes[1]
   if box then
+    note("arrow", "arrow reached an enemy at %s %s, power %s", tostring(q.x), tostring(q.y), tostring(q.power))
     if p.is_local and q.power then
       hod.strike{owner = p, x = q.x, y = q.y, hw = A.hit_hw, hh = A.hit_hh, power = q.power, elements = EL.arcus,
-                 life = 0.12, target = box.enemy}
+                 life = 0.12, target = box.enemy, key = 0, ["repeat"] = A.repeat_seconds}
     end
     return false   -- (it ends on its first enemy)
+  end
+  if p.is_local and q.power then   -- (no enemy here: a plain strike, for candles; a targeted one reaches only enemies.
+    hod.strike{owner = p, x = q.x, y = q.y, hw = A.hit_hw, hh = A.hit_hh, power = q.power, elements = EL.arcus,
+               life = 1 / 30, key = 0, ["repeat"] = A.repeat_seconds}   -- the shared key: one hit an enemy)
   end
   return not solid(q.x + q.dir * 8, q.y) and q.t < A.arrow_ticks
 end
 
 -- ---- Ascia: a high lob, spinning, through enemies; terrain clangs it off and it fades ------------------------------
 hod.on("cast", function(p, kind, index, level)
+  note("ascia cast", "ascia cast: alive %s, at %s %s, centre_up %s", tostring(p.alive), tostring(p.x), tostring(p.y), tostring(CU))
   if not p.alive or not finite(p.x) then return "handled" end
   local d = dir_of(p)
   add(p, {k = "axe", t = 0, dir = d, x = p.x + d * X.hand_forward, y = p.y - CU - X.hand_up, vx = d * X.throw_x,
@@ -210,6 +222,7 @@ local function scutum_slot(p)
   return found
 end
 hod.on("cast", function(p, kind, index, level)
+  note("scutum cast", "scutum cast: alive %s, at %s %s, centre_up %s", tostring(p.alive), tostring(p.x), tostring(p.y), tostring(CU))
   if not p.alive then return "handled" end
   local s = state(p)
   if s.scutum then s.scutum.t = 0 else s.scutum = {t = 0, sent = nil, resend = 0} end
@@ -390,6 +403,10 @@ local STEP = {bow = step_bow, arrow = step_arrow, axe = step_axe, spark = step_s
               cube = step_cube}
 
 local function draw(p, s)
+  for _, q in ipairs(s.shots) do
+    if q.k == "bow" or q.k == "axe" then note("draw " .. q.k, "drawing %s at %s %s, art ready: %s", q.k, tostring(q.x),
+      tostring(q.y), tostring(hod.sprite_ready(q.k == "bow" and ART.arcus or ART.ascia))) end
+  end
   for _, q in ipairs(s.shots) do
     local flip = q.dir < 0
     if q.k == "bow" and hod.sprite_ready(ART.arcus) then
