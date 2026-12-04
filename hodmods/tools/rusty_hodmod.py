@@ -470,7 +470,7 @@ SUBS = [
         "es": ("Mind Slasher", "Discos estelares salen\nde ti en espiral."),
         "it": ("Mind Slasher", "Dischi stellati escono\nda te a spirale."),
         "ja": ("マインドスラッシャー", "星の円盤が\n渦を描いて広がる。")}),
-    ("shadow-dance", 23, 0x00, 70, (0, 0), {
+    ("shadow-dance", 23, 0x00, 90, (0, 0), {
         "en": ("Shadow Dance", "Your shadows dance with\nyou; nothing can hurt you."),
         "de": ("Shadow Dance", "Deine Schatten tanzen\nmit; nichts verletzt dich."),
         "fr": ("Shadow Dance", "Tes ombres dansent avec\ntoi : rien ne te blesse."),
@@ -552,15 +552,16 @@ def package():
             "seat_names": True, "make": make}
 
 
-# ---- her armour: Julius's bit 0x8 rows (the template's equipment bits, guardset only: her sub-weapons are her own) --
-ARMOUR = [("data/player/guardset.dat", None, 150, "e00ba6c3ec5caa1380858296be9e2baa33a43014d3d1d1a98611df8d6c6a9050"),
-          ("dlc:02/data/item/guardset_dlc02.dat", "02", 5,
+# ---- her armour: Shanoa's (the rows with her bit 0x20, not Julius's 0x8; Dana, 2026-12-03). Guardset only: her
+# sub-weapons are her own
+ARMOUR = [("data/player/guardset.dat", None, 181, "e00ba6c3ec5caa1380858296be9e2baa33a43014d3d1d1a98611df8d6c6a9050"),
+          ("dlc:02/data/item/guardset_dlc02.dat", "02", 4,
            "ac17aea3fb0b7c494a7475994d0490d97b359ca18719bfc3f8ebb6077b495ce8"),
           ("dlc:03/data/item/guardset_dlc03.dat", "03", 4,
            "8d2b336d302d6d8ca1dcd7771fbbeba56f417b5d16826523056690c6468b2f7c"),
-          ("dlc:04/data/item/guardset_dlc04.dat", "04", 5,
+          ("dlc:04/data/item/guardset_dlc04.dat", "04", 1,
            "d5892061df4a6c842443b04ec9dd4a57780e6d1e30eb63070cb9c0b6540aec72"),
-          ("dlc:07/data/item/guardset_dlc07.dat", "07", 5,
+          ("dlc:07/data/item/guardset_dlc07.dat", "07", 2,
            "f76b6f71a39c0ded5ae3ddf2f3c7092beda34b7ae69b5f77a61104fc4041cb02")]
 
 
@@ -569,7 +570,7 @@ def overlays():
     for target, dlc, rows, expect in ARMOUR:
         o = {"id": "host-equip-bits-guardset" + ("-dlc" + dlc if dlc else ""), "target": target,
              "build": {"kind": "table-bits", "params": {
-                 "magic": "GURD", "version": 1, "size": 78, "offset": 0x14, "type": "u32", "test": 0x8,
+                 "magic": "GURD", "version": 1, "size": 78, "offset": 0x14, "type": "u32", "test": 0x20,
                  "set": {"character": CHAR_UUID, "as": "bit"}, "expect_rows": rows}},
              "expect_sha256": expect, "sha256": ZERO}
         if dlc:

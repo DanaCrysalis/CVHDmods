@@ -9,7 +9,7 @@
 --                 attack_speed: the engine scales the body and the whip sprite's rates together, so the strand stays
 --                 in her hand), mastery once a second
 --   Mind Slasher  eight star discs spiral out from her (PAGE2's star), each hits an enemy once
---   Shadow Dance  her shadows dance with her and nothing hurts her for 4 s + 0.3 s a level (a hurt answer cancels
+--   Shadow Dance  her shadows dance with her and nothing hurts her for 2 s + 0.15 s a level (a hurt answer cancels
 --                 the hit; the shadows are her body drawn from hod.body_history), mastery once a second
 -- Every cast is answered "handled" (hod.claim_skill): the game plays her throw pose and takes the row's MP, the
 -- script makes the effect a throw's wind-up later (the "cast" event, on every machine, as the Glyphs mod's; the

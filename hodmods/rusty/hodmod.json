@@ -5822,7 +5822,7 @@
    "from": "dlc:02/data/item/subweaponset_dlc02.dat",
    "from_sha256": "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020",
    "row": 0,
-   "set": [[8, "u32", 0], [14, "u16", 0], [16, "u16", 0], [20, "u16", 70], [34, "u32", 8192]],
+   "set": [[8, "u32", 0], [14, "u16", 0], [16, "u16", 0], [20, "u16", 90], [34, "u32", 8192]],
    "text": {
     "de": ["Shadow Dance", "Deine Schatten tanzen\nmit; nichts verletzt dich."],
     "en": ["Shadow Dance", "Your shadows dance with\nyou; nothing can hurt you."],
@@ -5845,13 +5845,13 @@
      "size": 78,
      "offset": 20,
      "type": "u32",
-     "test": 8,
+     "test": 32,
      "set": {"character": "900586b1-dcf0-42ee-bbf3-e66b1a2429fe", "as": "bit"},
-     "expect_rows": 150
+     "expect_rows": 181
     }
    },
    "expect_sha256": "e00ba6c3ec5caa1380858296be9e2baa33a43014d3d1d1a98611df8d6c6a9050",
-   "sha256": "5d09da9b45cbdacc7fb476655fe7cd61dafec43bab22eeb327392448d70df0ee"
+   "sha256": "a96555754a682d201fca3e88039049ce8cca5d801bc8ef6bbf0234b869313df1"
   },
   {
    "id": "host-equip-bits-guardset-dlc02",
@@ -5864,13 +5864,13 @@
      "size": 78,
      "offset": 20,
      "type": "u32",
-     "test": 8,
+     "test": 32,
      "set": {"character": "900586b1-dcf0-42ee-bbf3-e66b1a2429fe", "as": "bit"},
-     "expect_rows": 5
+     "expect_rows": 4
     }
    },
    "expect_sha256": "ac17aea3fb0b7c494a7475994d0490d97b359ca18719bfc3f8ebb6077b495ce8",
-   "sha256": "673a0f4c7499b5c3364c4d122018437547f4fc3a7c613ce4d8eb796bfdca6869",
+   "sha256": "b21be8de57a18ae6a65a1fbc689ea627f84204ffc337417253c46ec604cc0cd6",
    "enabled_if": "dlc.02=installed"
   },
   {
@@ -5884,7 +5884,7 @@
      "size": 78,
      "offset": 20,
      "type": "u32",
-     "test": 8,
+     "test": 32,
      "set": {"character": "900586b1-dcf0-42ee-bbf3-e66b1a2429fe", "as": "bit"},
      "expect_rows": 4
     }
@@ -5904,13 +5904,13 @@
      "size": 78,
      "offset": 20,
      "type": "u32",
-     "test": 8,
+     "test": 32,
      "set": {"character": "900586b1-dcf0-42ee-bbf3-e66b1a2429fe", "as": "bit"},
-     "expect_rows": 5
+     "expect_rows": 1
     }
    },
    "expect_sha256": "d5892061df4a6c842443b04ec9dd4a57780e6d1e30eb63070cb9c0b6540aec72",
-   "sha256": "0558884c6f46a5692ac4dcd33ea9e6ccf8f542ad7d6bd5fc895b1ff549282dc9",
+   "sha256": "ed3a46819a6973a9f9efb6816f683c368e08b11ab53b26a69978868ea8f0a3a2",
    "enabled_if": "dlc.04=installed"
   },
   {
@@ -5924,13 +5924,13 @@
      "size": 78,
      "offset": 20,
      "type": "u32",
-     "test": 8,
+     "test": 32,
      "set": {"character": "900586b1-dcf0-42ee-bbf3-e66b1a2429fe", "as": "bit"},
-     "expect_rows": 5
+     "expect_rows": 2
     }
    },
    "expect_sha256": "f76b6f71a39c0ded5ae3ddf2f3c7092beda34b7ae69b5f77a61104fc4041cb02",
-   "sha256": "973b42627a0c53f971b2debf15372e943d7a5afffe171b409207c41cbe7c7bf3",
+   "sha256": "f815b7df503f0768ea62209ef2fd18c1920f3cdcd3c6b624782a1c3129289f00",
    "enabled_if": "dlc.07=installed"
   },
   {

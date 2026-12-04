@@ -123,8 +123,8 @@
   "frame": 63
  },
  "shadow_dance": {
-  "seconds": 4,
-  "per_level": 0.3,
+  "seconds": 2,
+  "per_level": 0.15,
   "echo_updates": [
    11,
    5
