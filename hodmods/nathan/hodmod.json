@@ -5547,16 +5547,6 @@
       ]
      }
     },
-    "data/opd/weapon/wp/": {
-     "kind": "cotm-nathan-art",
-     "params": {
-      "files": {
-       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
-       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
-      }
-     },
-     "take": "data/opd/weapon/wp/"
-    },
     "data/opd/player/chost/p_body.opd": {
      "kind": "cotm-nathan-art",
      "params": {
@@ -5596,6 +5586,26 @@
       }
      },
      "take": "data/opd/player/nathan/"
+    },
+    "data/opd/weapon/wp/c_wpf0.col": {
+     "kind": "cotm-nathan-art",
+     "params": {
+      "files": {
+       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+      }
+     },
+     "take": "c_wpf0.col"
+    },
+    "data/opd/weapon/wp/f_wpf0.csr": {
+     "kind": "cotm-nathan-art",
+     "params": {
+      "files": {
+       "graves_down_spike.png": "files/nathan/graves_down_spike.png",
+       "graves_diagonal_spike.png": "files/nathan/graves_diagonal_spike.png"
+      }
+     },
+     "take": "f_wpf0.csr"
     }
    },
    "uuid": "5b47e02c-66c3-4e38-825f-7bb55a9f06bb"

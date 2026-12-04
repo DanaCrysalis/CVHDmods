@@ -669,6 +669,15 @@ end
 
 -- the player's numbers this update
 local function facing(p) return p.facing == -1 and -1 or 1 end
+-- where the game draws his body: the position (+0x8D8), the origin of his sprite's frames (body, effect layers, Mars
+-- weapons, cards) and of the Mars boxes measured from them. p.y is the body box's centre, ~20.5 px higher (the Simon
+-- host's box runs -40..-1); feet_y is the box's bottom, the position - 1. (A proxy without feet_y: p.y + 20.5)
+DRAW.origin_y = function(p)
+  local f = p.feet_y
+  if type(f) == "number" then return f + 1 end
+  local y = p.y
+  return y and y + 20.5
+end
 local function pair_damage(s) return growth(s, S.damage_at_max) end
 local function pair_healing(s) return growth(s, S.healing_at_max) end
 local function base_atk(p) local a = p.atk return (type(a) == "number" and a == a) and max(0, a) or 0 end
@@ -703,10 +712,10 @@ local function spend(p, s, c)   -- SpendMp (a copy's casts were paid on its owne
   if mp_of(p) < c then return false end
   return c <= 0 or hod.spend_mp(p, c)
 end
-local function strike(p, x, y, hw, hh, power, elements, life)   -- NativeHit
+local function strike(p, x, y, hw, hh, power, elements, life, key)   -- NativeHit (key: one hit an enemy for the strikes sharing it)
   if not p.is_local or not (x == x and y == y) or abs(x) > 1e7 or abs(y) > 1e7 then return nil end
   local t = {owner = p, x = x, y = y, hw = max(1, hw), hh = max(1, hh), power = min(1e6, max(1, power)),
-             life = min(.5, max(.02, life or .12))}
+             life = min(.5, max(.02, life or .12)), key = key}
   t["repeat"] = t.life
   if elements and elements ~= 0 then t.elements = elements & 0xFFE0 end
   return hod.strike(t)
@@ -940,12 +949,14 @@ local function other_melee(p, s, dt, motion)
     if a == 9 then add(s, dss_shot(x + dir * 30, y - 26, dir * 6 * HZ, 0, 39, 0, power, element(s), 1)) return end
     local charge = a == 6 and 1 + min(3, s.slash_charge or s.charge) or 1
     local reach = a == 2 and 70 or a == 8 and 105 or a == 6 and 45 * charge or 40
-    local hx, hy, hw, hh = DRAW.mars_hit_box(s, motion, x, y, dir)   -- (the weapon art's box)
-    if not hx then
-      hx, hy, hw, hh = x + dir * reach * .5, y - (mars_pose(motion) == 1 and 20 or 34), floor(reach * .5),
-                       a == 8 and 28 or 24
+    if not DRAW.mars_strike(p, s, motion, power * charge, element(s), stage % 4) then
+      local hx, hy, hw, hh = DRAW.mars_hit_box(s, motion, x, DRAW.origin_y(p), dir)   -- (the weapon art's box)
+      if not hx then
+        hx, hy, hw, hh = x + dir * reach * .5, y - (mars_pose(motion) == 1 and 20 or 34), floor(reach * .5),
+                         a == 8 and 28 or 24
+      end
+      strike(p, hx, hy, hw, hh, power * charge, element(s))
     end
-    strike(p, hx, hy, hw, hh, power * charge, element(s))
     if a == 3 then strike(p, x, y - 4, 160, 8, power, 0) DSS.sound(p, 224) end
     if a == 4 then DSS.sound(p, 207) end
     return
@@ -988,7 +999,8 @@ local function swing_melee(p, s, dt, state, motion)
       add(s, q)
       return
     end
-    local hx, hy, hw, hh = DRAW.mars_hit_box(s, motion, p.x, p.y, dir)   -- (the weapon art's box)
+    if DRAW.mars_strike(p, s, motion, melee(p, s, 1.10), 0x100, 0) then return end
+    local hx, hy, hw, hh = DRAW.mars_hit_box(s, motion, p.x, DRAW.origin_y(p), dir)   -- (the weapon art's box)
     if not hx then hx, hy, hw, hh = p.x + dir * 20, p.y - (crouch and 25 or 40), 40, 24 end
     strike(p, hx, hy, hw, hh, melee(p, s, 1.10), 0x100)
   end
@@ -1708,7 +1720,7 @@ end
 -- the body's frame and palette (the record the draw path reads), the summon's body, the layers before the pool
 local function draw_frame(p, v, s, state, motion)
   if not DRAW_ON then SHOTS.draw(p, s) return end
-  local x, y = p.x, p.y
+  local x, y = p.x, DRAW.origin_y(p)   -- (his frames' origin, where the game draws the body: not p.y, the box's centre)
   local sprite = hod.body_sprite(p)
   local body = p.body
   local c = body and body.frame
@@ -1802,6 +1814,7 @@ local function draw_frame(p, v, s, state, motion)
   if active_pair(p, s, PLUTO, 3) then   -- Pluto + Golem's shadow echo, 8 updates behind
     local hx, hy, hf, hface = hod.body_history(p, 8)
     if hf and hx and hy and hf < BODY.all_end then
+      hy = hy + (y - p.y)   -- (the history keeps p.y, the box's centre: to the frames' origin, as above)
       hod.draw(sprite, hf, hx, hy, with_palette(hf, {flip = hface == -1}, 1))   -- (Dana's layer sprite, row 1)
     end
   end
@@ -1817,6 +1830,24 @@ DRAW.mars_hit_box = function(s, motion, x, y, dir)
   local b = ALL.bounds[f - ALL.first + 1]
   if not b or b[3] - b[1] < 2 or b[4] - b[2] < 2 then return nil end
   return x + (b[1] + b[3]) * .5 * dir, y + (b[2] + b[4]) * .5, max(1, (b[3] - b[1]) // 2), max(1, (b[4] - b[2]) // 2)
+end
+-- a Mars blow as the boxes fitted to the weapon art drawn now (dss.json mars_boxes, made by nathan_hitboxes.py from
+-- the art's pixels: the bounds above are a box round his body for the plain Mars weapon). One key for the blow, so an
+-- enemy under two of its boxes is hit once; the next blow of a several-hit pair takes the next key. false: no table
+-- for that frame (the caller strikes its one box)
+DRAW.mars_strike = function(p, s, motion, power, elements, key)
+  local boxes = DRAW_ON and S.mars_boxes
+  local f = boxes and mars_effect_frame(s, motion)
+  local list = type(f) == "number" and boxes[tostring(f)]
+  if not list or not list[1] then return false end
+  local dir, i, oy = facing(p), 1, DRAW.origin_y(p)
+  if not oy then return false end
+  while list[i] do
+    local b = list[i]
+    strike(p, p.x + (b[1] + b[3] * .5) * dir, oy + b[2] + b[4] * .5, b[3] * .5, b[4] * .5, power, elements, nil, key)
+    i = i + 1
+  end
+  return true
 end
 if DRAW_ON then   -- (the draw path tells which row his costume draws with; the override's palette builds on it)
   hod.on("draw_body", function(p, frame, palette)
