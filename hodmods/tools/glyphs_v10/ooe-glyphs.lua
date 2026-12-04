@@ -67,6 +67,14 @@ end
 local function dir_of(p) return p.facing == -1 and -1 or 1 end
 local function finite(v) return type(v) == "number" and v == v and v > -1e9 and v < 1e9 end
 local function solid(x, y) return hod.wall(x, y) == true or (hod.floor_push(x, y) or 0) ~= 0 end
+-- Solid terrain only: a one-way platform is open from below and from the side (the game's own ceiling push-out
+-- ignores it, as it does for a jumping player); floor_push sees platforms too, so it is only for landing.
+local function hard(x, y)
+  if not hod.ceiling_push then return solid(x, y) end
+  return hod.wall(x, y) == true or (hod.ceiling_push(x, y) or 0) ~= 0
+end
+-- A floor entered from above: solid ground always, a platform only when the point was not already inside it.
+local function lands(x, y, from_y) return solid(x, y) and (hard(x, y) or not solid(x, from_y)) end
 local function wrap(a)
   while a > PI do a = a - 2 * PI end
   while a < -PI do a = a + 2 * PI end
@@ -175,16 +183,24 @@ local function spark(p, x, y, d) add(p, {k = "spark", t = 0, dir = d, x = x, y =
 local function step_axe(p, s, q)
   q.t = q.t + 1
   if q.fading then   -- hopped off terrain: no hits, flickers out
-    if not solid(q.x + q.vx, q.y) then q.x = q.x + q.vx else q.vx = 0 end
-    if not solid(q.x, q.y + q.vy) then q.y = q.y + q.vy else q.vy = 0 end
+    if not hard(q.x + q.vx, q.y) then q.x = q.x + q.vx else q.vx = 0 end
+    local fy = q.y + q.vy
+    if not (q.vy > 0 and lands(q.x, fy, q.y) or q.vy <= 0 and hard(q.x, fy)) then q.y = fy else q.vy = 0 end
     q.vy = q.vy + X.gravity * 2
     q.rot = q.rot + q.dir * X.spin * 0.5
     return q.t < X.fade_ticks
   end
   local nx, ny = q.x + q.vx, q.y + q.vy
   if q.t > 2 then
-    local side, vertical = solid(nx, q.y), solid(q.x, ny)
-    if side or vertical or solid(nx, ny) then
+    -- (rising, only solid terrain stops it: it flies up through one-way platforms; falling, it lands on them)
+    local side, corner = hard(nx, q.y), hard(nx, ny)
+    local vertical
+    if q.vy > 0 then
+      vertical = lands(q.x, ny, q.y) or (not side and not corner and lands(nx, ny, q.y))
+    else
+      vertical = hard(q.x, ny)
+    end
+    if side or vertical or corner then
       if vertical and q.vy > 0 then        -- floor: hop
         spark(p, q.x, q.y + 8, q.dir)
         q.vy, q.vx = X.floor_hop, q.vx * X.slide
@@ -364,9 +380,9 @@ local function step_cube(p, s, b)
       if solid(b.x, b.y + HALF + 1) then landed = true break end
       b.y = b.y + 1
     end
-    if p.is_local and b.power then   -- (falling onto an enemy hits it: each enemy once a fall)
+    if p.is_local and b.power then   -- (falling onto an enemy hits it: each enemy once in 2 s)
       hod.strike{owner = p, x = b.x, y = b.y, hw = HALF, hh = HALF, power = b.power, elements = EL.cubus,
-                 life = 1 / 30, key = 3, ["repeat"] = CB.max_fall_ticks / 60}
+                 life = 1 / 30, key = 3, ["repeat"] = 2}   -- (2 s, the engine's most)
     end
     if landed or b.t >= CB.max_fall_ticks then
       b.ph, b.t = "stay", 0

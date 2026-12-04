@@ -2,13 +2,13 @@
  "format": "hodmod",
  "format_version": 1,
  "id": "glyphs",
- "version": 11,
+ "version": 12,
  "title": "Shanoa: New Glyphs",
  "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Seven Order of Ecclesia glyphs for Shanoa: Refectio heals over 20 s; Arma Custos raises STR for 60 s; Umbra sends a dark soul after enemies; Cubus drops blocks to stand on; the weapons Arcus (bow), Ascia (thrown axe) and Scutum (a shield that stops enemy shots). Found in chests of Chapters 1, 2, 5, 6 and 7, but Arma Custos only where a custom stage puts it. All art comes from your own OoE (USA) ROM. Needs HoD Tools 0.7.0 or later, the Pyramid Map Pack, Legend of Fuma and DLC package 04.",
  "author": "Dana (danacrysalis), ported by HoD Map Editor",
  "made_with": {
-  "tool": "glyphs_v11.py (update)",
-  "version": "11"
+  "tool": "glyphs_v11.py (update), v12 script fixes by hand",
+  "version": "12"
  },
  "online": "safe",
  "backup": [
