@@ -113,15 +113,6 @@
   "icon_up": 62,
   "icon_scale": 1
  },
- "swing": {
-  "row": 243,
-  "width": 4,
-  "length": 30,
-  "hand_up": 20.5,
-  "samples": 8,
-  "max_length": 400,
-  "frame": 63
- },
  "shadow_dance": {
   "seconds": 2,
   "per_level": 0.15,

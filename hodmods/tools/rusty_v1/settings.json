@@ -13,6 +13,5 @@
                   "scale": 1, "white_row": 240, "flip_ticks": 10, "power": 30, "max_live": 2},
  "hourglass": {"seconds": 8, "per_level": 0.5, "speed_scale": 1.6, "attack_scale": 1.6, "blink_seconds": 2,
                "icon_up": 62, "icon_scale": 1},
- "swing": {"row": 243, "width": 4, "length": 30, "hand_up": 20.5, "samples": 8, "max_length": 400},
  "shadow_dance": {"seconds": 2, "per_level": 0.15, "echo_updates": [11, 5], "echo_rows": [242, 241], "blink_seconds": 1}
 }

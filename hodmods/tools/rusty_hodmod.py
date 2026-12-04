@@ -1,4 +1,4 @@
-"""Builds Rusty as a .hodmod (version 1) for HoD Tools 0.7.0 or later: Rustea Sprincul, C-Lab's Rusty (PC-98), on
+"""Builds Rusty as a .hodmod (version 1) for HoD Tools 0.7.3 or later: Rustea Sprincul, C-Lab's Rusty (PC-98), on
 the tools' Julius character host (host:julius, DLC 11). Nothing of the game or of Rusty is carried: her body art, her
 sub-weapon art and her sounds are made on the player's PC by the Mod Loader from their own Rusty hard-disk image
 (rom-sprite / rom-sound, pc98-hdi source), and her moves are Julius's own (the host keeps his
@@ -12,7 +12,6 @@ picks per Julius body slot (rusty.py SLOTS), her text, her sub-weapon rows and a
 picks (config/rusty_audio.json). What v1 does not have, against the native build:
   * a diagonal strand's hit is one box that walks along it (rom-sprite gives a frame one box) instead of five at once;
   * the shake and the grey palette of slots 41 / 42 (turned to stone);
-  * her four sub-weapon icons (they show Javelin's);
   * Time Slow's own faster whip slots: the engine's attack_speed modifier scales her body and the whip together.
 New built-file hashes are zeros until `hodtools build-hashes` fills them (the mod must be Added with its files taken).
 """
@@ -478,10 +477,12 @@ SUBS = [
         "it": ("Shadow Dance", "Le tue ombre danzano\ncon te: nulla ti ferisce."),
         "ja": ("シャドウダンス", "分身と舞い\nしばらく無敵になる。")}),
 ]
-# The sub-weapon mask (+0x22): item_slots refuses a character reference there and "characters" for a sub-weapon (HoD
-# Tools 0.7.1), so it is the bit of the seat she asks for. Should the loader ever seat her elsewhere (a third character
-# mod whose UUID sorts before hers on 14), she can't use them there until that changes.
-SUB_MASK = 1 << (SEAT - 1)
+# Who may use them: the row's mask (+0x22) is set to 0 and "characters" names her, so the loader puts in the bit of
+# whatever seat she gets on each start (HoD Tools 0.7.2 or later). Each row's icon word (+0x1A) names its own cell of
+# the sub sheet, drawn from her disk by the rom-icon overlay (ICONS).
+ICON_CELL = {"chappy": 48, "hourglass": 49, "mind-slasher": 50, "shadow-dance": 51}
+ICON_FRAME = {"chappy": 9, "hourglass": 8, "mind-slasher": 6, "shadow-dance": 7}     # (PAGE2.TBL: her pickups)
+SUB_SHEET = ("data/gimmick/icon/icon00_sub.dds", "6ff8a31bec04bee0b9a616c7552efe7cc4c418eaf26093e513e48dba68407750")
 JAVELIN = ("dlc:02/data/item/subweaponset_dlc02.dat", "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020")
 
 
@@ -491,7 +492,8 @@ def item_slots():
         out.append({"uuid": ITEM_UUID[key], "id": key, "kind": "subweapon", "tested_index": index,
                     "from": JAVELIN[0], "from_sha256": JAVELIN[1], "row": 0,
                     "set": [[0x08, "u32", element], [0x0E, "u16", lo], [0x10, "u16", hi], [0x14, "u16", mp],
-                            [0x22, "u32", SUB_MASK]],
+                            [0x1A, "u16", ICON_CELL[key]], [0x22, "u32", 0]],
+                    "characters": [{"character": CHAR_UUID}],
                     "text": {lang: list(text[lang]) for lang in LANGS}})
     return out
 
@@ -576,6 +578,11 @@ def overlays():
         if dlc:
             o["enabled_if"] = "dlc.%s=installed" % dlc
         out.append(o)
+    out.append({"id": "rusty-icons", "target": SUB_SHEET[0], "build": {"kind": "rom-icon", "output": "icon00_sub.dds",
+                "params": {"rom": "PC98-RUSTY", "sheet": "sub", "icons": [
+                    {"cell": ICON_CELL[k], "tbl": "PAGE2.TBL", "rgb": "BG1.RGB", "frame": ICON_FRAME[k], "crop": [6, 26],
+                     "size": [16, 15]} for k, *_ in SUBS]}},
+                "expect_sha256": SUB_SHEET[1], "sha256": ZERO})
     for recipe, kind, folder, names in (
             (art_recipe(), "rom-sprite", ART_FOLDER, ART_FILES),
             (effect_recipe(), "rom-sound", "data/sound/", (BANK + ".xsb", BANK + ".xwb"))):
@@ -591,7 +598,6 @@ def settings():
     at = body_order().index
     s["twirl"].update(standing=[i for i, f in enumerate(body_order()) if isinstance(f, int) and f < KIME][:32], pose=at(KIME), frames=[at(KIME + k) for k in range(17)])
     s["disc_frame"] = at("disc")
-    s["swing"]["frame"] = at("line")
     s["middles"] = {str(at(f)): middle(f) for f in BODY_BOXES}
     s["stand_middle"] = STAND_MIDDLE
     s["arms"] = {str(at(a)): [at(a + " " + k) for k in ARM_PIECES[1:]] for a in ARMS}
@@ -606,7 +612,7 @@ def manifest():
                    "character on the Julius character host: her own whip in every direction, body art, "
                    "sounds and menu art, and her four sub-weapons (Chappy, Hourglass, Mind Slasher, Shadow Dance) as Lua scripts. "
                    "Her art and sounds are made on your machine from your own Rusty hard-disk image (the Japanese "
-                   "release or the English patch). Needs Julius's DLC and HoD Tools 0.7.0 or later.",
+                   "release or the English patch). Needs Julius's DLC and HoD Tools 0.7.3 or later.",
         "author": "Dana (danacrysalis)",
         "made_with": {"tool": "rusty_hodmod.py", "version": str(VERSION)},
         "online": "safe", "backup": ["saves"],
@@ -625,8 +631,11 @@ def manifest():
             "scripts": [{"id": "rusty", "lua": "files/behaviour/rusty/rusty.lua"}],
             "data": {"settings": "files/behaviour/rusty/settings.json", "motions": "files/behaviour/rusty/motions.json"},
             "items": {k: {"item": u} for k, u in ITEM_UUID.items()},
+            "assets": {"sounds": [{"id": "se", "bank": "data/sound/" + BANK + ".xsb", "wave": "data/sound/" + BANK + ".xwb"}]},
             "characters": {"rusty": {"character": CHAR_UUID, "host": "julius", "scripts": ["rusty"],
-                                     "motions": "motions"}}},
+                                     "motions": "motions",
+                                     # ("Yatta!" on Character Select: HoD Tools 0.7.2 or later; the game leaves host seats silent)
+                                     "select_voice": {"bank": "se", "cue": "RUSTY_YATTA"}}}},
     }
 
 

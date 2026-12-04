@@ -329,77 +329,6 @@ local function show(p, b, target)   -- (her body hidden, the picture drawn in it
     draw_pose(p, sprite, target, p.x, p.y, p.facing == -1 and -1 or 1, {relative = "after_body"})
   end
 end
--- The whip to a Magnes point: Julius's code draws his chain there (p_wpa9, a fixed path the host doesn't change), so
--- her own line is drawn over it. Nothing tells a script where the point is, but her hand moves on a circle round it, so
--- the circle through the places her hand has been gives it (least squares).
--- A point once found is kept for the stage, so the next latch on it has her line from its first frame; before that two
--- places are enough (her line has always been SW.length long), and the circle corrects it as soon as it has a few.
-local SW = S.swing
-local points = {}
-local function hang(p, b)
-  if state_of(p, b) ~= 40 or not p.x or not p.y then
-    local w = b.swing
-    if w and w.found and #points < 64 then
-      local px, py = w.ox + w.cx, w.oy + w.cy - SW.hand_up
-      local known = false
-      for _, q in ipairs(points) do if abs(q[1] - px) + abs(q[2] - py) < 4 then known = true break end end
-      if not known then points[#points + 1] = {px, py} end
-    end
-    b.swing = nil
-    return
-  end
-  local w = b.swing
-  local hx, hy = p.x, p.y - SW.hand_up   -- (her raised hand: above the body box's centre while she hangs; screenshot 2026-12-03)
-  if not w then
-    w = {ox = p.x, oy = p.y, n = 0, xx = 0, xy = 0, yy = 0, x = 0, y = 0, xz = 0, yz = 0, z = 0}
-    b.swing = w
-    local best = SW.length + 15
-    for _, q in ipairs(points) do
-      local d = math.sqrt((q[1] - hx) ^ 2 + (q[2] - hy) ^ 2)
-      if d < best then best, w.cx, w.cy = d, q[1] - hx, q[2] - hy end
-    end
-    w.entry = true   -- (the first place may still be the jump's: not part of the circle)
-  end
-  local x, y = p.x - w.ox, p.y - w.oy
-  if w.entry then w.entry = nil
-  elseif w.lx == nil or abs(x - w.lx) + abs(y - w.ly) > 0.05 then
-    local z = x * x + y * y
-    w.n, w.xx, w.xy, w.yy, w.x, w.y = w.n + 1, w.xx + x * x, w.xy + x * y, w.yy + y * y, w.x + x, w.y + y
-    w.xz, w.yz, w.z = w.xz + x * z, w.yz + y * z, w.z + z
-    local n = w.n
-    if n >= SW.samples then
-      local a, c, d = w.xx - w.x * w.x / n, w.xy - w.x * w.y / n, w.yy - w.y * w.y / n
-      local e, g = w.xz - w.x * w.z / n, w.yz - w.y * w.z / n
-      local det = a * d - c * c
-      if det > 1e-3 then
-        local cx, cy = (e * d - g * c) / det / 2, (a * g - c * e) / det / 2
-        if math.sqrt((x - cx) ^ 2 + (y - cy) ^ 2) < SW.max_length and cy < y then w.cx, w.cy, w.found = cx, cy, true end
-      end
-    end
-    if not w.cx and w.lx then
-      local dx, dy = x - w.lx, y - w.ly
-      local d = math.sqrt(dx * dx + dy * dy)
-      if d > 0.1 and d < SW.length then
-        local h = math.sqrt(SW.length ^ 2 - d * d / 4)
-        local nx, ny = -dy / d, dx / d
-        if ny > 0 then nx, ny = -nx, -ny end   -- (the point is above her)
-        w.cx, w.cy = (x + w.lx) / 2 + nx * h, (y + w.ly) / 2 + ny * h
-      end
-    end
-    w.lx, w.ly = x, y
-  end
-  if not w.cx then return end
-  local dx, dy = w.cx - x, w.cy - y
-  local l = math.sqrt(dx * dx + dy * dy)
-  local sprite = hod.body_sprite(p)
-  if l < 4 or not sprite then return end
-  if w.n <= 2 or w.n == SW.samples or w.n == 60 then
-    note("swing" .. w.n, "swing line: places " .. w.n .. ", known points " .. #points .. ", centre %.2f %.2f, hand %.1f %.1f, point %.1f %.1f, length %.1f", p.x, p.y, hx, hy, hx + dx, hy + dy, l)
-  end
-  hod.draw(sprite, SW.frame, hx + dx / 2, hy + dy / 2, {scale_x = l / 4, scale_y = SW.width / 4, angle = -math.atan(dy, dx),   -- (the draw turns the other way)
-          
-           depth = 40000, list = 5, palette = SW.row})
-end
 local function update_taunt(p, b, dt, mine)
   if not mine then return end
   local st = state_of(p, b)
@@ -454,11 +383,9 @@ hod.on("after_update", function(p, dt)
   safe("arm", update_arm, p)
   safe("body", update_body, p, dt, mine)
   safe("taunt", update_taunt, p, body_of(p), dt, mine)
-  safe("swing", hang, p, body_of(p))
 end, BY_CHARACTER)
 
 local function reset()
-  for i = #points, 1, -1 do points[i] = nil end
   for _, b in pairs(buffs) do end_haste(b) end
   owls, discs, buffs, me, pending = {}, {}, {}, {}, {}
 end
