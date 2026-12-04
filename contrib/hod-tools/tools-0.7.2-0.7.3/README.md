@@ -33,7 +33,7 @@ The game's own characters keep their own voices.
 
 Game test: passed offline (a Simon-host test character on seat 13: the bank was queued on Character Select, the cue
 played on confirm, Soma and Alucard kept their own voices, and the script hook fired once per confirm). The Japanese cue
-and two players online are not tried yet.
+(`cue_ja`) passed in the game too. Two players online are not tried yet.
 
 ### 3. Julius host: the character's own whip art
 
@@ -77,7 +77,17 @@ it), so the loader now sets the listed characters' bits there, as it does for th
 shop now needs a non-zero mask: one sold with a mask of 0 is refused, because no character could buy it (say
 `"characters": [...]`). Its unused-slot rows are copies with mask 0 rather than rows of zeros.
 
-Game test: passed (Simon and Jonathan could use a sub-weapon limited to them).
+Game test: passed (Simon and Jonathan could use a sub-weapon limited to them), and the `item_slots` `"characters"` key itself passed a second game check.
+
+## Since 0.7.2 (development version, for 0.7.3 or later)
+
+- **An enemy's own voice bank (`VXJ_`) with Japanese voices:** it loads and plays in the game. Game test: passed.
+- **Dawn of Sorrow, Portrait of Ruin and Order of Ecclesia ROM art:** `rom-icon` and the art recipes read the USA ROMs,
+  and Japanese and Korean ROMs are supported too. Game test: passed for the USA ROMs.
+- **Order of Ecclesia glyph recipes for your Glyphs mod** (`ooe-refectio-art`, `ooe-arma-custos-art`): the output is
+  byte-identical to the expected files offline. The in-game check with Shanoa is **pending**.
+- **In progress, not usable yet:** more ROM-art sources (Game Boy Advance games in several regions and the Double Pack,
+  NES, Rosenkreuzstilette) and a per-character voice language mod.
 
 ## Also fixed
 
