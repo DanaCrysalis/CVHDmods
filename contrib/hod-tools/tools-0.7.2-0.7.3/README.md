@@ -43,9 +43,9 @@ package carries its own whip art with at least the clips and chain-link frames J
 built to load that file from the package. Stock Julius and every other character are unchanged. Whip art with fewer
 clips keeps Julius's chain.
 
-Game test: the whip hold passed in the game: a Julius-host character whose package carries its own `p_wpXX.opd` (at
-least 9 clips and 2 chain frames, like Rusty's `p_wpe0`) shows its own art. The Magnes swing uses the same loaded art but
-was not reached in that test; it is being checked.
+Game test: passed. Your own whip shows on both the whip hold and the Magnes swing (the swing is jump + up + RB), for
+a Julius-host character whose package carries its own `p_wpXX.opd` (at least 9 clips and 2 chain frames, like Rusty's
+`p_wpe0`).
 
 ### 4. Four new characters fit at once: seat 12 is pooled
 
