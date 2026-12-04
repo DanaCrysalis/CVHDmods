@@ -478,9 +478,10 @@ SUBS = [
         "it": ("Shadow Dance", "Le tue ombre danzano\ncon te: nulla ti ferisce."),
         "ja": ("シャドウダンス", "分身と舞い\nしばらく無敵になる。")}),
 ]
-# The sub-weapon mask (+0x22): item_slots refuses a character reference in a sub-weapon row (HoD Tools 0.7.0:
-# "a number"), so her rows open to every new-character seat, 12-15 (bits 11-14), wherever the loader seats her.
-NEW_SEATS_MASK = sum(1 << (seat - 1) for seat in (12, 13, 14, 15))
+# The sub-weapon mask (+0x22): item_slots refuses a character reference there and "characters" for a sub-weapon (HoD
+# Tools 0.7.1), so it is the bit of the seat she asks for. Should the loader ever seat her elsewhere (a third character
+# mod whose UUID sorts before hers on 14), she can't use them there until that changes.
+SUB_MASK = 1 << (SEAT - 1)
 JAVELIN = ("dlc:02/data/item/subweaponset_dlc02.dat", "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020")
 
 
@@ -490,7 +491,7 @@ def item_slots():
         out.append({"uuid": ITEM_UUID[key], "id": key, "kind": "subweapon", "tested_index": index,
                     "from": JAVELIN[0], "from_sha256": JAVELIN[1], "row": 0,
                     "set": [[0x08, "u32", element], [0x0E, "u16", lo], [0x10, "u16", hi], [0x14, "u16", mp],
-                            [0x22, "u32", NEW_SEATS_MASK]],
+                            [0x22, "u32", SUB_MASK]],
                     "text": {lang: list(text[lang]) for lang in LANGS}})
     return out
 

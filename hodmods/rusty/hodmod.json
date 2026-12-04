@@ -5768,7 +5768,7 @@
    "from": "dlc:02/data/item/subweaponset_dlc02.dat",
    "from_sha256": "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020",
    "row": 0,
-   "set": [[8, "u32", 1], [14, "u16", 8], [16, "u16", 40], [20, "u16", 12], [34, "u32", 30720]],
+   "set": [[8, "u32", 1], [14, "u16", 8], [16, "u16", 40], [20, "u16", 12], [34, "u32", 8192]],
    "text": {
     "de": ["Chappy", "Eine Eule stößt auf\nnahe Feinde herab."],
     "en": ["Chappy", "An owl swoops on\nnearby enemies."],
@@ -5786,7 +5786,7 @@
    "from": "dlc:02/data/item/subweaponset_dlc02.dat",
    "from_sha256": "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020",
    "row": 0,
-   "set": [[8, "u32", 0], [14, "u16", 0], [16, "u16", 0], [20, "u16", 50], [34, "u32", 30720]],
+   "set": [[8, "u32", 0], [14, "u16", 0], [16, "u16", 0], [20, "u16", 50], [34, "u32", 8192]],
    "text": {
     "de": ["Sanduhr", "Beschleunigt deine\nSchritte für kurze Zeit."],
     "en": ["Hourglass", "Quickens your steps\nfor a short time."],
@@ -5804,7 +5804,7 @@
    "from": "dlc:02/data/item/subweaponset_dlc02.dat",
    "from_sha256": "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020",
    "row": 0,
-   "set": [[8, "u32", 1], [14, "u16", 14], [16, "u16", 56], [20, "u16", 30], [34, "u32", 30720]],
+   "set": [[8, "u32", 1], [14, "u16", 14], [16, "u16", 56], [20, "u16", 30], [34, "u32", 8192]],
    "text": {
     "de": ["Mind Slasher", "Sternscheiben kreisen\nspiralförmig aus dir."],
     "en": ["Mind Slasher", "Star discs spiral out\nfrom you, cutting all."],
@@ -5822,7 +5822,7 @@
    "from": "dlc:02/data/item/subweaponset_dlc02.dat",
    "from_sha256": "d9e27fc7511818d8a4c92ff5eaba899b20338450cab8ac5a8552aeb067dc8020",
    "row": 0,
-   "set": [[8, "u32", 0], [14, "u16", 0], [16, "u16", 0], [20, "u16", 70], [34, "u32", 30720]],
+   "set": [[8, "u32", 0], [14, "u16", 0], [16, "u16", 0], [20, "u16", 70], [34, "u32", 8192]],
    "text": {
     "de": ["Shadow Dance", "Deine Schatten tanzen\nmit; nichts verletzt dich."],
     "en": ["Shadow Dance", "Your shadows dance with\nyou; nothing can hurt you."],
