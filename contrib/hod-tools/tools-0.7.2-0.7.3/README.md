@@ -84,10 +84,25 @@ Game test: passed (Simon and Jonathan could use a sub-weapon limited to them), a
 - **An enemy's own voice bank (`VXJ_`) with Japanese voices:** it loads and plays in the game. Game test: passed.
 - **Dawn of Sorrow, Portrait of Ruin and Order of Ecclesia ROM art:** `rom-icon` and the art recipes read the USA ROMs,
   and Japanese and Korean ROMs are supported too. Game test: passed for the USA ROMs.
-- **Order of Ecclesia glyph recipes for your Glyphs mod** (`ooe-refectio-art`, `ooe-arma-custos-art`): the output is
-  byte-identical to the expected files offline. The in-game check with Shanoa is **pending**.
-- **In progress, not usable yet:** more ROM-art sources (Game Boy Advance games in several regions and the Double Pack,
-  NES, Rosenkreuzstilette) and a per-character voice language mod.
+- **Order of Ecclesia glyph recipes for your Glyphs mod** (`ooe-refectio-art`, `ooe-arma-custos-art`): game test
+  passed. The art showed on Shanoa when she cast each glyph, built from the USA ROM. The named kinds stay USA-only
+  (game code YR9E). Players with the Japanese (YR9J) or Korean (YR9K) ROM get your drawn Refectio art and no Arma Custos
+  art. We checked offline that the three releases make the same files byte for byte: every `so/` and `sc2/` file the art
+  reads is identical, and only the two 68-byte palette blocks move:
+
+  | Release | Refectio palette block | Arma Custos palette block |
+  |---|---|---|
+  | YR9E (USA) | 0xDA01C | 0xDA14C |
+  | YR9J (Japan) | 0xDA08C | 0xDA1BC |
+  | YR9K (Korea) | 0xDA2C0 | 0xDA3F0 |
+
+  To take the other two releases, the mod would need, per release, an accept entry (game code plus the same four file
+  sha256 values), the palette ranges at that release's offsets, and art overlays whose `rom-sprite` params name that
+  release's code and offsets. Not tried in the game for Japan or Korea; this is optional.
+- **Game Boy Advance ROM art:** every Circle of the Moon, Harmony of Dissonance and Aria of Sorrow release, plus the
+  Double Pack. Game test: passed.
+- **In progress, not usable yet:** more ROM-art sources (NES, Rosenkreuzstilette) and a per-character voice language
+  mod.
 
 ## Also fixed
 
