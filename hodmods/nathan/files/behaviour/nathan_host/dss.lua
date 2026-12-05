@@ -1575,14 +1575,15 @@ local function update_summon(p, s, dt)
   local count = tick and tick[2] or 0
   local power, elem = magic(p, s, URANUS_POWER[a + 1]), S.mercury_elements[a + 1]
   -- the whole view too (Dana's bug notes: the summon's area was too small): this machine's camera, else 640 x 360
-  -- round him; dss.json summon_view_power x the pair's power, each enemy once in 12 ticks (strike key 4)
+  -- round him; dss.json summon_view_power x the pair's power, each enemy once in 12 ticks (its own strike key 3:
+  -- hod.strike takes keys 0-3 only, and a key out of range raises, which turns the whole mod off; particles 0-2)
   local vp = tonumber(S.summon_view_power) or 0
   if vp > 0 then
     local x0, y0, x1, y1
     if hod.camera then x0, y0, x1, y1 = hod.camera() end
     if not (x0 and y1) then x0, y0, x1, y1 = (p.x or sm.x) - 320, (p.y or sm.y) - 180, (p.x or sm.x) + 320, (p.y or sm.y) + 180 end
     local hw, hh = min(4096, (x1 - x0) * .5), min(4096, (y1 - y0) * .5)
-    summon_strike(p, (x0 + x1) * .5, (y0 + y1) * .5, hw, hh, power * vp, elem, 4)
+    summon_strike(p, (x0 + x1) * .5, (y0 + y1) * .5, hw, hh, power * vp, elem, 3)
   end
   local live = {}
   for n = 0, count - 1 do
@@ -1590,7 +1591,7 @@ local function update_summon(p, s, dt)
     if q then
       live[q[1]] = true
       local x, y, hw, hh = sm.x + (q[2] + q[4]) * .5, sm.y + (q[3] + q[5]) * .5, (q[4] - q[2]) * .5, (q[5] - q[3]) * .5
-      local h = summon_strike(p, x, y, hw, hh, power, elem, q[1] % 4)
+      local h = summon_strike(p, x, y, hw, hh, power, elem, q[1] % 3)   -- (keys 0-2: 3 is the view strike's)
       if h and a == 9 then   -- (one particle's strikes share its enemies seen: one heal and aura per enemy, as its collider)
         local seen = sm.seen[q[1]] or {}
         sm.seen[q[1]] = seen
