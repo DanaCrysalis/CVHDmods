@@ -368,6 +368,7 @@
  "neptune_resist": 0.5,
  "neptune_flash_seconds": 0.5,
  "pluto_kill_damage": 1000000,
+ "pluto_serpent_delay": 0.45,
  "sounds": {
   "start": 300,
   "summon": 349

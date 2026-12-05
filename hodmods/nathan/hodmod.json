@@ -972,7 +972,7 @@
        [
         14,
         {
-         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+         "text": "Pluto + Serpent\nThrows a second copy of any subweapon."
         }
        ],
        [
@@ -1875,7 +1875,7 @@
        [
         14,
         {
-         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+         "text": "Pluto + Serpent\nThrows a second copy of any subweapon."
         }
        ],
        [
@@ -2778,7 +2778,7 @@
        [
         14,
         {
-         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+         "text": "Pluto + Serpent\nThrows a second copy of any subweapon."
         }
        ],
        [
@@ -3681,7 +3681,7 @@
        [
         14,
         {
-         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+         "text": "Pluto + Serpent\nThrows a second copy of any subweapon."
         }
        ],
        [
@@ -4584,7 +4584,7 @@
        [
         14,
         {
-         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+         "text": "Pluto + Serpent\nThrows a second copy of any subweapon."
         }
        ],
        [
@@ -5487,7 +5487,7 @@
        [
         14,
         {
-         "text": "Pluto + Serpent\nExtra subweapon; excludes Cross."
+         "text": "Pluto + Serpent\nThrows a second copy of any subweapon."
         }
        ],
        [
@@ -8079,6 +8079,28 @@
     ],
     "frame": "card-icon/card_frame",
     "dim_frame": "card-icon/card_dim_frame"
+   }
+  ],
+  "menu_labels": [
+   {
+    "slot": "rb",
+    "characters": [
+     {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "id"
+     }
+    ],
+    "text": "Action Card"
+   },
+   {
+    "slot": "enchanted",
+    "characters": [
+     {
+      "character": "a7d99a26-f2e1-4c2b-b4da-0ab2b0cb0676",
+      "as": "id"
+     }
+    ],
+    "text": "Attribute Card"
    }
   ]
  },

@@ -482,7 +482,6 @@ hod.on("after_update", function(p, dt)
       local spent = s.mp_before - mp_of(p)
       if state == 37 and s.state_before ~= 37 then spent = spent - S.tackle_mp end
       refund(p, s, spent)
-      if SHOTS.on and spent >= .5 then SHOTS.second_subweapon(p, s, s.held) end   -- (Pluto + Serpent: a throw seen)
     end
     s.mp_mark = mp_of(p)
     NET.announce(p, v, s, dt)
@@ -513,12 +512,16 @@ hod.on("after_update", function(p, dt)
   s.shield = active_pair(p, s, JUPITER, 6) and s.moving and (s.held & 3) ~= 0 and (s.held & 3) ~= 3
   -- step 4: the all-DSS frame (actors, Pluto's bone and shadow), then the pool; step 6: the drawing (the body's frame
   -- and palette, the layers in Dana's order, the pool, the shadow echo)
+  if s.second then SHOTS.second_due(p, s, dt) end   -- (Pluto + Serpent: the throws the cast event queued)
+  if p.is_local then   -- (Pluto + Unicorn: this machine's Nathan while the pair is on, for SHOTS.harmless_by)
+    if active_pair(p, s, PLUTO, 8) then SHOTS.harmless_on = p elseif SHOTS.harmless_on == p then SHOTS.harmless_on = nil end
+  end
   if SHOTS.on then
     SHOTS.all_dss_frame(p, s, dt, state, motion)
     SHOTS.update(p, s, dt, state, motion)
   end
   DRAW.frame(p, v, s, state, motion)
-  if p.is_local then SWAP.menus(p, v, s) end
+  if p.is_local then SWAP.menus(p, v) end
 end, BY_CHARACTER)
 
 -- the whip's own hit (E6/X4, RefreshWhip): a paid Mercury swing adds the pair's element. The held spin (motions
@@ -594,11 +597,23 @@ end, BY_CHARACTER)
 -- Pluto + Unicorn: his native sub-weapons' hits do nothing either. hurt's 6th argument `by` is the player behind the
 -- source (HoD Tools after 0.6.1; nil before, so nothing changes there). No filter: an enemy target never matches the
 -- character filter.
+-- When `by` is nil the source may still be his: a shot's `owner`, or the player himself (SHOTS.harmless_by). Tried in
+-- the game 2026-12-05: whip, sub-weapons, the Tackle, slide and dive kick deal no damage while the pair is on.
+function SHOTS.harmless_by(source, by)
+  if by then return by, "by" end
+  local n = SHOTS.harmless_on
+  if not source or not n then return nil end
+  if source == n then return n, "self" end
+  local ok, owner = pcall(hod.get, source, "owner")
+  if ok and owner == n then return n, "owner" end
+  return nil
+end
 hod.on("hurt", function(target, source, amount, elements, status, by)
-  if not by or by == target then return end
-  local v = hod.vars(by)
+  local who = SHOTS.harmless_by(source, by)
+  if not who or who == target then return end
+  local v = hod.vars(who)
   local s = v and v.dss
-  if s and active_pair(by, s, PLUTO, 8) then return {cancel = true} end
+  if s and active_pair(who, s, PLUTO, 8) then return {cancel = true} end
 end)
 
 -- ---- step 4: the projectile pool (nathan_projectiles_guest.h, nathan_dss_combinations.h) ---------------------------
@@ -1123,20 +1138,24 @@ local function saturn_shot(p, s, pressed, dt)
   end
 end
 
--- Pluto + Serpent: a second sub-weapon follows each one he throws (the caller saw his MP drop with B held)
-local function second_subweapon(p, s, held)
-  if held & 0x10 == 0 or not active_pair(p, s, PLUTO, 1) then return end
-  local slot = held & 8 ~= 0 and 11 or held & 4 ~= 0 and 9 or held & 3 ~= 0 and 10 or 8
-  local family = crash_family(hod.get(p, "equip." .. slot))
-  if family >= 7 or family == 3 then return end
-  local dir = facing(p)
-  local q = dss_shot(p.x + dir * 20, p.y - 26, dir * 200, 0, 40, 0, magic(p, s, 1), 0, 1.5)
-  q.art = CRASH_ART[family + 1]
-  if family == 1 then q.vy, q.timing = -200, GRAVITY end
-  if family == 2 then q.vy, q.element = 90, 0x800 end
-  if family == 4 then q.kind = ROCK end
-  if family == 5 then q.kind, q.vx, q.element = CRASH_ORBIT, 48, 0x800 end
-  add(s, q)
+-- Pluto + Serpent: a second sub-weapon follows each one he throws. The game's cast event names the sub-weapon (index
+-- = item - 0x60F, and its level) and SHOTS.second_due makes it dss.json pluto_serpent_delay later as the game's own
+-- object (hod.cast_skill: its own flight, spin, sound, damage and hits; no pose, no MP, no second cast event). Only his
+-- own machine can make one (cast_skill is nil for a remote copy), so partners online don't see the second throw.
+-- (The compiled port's trigger, an MP drop with button 0x10 held, never fired here: the Simon host's sub-weapon
+-- button is 0x80; the first Lua version drew pool shots with stand-in flight, wrong for most sub-weapons.)
+-- Every sub-weapon he can throw is copied, Cross, the retro and DLC ones too (user, 2026-12-04; Dana's compiled pair
+-- left out Cross and anything past Item Crash's seven families).
+local function second_subweapon(p, s, index, level)
+  if not p.is_local or not alive(p) or not active_pair(p, s, PLUTO, 1) or math.type(index) ~= "integer" then return end
+  level = math.type(level) == "integer" and min(98, max(0, level)) or 0
+  -- (his facing, 1 right / -1 left. The game's factory takes its facing word (0 right, 1 left); HoD Tools 0.7.3's proxy
+  -- passed dir on as it was, so there the object always faces left; the fix is in the tools PR feat/saved-loadout-read.)
+  local ok, h = pcall(hod.cast_skill, {player = p, kind = "subweapon", index = index, level = level, dir = facing(p)})
+  if not (ok and h) and not s.second_warned then
+    s.second_warned = true
+    hod.log("warn", "dss: Pluto + Serpent: the game made no sub-weapon " .. index .. " (" .. tostring(h) .. ")")
+  end
 end
 
 -- Saturn's familiars: the nearest enemy within 400 px with no terrain between it and the familiar (bug notes: they
@@ -1447,6 +1466,34 @@ end
 SHOTS.direct_cast, SHOTS.update, SHOTS.draw, SHOTS.record_swing = direct_cast, update_pool, draw_pool, record_swing
 SHOTS.all_dss_frame, SHOTS.saturn_shot, SHOTS.second_subweapon = all_dss_frame, saturn_shot, second_subweapon
 SHOTS.reset, SHOTS.count, SHOTS.on = reset_pool, count, SHOTS_ON
+function SHOTS.second_due(p, s, dt)
+  local l = s.second
+  if not l then return end
+  for i = #l, 1, -1 do
+    local e = l[i]
+    e.t = e.t - dt
+    if e.t <= 0 then
+      table.remove(l, i)
+      second_subweapon(p, s, e.index, e.level)
+    end
+  end
+  if #l == 0 then s.second = nil end
+end
+-- the throw itself stays native; a raised error would turn the mod off, so the handler runs under pcall
+hod.on("cast", function(p, kind, index, level)
+  pcall(function()
+    local s = hod.vars(p).dss   -- (only his players have DSS state)
+    if s and p.is_local and math.type(index) == "integer" and active_pair(p, s, PLUTO, 1) then
+      local l = s.second or {}
+      s.second = l
+      if #l < 4 then
+        local d = S.pluto_serpent_delay
+        l[#l + 1] = {t = (type(d) == "number" and d >= 0 and d <= 2) and d or .45, index = index, level = level}
+      end
+    end
+  end)
+  return "native"
+end, {filter = {kind = "subweapon"}})
 
 -- ---- step 5: Uranus' summon (nathan_uranus_guest.h BeginSummon / UpdateSummon / AnchorSummon, nathan.h's aura hit) ---
 -- 448 ticks: hod.anchor holds him where the cast started (this machine's player); at 1 s the attribute's sound, and
@@ -1924,19 +1971,21 @@ local function swap_input(p, s, held)
   return show
 end
 -- the menus' rows for the equipped Action card (retained: set when they change)
-local function menus(p, v, s)
-  local action = hod.get(p, "equip.12") or 0
-  local a = ACTION_OF[action]
+-- the rows from a loadout: {action = item, b = equip.8's item, n = {[card item] = copies}} (his player's, or the one
+-- remembered in the mod's store for the menus before a stage, where no screen hands over a player)
+function SWAP.rows(m, holder)
+  local a = ACTION_OF[m.action or 0]
   local row = a and MENU_ROW[a]
-  local family = row == 9 and crash_family(hod.get(p, "equip.8")) or 7
-  local ac = row and copies(p, action) or 0
+  local family = row == 9 and crash_family(m.b) or 7
+  local n = m.n
+  local ac = row and math.min(CAP, n[m.action] or 0) or 0
   local key = tostring(row) .. "/" .. ac .. "/" .. family
-  for _, id in ipairs(ATTRIBUTE_LIST) do key = key .. "/" .. copies(p, id) end
-  if key == v.menu_key then return end
-  v.menu_key = key
+  for _, id in ipairs(ATTRIBUTE_LIST) do key = key .. "/" .. (n[id] or 0) end
+  if key == holder.menu_key then return end
+  holder.menu_key = key
   for c, id in ipairs(ATTRIBUTE_LIST) do
     if row then
-      local lv = math.floor(math.max(1, math.min(CAP, (ac + copies(p, id)) * .5)))
+      local lv = math.floor(math.max(1, math.min(CAP, (ac + math.min(CAP, n[id] or 0)) * .5)))
       local mp = S.pair_menu_mp[row * 10 + c]
       if row == 9 and c == 1 then mp = family < 7 and S.cost.crash[family + 1] or 0 end
       hod.menu_footer(id, lv, mp ~= 0 and mp or nil)
@@ -1946,6 +1995,62 @@ local function menus(p, v, s)
       if PAIR_TEXT then hod.item_text(id, nil) end
     end
   end
+end
+-- the store's copy: one flat array {action, b, the 10 Attribute cards' copies, the 10 Action cards' copies}
+function SWAP.remember(m)
+  if not (hod.store and hod.store.ready and hod.store.ready()) then return end
+  local list = {m.action or 0, m.b or 0}
+  for _, id in ipairs(ATTRIBUTE_LIST) do list[#list + 1] = m.n[id] or 0 end
+  for _, id in ipairs(ACTION_LIST) do list[#list + 1] = m.n[id] or 0 end
+  local key = table.concat(list, ",")
+  if key == SWAP.stored_key then return end
+  SWAP.stored_key = key
+  local ok, err = pcall(hod.store.set, "menu_loadout", list)
+  if not ok and not SWAP.store_error then
+    SWAP.store_error = true
+    hod.log("warn", "dss: store: " .. tostring(err))
+  end
+end
+-- the menus before a stage (proxy after 0.7.3): his loadout and the card counts read from this machine's save, as the
+-- compiled port's description and footer hooks did (his seat: the characters data file's id); false on an older proxy
+function SWAP.from_save()
+  if not hod.saved_equip then return false end
+  if SWAP.seat == nil then
+    -- (hod.data gives a userdata view, not a table: no type(...) == "table" check here)
+    local ok, id = pcall(function() return hod.data("characters").nathan.id end)
+    SWAP.seat = ok and math.type(id) == "integer" and id >= 1 and id <= 16 and id or false
+  end
+  if not SWAP.seat then return false end
+  local action = hod.saved_equip(SWAP.seat, 12)
+  if action == nil then return false end
+  local m = {action = action, b = hod.saved_equip(SWAP.seat, 8) or 0, n = {}}
+  for _, id in ipairs(ATTRIBUTE_LIST) do m.n[id] = hod.owned(nil, id) or 0 end
+  for _, id in ipairs(ACTION_LIST) do m.n[id] = hod.owned(nil, id) or 0 end
+  SWAP.rows(m, SWAP)
+  return true
+end
+function SWAP.recall()
+  if not (hod.store and hod.store.ready and hod.store.ready()) then return nil end
+  local ok, list = pcall(hod.store.get, "menu_loadout")
+  if not ok or type(list) ~= "table" or #list ~= 22 then return nil end
+  local m = {action = list[1], b = list[2], n = {}}
+  for i, id in ipairs(ATTRIBUTE_LIST) do m.n[id] = list[2 + i] end
+  for i, id in ipairs(ACTION_LIST) do m.n[id] = list[12 + i] end
+  SWAP.stored_key = table.concat(list, ",")
+  return m
+end
+-- his player's rows (slot, item: the equip event's change, which the slot may not hold yet); remembered for the menus
+local function menus(p, v, slot, item)
+  local function worn(n)
+    if slot == n and math.type(item) == "integer" then return item end
+    return hod.get(p, "equip." .. n) or 0
+  end
+  local m = {action = worn(12), b = worn(8), n = {}}
+  for _, id in ipairs(ATTRIBUTE_LIST) do m.n[id] = copies(p, id) end
+  for _, id in ipairs(ACTION_LIST) do m.n[id] = copies(p, id) end
+  SWAP.rows(m, SWAP)   -- (one holder: the rows are this machine's, whoever set them last)
+  SWAP.last = m
+  SWAP.remember(m)
 end
 -- both equipped cards over him while the swap shows
 local function draw_cards(p, s, sprite, x, y)
@@ -1957,10 +2062,53 @@ local function draw_cards(p, s, sprite, x, y)
   end
 end
 SWAP.input, SWAP.menus, SWAP.draw = swap_input, menus, draw_cards
--- the equip menu changes cards while no update runs (paused): its equip event refreshes the rows at once
+-- the equip menu changes cards while no update runs (paused): its equip event refreshes the rows at once, from the
+-- item the event names (the game may not have written the slot yet: read back, the rows kept the old Action card's
+-- texts until the next update, after the menu closed)
 hod.on("equip", function(p, slot, item)
-  if p.is_local and (slot == 8 or slot == 12 or slot == 13) then menus(p, hod.vars(p), nil) end
+  if p.is_local and (slot == 8 or slot == 12 or slot == 13) then menus(p, hod.vars(p), slot, item) end
 end, BY_CHARACTER)
+-- the menus' own frame (the equipment screens before a stage too, where no update of his runs): the rows for the
+-- player a screen hands over when it is his (the compiled port read the save's loadout at each description query).
+hod.on("menu", function(screen, who)
+  local ok, err = pcall(function()
+    local p
+    if who ~= nil and type(who) ~= "number" and who.is_local then
+      local v = hod.vars(who)
+      if v and v.dss then p = who end
+    end
+    if p then menus(p, hod.vars(p))
+    elseif SWAP.from_save() then   -- (a proxy with hod.saved_equip: his loadout as the save holds it, every draw)
+    elseif not SWAP.last then   -- (an older proxy, no player of his yet this start: the loadout the store remembers)
+      SWAP.last = SWAP.recall() or false
+      if SWAP.last then SWAP.rows(SWAP.last, SWAP) end
+    end
+  end)
+  if not ok and not SWAP.menu_error then
+    SWAP.menu_error = true
+    hod.log("warn", "dss: menu handler: " .. tostring(err))
+  end
+end)
+-- the store arrives after the game's load (before any stage): the menus show the remembered loadout from then on
+pcall(hod.on, "store", function(reason)   -- (pcall: a proxy without the store event still loads the mod)
+  pcall(function()
+    local m = SWAP.recall()
+    if m then SWAP.last = m SWAP.rows(m, SWAP) end
+  end)
+end)
+-- an equipment change with no player of his (the menus before a stage), if the game reports one: a new Action or B
+-- slot item updates the remembered loadout.
+hod.on("equip", function(p, slot, item)
+  pcall(function()
+    if p ~= nil and type(p) ~= "number" then return end
+    local m = SWAP.last or SWAP.recall()
+    if not m or math.type(item) ~= "integer" then return end
+    if slot == 12 and ACTION_OF[item] then m.action = item elseif slot == 8 then m.b = item else return end
+    SWAP.last = m
+    SWAP.rows(m, SWAP)
+    SWAP.remember(m)
+  end)
+end)
 end
 
 -- ---- step 8: online (nathan_module.cpp Announce / the E1 replay, by the engine's hod.net) --------------------------

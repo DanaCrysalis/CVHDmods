@@ -1718,6 +1718,15 @@
     "dim_frame": "card-icon/card_dim_frame"
    }
   ],
+  "menu_labels": [
+   {
+    "slot": "enchanted",
+    "characters": [
+     2
+    ],
+    "text": "Familiar"
+   }
+  ],
   "bins": {
    "spells": {
     "build": {

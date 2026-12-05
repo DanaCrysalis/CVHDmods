@@ -336,14 +336,29 @@ local function cube_below(self, x, bottom)
   return nil
 end
 -- (one 16 x 16 cell, [x - 8, x + 8) x [y - 8, y + 8): the block's centre is snapped to the grid on both axes, x at
--- the cast and y on landing, as the behaviour API spec's Cubus note says)
-local function cube_box(b) return b.x - HALF, b.y - HALF, b.x + HALF, b.y + HALF end
+-- the cast and y on landing, as the behaviour API spec's Cubus note says. A block that rests 8 px into a cell (on a
+-- half ledge 0x21 / 0x31, or on such a block) is b.half: solid as the bottom half (0x33) of the cell above, flush with
+-- its drawn top, when the proxy has hod.solid_box's "bottom" shape. An older proxy makes the whole cell, so the first
+-- such cell is read back once: without the shape, blocks keep to whole cells (8 px up on a half ledge).)
+local HALF_CELLS = nil   -- (nil: not known yet; true: bottom halves work; false: whole cells only)
+local function cube_box(b)
+  if b.half then return b.x - HALF, b.y - TILE, b.x + HALF, b.y end
+  return b.x - HALF, b.y - HALF, b.x + HALF, b.y + HALF
+end
 local function cube_solid_on(p, b)
   if b.cell or not hod.solid_box then return end
   local x0, y0, x1, y1 = cube_box(b)
   local ticks = math.min(3600, math.max(1, CB.stay_ticks - b.stayed))
-  local ok, n = pcall(hod.solid_box, p, x0, y0, x1, y1, ticks)
+  local ok, n = pcall(hod.solid_box, p, x0, y0, x1, y1, ticks, b.half and "bottom" or nil)
   b.cell = (ok and (n or 0) > 0) or nil
+  if b.cell and b.half and HALF_CELLS == nil and hod.cell then
+    local code = hod.cell(b.x, b.y - 4)
+    if code == 0x33 then HALF_CELLS = true elseif code == 0x03 then HALF_CELLS = false end
+    note("cubus half", "cubus: half cells %s (cell read 0x%02X)", tostring(HALF_CELLS), code or 0)
+  end
+  if b.half and HALF_CELLS == false then   -- (the whole cell was made: the block sits in it, 8 px up)
+    b.half, b.y = false, b.y - HALF
+  end
 end
 local function cube_solid_off(p, b)
   if b.cell and hod.solid_clear then pcall(hod.solid_clear, p, cube_box(b)) end
@@ -367,35 +382,51 @@ hod.on("cast", function(p, kind, index, level)
   return "handled"
 end, {filter = {kind = "glyph", index = IDX.cubus}})
 
+-- Ground under a landed block. Its cell is snapped onto the grid, but a stock ledge can have its top inside the cell
+-- below (half-height platforms 0x21/0x31 at row 8, slopes), so the whole cell under it is probed, not just its top row.
+local function cube_ground(b)
+  local bottom = b.y + HALF
+  if cube_below(b, b.x, bottom + 1) then return true end
+  for dy = 1, TILE - 1 do   -- (not the next cell down: an empty cell under it is no ground)
+    if solid(b.x, bottom + dy) then return true end
+  end
+  return false
+end
 local function step_cube(p, s, b)
   b.t = b.t + 1
   if b.ph == "form" then
     if b.t >= CB.form_ticks then b.ph, b.t, b.vy = "fall", 0, 0 end
   elseif b.ph == "fall" then
+    if b.settled then   -- (a block that has landed keeps using its time while it falls again)
+      b.stayed = b.stayed + 1
+      if b.stayed >= CB.stay_ticks then b.ph, b.t = "crumble", 0 return true end
+    end
     b.vy = math.min(b.vy + CB.gravity, CB.max_fall)
-    local landed = false
+    local landed, surface = false, nil
     for _ = 1, math.max(1, math.ceil(b.vy)) do
       local top = cube_below(b, b.x, b.y + HALF + 1)
-      if top then b.y, landed = top - HALF, true break end
-      if solid(b.x, b.y + HALF + 1) then landed = true break end
+      if top then surface, landed = top, true break end
+      if solid(b.x, b.y + HALF + 1) then surface, landed = b.y + HALF + 1, true break end
       b.y = b.y + 1
     end
     if p.is_local and b.power then   -- (falling onto an enemy hits it: each enemy once in 2 s)
       hod.strike{owner = p, x = b.x, y = b.y, hw = HALF, hh = HALF, power = b.power, elements = EL.cubus,
                  life = 1 / 30, key = 3, ["repeat"] = 2}   -- (2 s, the engine's most)
     end
-    if landed or b.t >= CB.max_fall_ticks then
-      b.ph, b.t = "stay", 0
-      if landed then
-        b.y = math.floor((b.y + HALF + 1) / TILE) * TILE - HALF   -- (onto the grid: one cell, not two)
-        cube_solid_on(p, b)
-      end
+    if landed then
+      b.ph, b.t, b.settled = "stay", 0, true
+      -- (its bottom onto the grid, or onto a cell's middle when half cells may work: one cell, not two)
+      local step = HALF_CELLS == false and TILE or HALF
+      local bottom = math.floor(surface / step) * step
+      b.y, b.half = bottom - HALF, bottom % TILE ~= 0
+      cube_solid_on(p, b)
+    elseif b.t >= CB.max_fall_ticks then   -- (fell out of the stage: nothing to land on)
+      b.ph, b.t = "crumble", 0
     end
   elseif b.ph == "stay" then
     b.stayed = b.stayed + 1
-    -- (the point tested is in the cell under the block, never in its own solid cell)
-    local held = cube_below(b, b.x, b.y + HALF + 1) ~= nil or solid(b.x, b.y + HALF + 1)
-    if not held then
+    -- (the points tested are in the cell under the block, never in its own solid cell)
+    if not cube_ground(b) then
       cube_solid_off(p, b)
       b.ph, b.t, b.vy = "fall", 0, 0     -- (falls again and keeps the time it has stayed)
     elseif b.stayed >= CB.stay_ticks then
@@ -445,8 +476,11 @@ local function draw(p, s)
         local stretch = hod.clamp(0.7 + 0.3 * len / U.art_trail, 0.6, 1.6)
         draw_turned(ART.umbra, UMBRA_FLY[(q.t // 4) % 6 + 1], q.x, q.y, along, false, stretch)
       end
-    elseif q.k == "cube" and hod.sprite_ready(ART.cubus) then
-      hod.draw(ART.cubus, cube_frame(q), q.x, q.y)
+    elseif q.k == "cube" then
+      local ready = hod.sprite_ready(ART.cubus)
+      note("cubus art " .. tostring(hod.stage and hod.stage()), "cubus on %s: art ready %s, phase %s, frame %d, at %s %s",
+        tostring(hod.stage and hod.stage()), tostring(ready), q.ph, cube_frame(q), tostring(q.x), tostring(q.y))
+      if ready then hod.draw(ART.cubus, cube_frame(q), q.x, q.y) end
     end
   end
   local sh = s.scutum
