@@ -3,17 +3,17 @@
  "format_version": 1,
  "uuid": "e399d2d4-635f-4876-8357-7db8b13cba20",
  "id": "rusty",
- "version": 1,
+ "version": 2,
  "title": "Rusty (PC-98)",
  "summary": "By Dana (Discord: danacrysalis), CVHDmods. Rustea Sprincul from C-Lab's Rusty (PC-98) as a new character on the Julius character host: her own whip in every direction, body art, sounds and menu art, and her four sub-weapons (Chappy, Hourglass, Mind Slasher, Shadow Dance) as Lua scripts. Her art and sounds are made on your machine from your own Rusty hard-disk image (the Japanese release or the English patch). Needs Julius's DLC and HoD Tools 0.7.3 or later.",
  "author": "Dana (danacrysalis)",
- "made_with": {"tool": "rusty_hodmod.py", "version": "1"},
+ "made_with": {"tool": "rusty_hodmod.py", "version": "2"},
  "online": "safe",
  "backup": ["saves"],
  "warning": "Saves that hold Rusty, her whip or her sub-weapons may not load right once this mod is off. Your saves are backed up each time you turn it on.",
  "needs": ["packages", "resources", "pc98-convert", "file-overlay", "table-edit", "item-slots", "behaviour"],
  "touches": ["rusty-weapon-index-164"],
- "builds": [{"name": "wrexxial-v0.6.0", "family": "wrexxial", "tested": false}],
+ "builds": [{"name": "wrexxial-v0.6.0-2d977c2", "family": "wrexxial", "tested": false}, {"name": "wrexxial-v0.6.0", "family": "wrexxial", "tested": false}],
  "resources": {
   "sources": [
    {
