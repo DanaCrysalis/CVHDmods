@@ -2,7 +2,7 @@
  "format": "hodmod",
  "format_version": 1,
  "id": "nathan",
- "version": 11,
+ "version": 12,
  "title": "Nathan Graves (Circle of the Moon)",
  "summary": "By Dana (Discord: danacrysalis), CVHDmods, ported with permission. Nathan Graves as a new character on the Simon character host: the Hunter Whip, Circle of the Moon's Dual Set-up System (10 Action and 10 Attribute cards, all 100 pairs) and the Tackle, run as Lua scripts in the HoD proxy's behaviour engine. Cards drop from enemies and Hard boss chests. His sprites and sounds are made on your machine from your own CotM USA ROM and Simon Belmont DLC. Needs the Simon Belmont DLC.",
  "author": "Dana (danacrysalis), ported by HoD Map Editor",

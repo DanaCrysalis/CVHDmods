@@ -6,8 +6,8 @@ covers the whole view.
 Dana's bug notes: "summon AoE is too small" ("the whole visible area, or at least 2x"). Uranus's summons struck only
 their art's particle boxes. v10 adds, on each visible tick of a summon, one strike over this machine's view
 (hod.camera, HoD Tools after 0.6.1; without it a 640 x 360 box round him), at dss.json "summon_view_power" times the
-pair's own power (default 0.5, a first pick to tune), each enemy once every 12 ticks (its own strike key 4; the
-particles use 0-3). The particle hits stay. Black Dog's view strike heals nothing and gives no aura (only its
+pair's own power (default 0.5, a first pick to tune), each enemy once every 12 ticks (its own strike key 3; the
+particles use 0-2 since v12: hod.strike takes keys 0-3 only). The particle hits stay. Black Dog's view strike heals nothing and gives no aura (only its
 particles do), and Pluto's (a == 8) summon still strikes nothing.
 Card Swap (as the tools' own nathan v9 of HoD Tools 0.7.0 makes it, tools/make_hodmods.py nathan_host_package): the
 host package's weapon table gets one "utility" row after the Hunter Whip (table-row "utility": 1, weapon 0x96 = item
@@ -53,14 +53,15 @@ def change_dss_lua(t):
 """, """\
   local power, elem = magic(p, s, URANUS_POWER[a + 1]), S.mercury_elements[a + 1]
   -- the whole view too (Dana's bug notes: the summon's area was too small): this machine's camera, else 640 x 360
-  -- round him; dss.json summon_view_power x the pair's power, each enemy once in 12 ticks (strike key 4)
+  -- round him; dss.json summon_view_power x the pair's power, each enemy once in 12 ticks (its own strike key 3:
+  -- hod.strike takes keys 0-3 only, and a key out of range raises, which turns the whole mod off; particles 0-2)
   local vp = tonumber(S.summon_view_power) or 0
   if vp > 0 then
     local x0, y0, x1, y1
     if hod.camera then x0, y0, x1, y1 = hod.camera() end
     if not (x0 and y1) then x0, y0, x1, y1 = (p.x or sm.x) - 320, (p.y or sm.y) - 180, (p.x or sm.x) + 320, (p.y or sm.y) + 180 end
     local hw, hh = min(4096, (x1 - x0) * .5), min(4096, (y1 - y0) * .5)
-    summon_strike(p, (x0 + x1) * .5, (y0 + y1) * .5, hw, hh, power * vp, elem, 4)
+    summon_strike(p, (x0 + x1) * .5, (y0 + y1) * .5, hw, hh, power * vp, elem, 3)
   end
   local live = {}
 """, "summon view strike")
