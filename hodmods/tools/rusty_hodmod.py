@@ -27,7 +27,7 @@ import hodmod_dropin as dropin  # noqa: E402
 
 SRC = os.path.join(HERE, "rusty_v1")
 MID = "rusty"
-VERSION = 1
+VERSION = 2
 MOD_UUID = "e399d2d4-635f-4876-8357-7db8b13cba20"
 CHAR_UUID = "900586b1-dcf0-42ee-bbf3-e66b1a2429fe"
 PKG_UUID = "1555d294-b440-4f90-88b5-5f01976b94b8"
@@ -620,7 +620,8 @@ def manifest():
                    "Your saves are backed up each time you turn it on.",
         "needs": ["packages", "resources", "pc98-convert", "file-overlay", "table-edit", "item-slots", "behaviour"],
         "touches": ["rusty-weapon-index-164"],
-        "builds": [{"name": "wrexxial-v0.6.0", "family": "wrexxial", "tested": False}],
+        "builds": [{"name": "wrexxial-v0.6.0-2d977c2", "family": "wrexxial", "tested": False},
+                   {"name": "wrexxial-v0.6.0", "family": "wrexxial", "tested": False}],
         "resources": resources(),
         "packages": [package()],
         "characters": [{"uuid": CHAR_UUID, "name": "Rusty", "seat": SEAT, "package": PKG, "def": DEF}],
