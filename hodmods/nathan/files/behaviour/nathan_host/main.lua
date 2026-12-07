@@ -26,6 +26,7 @@ local T = S.tackle
 local SND = S.sounds
 local NAME = "nathan"
 local IDLE = 1   -- the template's idle state (simon.json states.idle)
+local LAND = 17   -- the soft landing (simon.json states.landing)
 
 local function num(v, lo, hi, what)
   assert(type(v) == "number" and v >= lo and v <= hi, "settings: " .. what .. " " .. lo .. ".." .. hi)
@@ -153,10 +154,13 @@ hod.on("after_update", function(p, dt)
   if state ~= old_state and state == 11 and not air(old_state) then play(p, SND.jump)
   elseif state ~= old_state and state == 12 then play(p, SND.air_jump)
   elseif air(old_state) and ground(state) then play(p, SND.land) end
-  if p.is_local and air(old_state) and whip_any(old_motion) and (state == 23 or state == 24 or state == 25) then
+  if p.is_local and air(old_state) and whip_any(old_motion) and (state == 23 or state == 24) then
     -- (bug notes: an air whip that lands became Simon's standing whip and held him to the floor; it ends, as other
-    -- characters' air attacks do)
-    hod.set_state(p, IDLE)
+    -- characters' air attacks do. It ends in the landing state, not stand: the converted whip leaves attack_kind
+    -- (ctrl+608) at 0, and only the landing states' enter sets it back to 6; with stand it stayed 0, and the air
+    -- states try the double jump only at 6, so the next jump had none. State 25 is never current here: air attacks
+    -- run alongside the jump or fall state)
+    hod.set_state(p, LAND)
     return
   end
   if (state == 23 or state == 24) and (motion == 191 or motion == 192) then   -- the held spin: every 8 CotM ticks
