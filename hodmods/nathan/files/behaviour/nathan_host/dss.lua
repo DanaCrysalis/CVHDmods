@@ -270,6 +270,13 @@ local function wanted_map(s)
     end
     put(191, 0) put(192, 2)
   end
+  -- (the whole map, every time: the proxy keeps ONE motion map per seat and writes it into a copy's table right after
+  -- that copy's before_update, so two Nathans online share it; an id left out is given back for one copy only. Each
+  -- whip motion is named, with its native slot (dss.json whip_native_slots) when no pair changes it)
+  for id, slot in pairs(S.whip_native_slots or {}) do
+    local k = tonumber(id)
+    if k and m[k] == nil then put(k, slot) end
+  end
   if s.action ~= URANUS and s.cast > 0 then   -- (the cast pose: every motion on body slots 0-3 plays kCastSlot)
     for id, slot in pairs(m) do if slot <= 3 then m[id] = ART.cast_slot end end
     for id, slot in pairs(ART.base_slots or {}) do
@@ -346,8 +353,9 @@ end
 hod.on("character_spawn", function(p)
   local v = hod.vars(p)
   for k, h in pairs(v.mods or {}) do if k ~= "last" then hod.withdraw(h) end end
-  v.dss, v.mods, v.map, v.clip = new_state(), nil, "", nil
+  v.dss, v.mods, v.clip = new_state(), nil, nil
   hod.motion_map(p, nil)
+  DRAW.seat_map = nil   -- (the seat's map is empty now: the next before_update of any copy sends its own)
 end, BY_CHARACTER)
 
 -- input (this machine's player, before its native update): RB and Y belong to the DSS; nothing reaches the game while
@@ -437,9 +445,11 @@ hod.on("before_update", function(p, dt)
   end
   SUMMONS.update(p, s, dt)
   if started then DSS.sound(p, s.action == URANUS and S.sounds.summon or S.sounds.start) end
+  -- (this copy's whip poses, sent from its own before_update: the proxy applies the seat's one map right after it, so
+  -- each copy gets its own; DRAW.seat_map is what the seat holds now, so one Nathan sends only on a change)
   local m = wanted_map(s)
   local key = map_key(m)
-  if key ~= v.map then v.map = key hod.motion_map(p, m) end
+  if key ~= DRAW.seat_map then DRAW.seat_map = hod.motion_map(p, m) and key or nil end
   update_modifiers(p, v, s)
   s.invulnerable = math.max(0, s.invulnerable - dt)
   s.flash = math.max(0, s.flash - dt)
@@ -491,9 +501,7 @@ hod.on("after_update", function(p, dt)
   v.last_motion = motion
   if not whip_state(state, motion) then s.paid_swing = false end
   progress(p, s, dt, state, motion)
-  local m = wanted_map(s)   -- (a swing just paid changes the whip's poses for the next update)
-  local key = map_key(m)
-  if key ~= v.map then v.map = key hod.motion_map(p, m) end
+  -- (a swing just paid changes the whip's poses for the next update: before_update sends them, as the map is applied)
   -- the whip's clip by attribute (E6): 2 + attribute x 3 + pose; Mars and Pluto + Black Dog swing the sword clip 32
   local clip
   local pluto9 = active_pair(p, s, PLUTO, 9)
