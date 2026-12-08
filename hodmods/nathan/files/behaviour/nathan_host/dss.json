@@ -361,6 +361,7 @@
  "heart_mp_multiplier": 2.0,
  "mastery_bonus": 0.2,
  "whip_row": 149,
+ "whip_native_slots": {"187": 16, "188": 17, "189": 16, "190": 16, "191": 28, "192": 29},
  "summon_view_power": 0.5,
  "int_lck_bonus": 1.25,
  "jupiter_invulnerable_seconds": 4,

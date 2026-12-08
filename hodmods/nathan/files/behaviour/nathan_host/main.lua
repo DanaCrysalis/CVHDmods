@@ -26,6 +26,10 @@ local T = S.tackle
 local SND = S.sounds
 local NAME = "nathan"
 local IDLE = 1   -- the template's idle state (simon.json states.idle)
+local LAND = 17   -- the soft landing (simon.json states.landing)
+-- hod.reset_attack (HoD proxy, behaviour API v0.61): the game's own attack reset, nil on an older proxy (rawget: no
+-- warning there from the Mod Loader's name check)
+local reset_attack = rawget(hod, "reset_attack")
 
 local function num(v, lo, hi, what)
   assert(type(v) == "number" and v >= lo and v <= hi, "settings: " .. what .. " " .. lo .. ".." .. hi)
@@ -153,10 +157,19 @@ hod.on("after_update", function(p, dt)
   if state ~= old_state and state == 11 and not air(old_state) then play(p, SND.jump)
   elseif state ~= old_state and state == 12 then play(p, SND.air_jump)
   elseif air(old_state) and ground(state) then play(p, SND.land) end
-  if p.is_local and air(old_state) and whip_any(old_motion) and (state == 23 or state == 24 or state == 25) then
+  if p.is_local and air(old_state) and whip_any(old_motion) and (state == 23 or state == 24) then
     -- (bug notes: an air whip that lands became Simon's standing whip and held him to the floor; it ends, as other
-    -- characters' air attacks do)
-    hod.set_state(p, IDLE)
+    -- characters' air attacks do. The converted whip leaves attack_kind (ctrl+608) at 0, and the air states try the
+    -- double jump only at 6, so a plain stand lost the next double jump. hod.reset_attack sets it back as the
+    -- game's own landing does, so he stands; the game already played the landing thud for this landing. On an older
+    -- proxy without it, the landing state ends the whip instead: its enter resets the attack, but it plays the thud
+    -- a second time. State 25 is never current here: air attacks run alongside the jump or fall state)
+    if reset_attack then
+      hod.set_state(p, IDLE)
+      reset_attack(p)
+    else
+      hod.set_state(p, LAND)
+    end
     return
   end
   if (state == 23 or state == 24) and (motion == 191 or motion == 192) then   -- the held spin: every 8 CotM ticks
