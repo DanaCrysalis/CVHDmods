@@ -361,8 +361,33 @@ local function update_body(p, dt, mine)
     local air = hod.get(p, "air_mode")
     note("hold", "whip hold left, air_mode %s", tostring(air))
     hod.set_state(p, air == 2 and FALL or IDLE)
+    -- (the hold is Julius's whip attack: clear its bookkeeping as the game's own reset does, HoD Tools 0.9.0, so an
+    -- air jump after it isn't skipped)
+    if rawget(hod, "reset_attack") then hod.reset_attack(p) end
   end
   if st == IDLE or st == 7 then note("at" .. st, "state %d at %s %s", st, tostring(p.x), tostring(p.y)) end
+end
+-- Her four sub-weapons, two copies each from the start (by design: they never drop). The def gives one of each;
+-- hod.modify_item (HoD Tools 0.9.0) gives the rest, on her own machine, once a stage. Before it, saves were edited by
+-- hand. An item is done when it has enough or its give was queued (the count shows at a later update).
+local SUBS = {"chappy", "hourglass", "mind-slasher", "shadow-dance"}
+local function update_copies(p, b, mine)
+  if not mine or b.copies_done or not rawget(hod, "modify_item") then return end
+  local want = S.start_copies or 2
+  b.copies = b.copies or {}
+  local done = true
+  for _, name in ipairs(SUBS) do
+    if not b.copies[name] then
+      local it = IT[name]
+      local have = it and hod.owned(p, it.id)
+      if have == nil then done = false
+      elseif have >= want or hod.modify_item(p, it.id, min(9, want - have)) then
+        if have < want then note("copies " .. name, "%s: %d -> %d copies", name, have, want) end
+        b.copies[name] = true
+      else done = false end
+    end
+  end
+  b.copies_done = done
 end
 
 -- her death cry (the template's death state)
@@ -383,6 +408,7 @@ hod.on("after_update", function(p, dt)
   safe("arm", update_arm, p)
   safe("body", update_body, p, dt, mine)
   safe("taunt", update_taunt, p, body_of(p), dt, mine)
+  safe("copies", update_copies, p, body_of(p), mine)
 end, BY_CHARACTER)
 
 local function reset()

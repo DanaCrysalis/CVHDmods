@@ -1159,9 +1159,12 @@ local function second_subweapon(p, s, index, level)
 end
 
 -- Saturn's familiars: the nearest enemy within 400 px with no terrain between it and the familiar (bug notes: they
--- flew through walls); at most 8 candidates are probed, every 8 px of the line
+-- flew through walls); at most 8 candidates are tried. The line is one hod.ray_cell call (HoD Tools 0.9.0: the first
+-- solid or half-solid cell along it; one-way platforms don't block sight), a wall in the enemy's own last 8 px not
+-- counted; an older proxy (or no stage answer) probes every 8 px of the line instead.
 function SHOTS.saturn_target(x, y)
   local boxes = hod.enemy_boxes{x = x, y = y, hw = 400, hh = 400}
+  local ray = rawget(hod, "ray_cell")
   local tried = 0
   for _, b in ipairs(boxes or {}) do
     if tried >= 8 then break end
@@ -1169,9 +1172,23 @@ function SHOTS.saturn_target(x, y)
     local dx, dy = ex - x, ey - y
     if b.enemy and dx * dx + dy * dy <= 400 * 400 then
       tried = tried + 1
-      local steps, clear = max(1, math.ceil(sqrt(dx * dx + dy * dy) / 8)), true
-      for i = 1, steps - 1 do
-        if solid(x + dx * i / steps, y + dy * i / steps) then clear = false break end
+      local len = sqrt(dx * dx + dy * dy)
+      local cx, hx, hy
+      if ray then
+        local r1, _, _, r4, r5 = ray(x, y, ex, ey)
+        cx, hx, hy = r1, r4, r5
+      end
+      local clear
+      if cx == false then clear = true
+      elseif cx ~= nil and hx and hy then
+        local near = max(0, len - 8)
+        clear = (hx - x) * (hx - x) + (hy - y) * (hy - y) >= near * near
+      else
+        local steps = max(1, math.ceil(len / 8))
+        clear = true
+        for i = 1, steps - 1 do
+          if solid(x + dx * i / steps, y + dy * i / steps) then clear = false break end
+        end
       end
       if clear then return b.enemy, ex, ey end
     end

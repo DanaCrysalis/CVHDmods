@@ -27,7 +27,7 @@ import hodmod_dropin as dropin  # noqa: E402
 
 SRC = os.path.join(HERE, "rusty_v1")
 MID = "rusty"
-VERSION = 1
+VERSION = 2
 MOD_UUID = "e399d2d4-635f-4876-8357-7db8b13cba20"
 CHAR_UUID = "900586b1-dcf0-42ee-bbf3-e66b1a2429fe"
 PKG_UUID = "1555d294-b440-4f90-88b5-5f01976b94b8"
@@ -610,9 +610,9 @@ def manifest():
         "title": "Rusty (PC-98)",
         "summary": "By Dana (Discord: danacrysalis), CVHDmods. Rustea Sprincul from C-Lab's Rusty (PC-98) as a new "
                    "character on the Julius character host: her own whip in every direction, body art, "
-                   "sounds and menu art, and her four sub-weapons (Chappy, Hourglass, Mind Slasher, Shadow Dance) as Lua scripts. "
-                   "Her art and sounds are made on your machine from your own Rusty hard-disk image (the Japanese "
-                   "release or the English patch). Needs Julius's DLC and HoD Tools 0.7.3 or later.",
+                   "sounds and menu art, and her four sub-weapons (Chappy, Hourglass, Mind Slasher, Shadow Dance) as Lua scripts, "
+                   "two copies of each from the start. Her art and sounds are made on your machine from your own Rusty hard-disk image (the Japanese "
+                   "release or the English patch). Needs Julius's DLC and HoD Tools 0.9.0 or later.",
         "author": "Dana (danacrysalis)",
         "made_with": {"tool": "rusty_hodmod.py", "version": str(VERSION)},
         "online": "safe", "backup": ["saves"],

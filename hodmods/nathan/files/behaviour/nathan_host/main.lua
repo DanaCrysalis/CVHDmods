@@ -155,8 +155,10 @@ hod.on("after_update", function(p, dt)
   elseif air(old_state) and ground(state) then play(p, SND.land) end
   if p.is_local and air(old_state) and whip_any(old_motion) and (state == 23 or state == 24 or state == 25) then
     -- (bug notes: an air whip that lands became Simon's standing whip and held him to the floor; it ends, as other
-    -- characters' air attacks do)
+    -- characters' air attacks do). hod.reset_attack (HoD Tools 0.9.0) clears the whip's attack bookkeeping as the game's
+    -- own landing does: a plain set_state left it set, so the next jump had no double jump; no second landing thud.
     hod.set_state(p, IDLE)
+    if rawget(hod, "reset_attack") then hod.reset_attack(p) end
     return
   end
   if (state == 23 or state == 24) and (motion == 191 or motion == 192) then   -- the held spin: every 8 CotM ticks
