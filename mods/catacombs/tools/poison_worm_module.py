@@ -44,7 +44,7 @@ TEMPLATE_ROW = FC_PACKAGE / 'data/enemy/EnemyParam04.dat'
 
 NAME = 'DLL_Cm050'                   # CotM enemy index 50 (cotm_enemies.json hod_name)
 STATS = {'hp': 22, 'attack': 4, 'defense': 0, 'score': 100}
-ELEMENTS = {0x40: 100}               # poison status: immune
+ELEMENTS = {0x44: 100}               # poison status: immune (the third status slot, see below)
 KEY = 0x38 + (10 - 1) * 10           # the enemy key in package 10 (catacombs_dlc.enemy_key(10, 0) = 146)
 COMPENDIUM_NUMBER = 93               # first free after the official DLC (Fuma ends at 92)
 COMPENDIUM_TEXT = 0                  # index into this package's enemy names / descriptions (text groups 9 / 10)
@@ -192,8 +192,8 @@ def stats_row(soul=False):
     struct.pack_into('>I', row, 0x0C, STATS['attack'])
     struct.pack_into('>I', row, 0x10, STATS['defense'])
     struct.pack_into('>I', row, 0x18, STATS['score'])
-    # Elements (+0x30 slash, strike, pierce, fire, ice, lightning, holy, dark; +0x40 poison,
-    # curse, stone status; negative = weak, positive = resists): CotM's own values not found
+    # Elements (+0x30 slash, strike, pierce, fire, ice, lightning, holy, dark; +0x40 curse,
+    # +0x42 stone, +0x44 poison status, as the game's own code tests them (0x2000, 0x8000, 0x4000); negative = weak, positive = resists): CotM's own values not found
     # yet. Neutral, but immune to poison (its own attack element).
     for off in range(0x30, 0x46, 2):
         struct.pack_into('>h', row, off, ELEMENTS.get(off, 0))
